@@ -17,10 +17,19 @@ namespace WeaponAffixesProject
             ItemValue heldItem = player.inventory?.holdingItemItemValue;
             if (heldItem == null || heldItem.IsEmpty()) return;
 
+            // The killing hit can occur while the firing action is still running.
+            int killCount = AffixBonusKills.CheckBonusKills(__instance, player, heldItem);
+            GameManager.Instance.StartCoroutine(ApplyKillEffectsAfterShot(player, heldItem, killCount));
+        }
+
+        private static System.Collections.IEnumerator ApplyKillEffectsAfterShot(EntityPlayerLocal player, ItemValue heldItem, int killCount)
+        {
+            yield return null;
+            if (player == null || heldItem == null || heldItem.IsEmpty())
+                yield break;
+
             CheckChallengeUpdates(heldItem);
-
-            WeaponUpgrades.OnEntityDeathWeaponUpgrades(__instance, player, heldItem);
-
+            WeaponUpgrades.OnEntityDeathWeaponUpgrades(player, heldItem, killCount);
             AffixIncreaseBuffDuration.IncreaseBuffDurationAffix(player, heldItem);
         }
 

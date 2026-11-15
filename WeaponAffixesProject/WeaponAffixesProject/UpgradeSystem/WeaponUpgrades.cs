@@ -11,7 +11,7 @@ namespace WeaponAffixesProject
         internal const string LastUpgradeMetadataKey = "lastUpgrade";
         internal const string AscensionsMetadataKey = "ascensions";
 
-        internal static void OnEntityDeathWeaponUpgrades(EntityAlive __instance, EntityPlayerLocal player, ItemValue heldItem)
+        internal static void OnEntityDeathWeaponUpgrades(EntityPlayerLocal player, ItemValue heldItem, int killCount)
         {
             int magicSlayerLvl = AffixUtils.GetProgressionLevel(player, "perkMagicSlayer");
 
@@ -22,7 +22,7 @@ namespace WeaponAffixesProject
 
             if (WeaponAffixesProject.RamDebug.Enabled)
                 Log.Out($"current kills: {kills}\ncurrent upgrades: {upgrades}\ncurrent nextUpgrade: {nextUpgrade}\ncurrent lastUpgrade: {lastUpgrade}");
-            kills += AffixBonusKills.CheckBonusKills(__instance, player, heldItem);
+            kills += killCount;
             heldItem.SetMetadata("kills", kills);
 
             int totalAffixes = AffixUtils.GetEffectiveMaxAffixes(player);
