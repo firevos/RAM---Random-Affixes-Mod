@@ -12,6 +12,7 @@ namespace WeaponBuffMod
                 Log.Out("[WeaponBuffMod] Initializing...");
             var harmony = new Harmony("com.example.weaponbuff");
             harmony.PatchAll();
+            AffixSets.Register();
             CustomSandboxSettings.Register();
             RamSandboxOptions.ReloadPresetsIfManagerAlreadyInitialized();
         }

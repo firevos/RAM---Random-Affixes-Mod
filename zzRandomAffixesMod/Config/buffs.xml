@@ -2517,4 +2517,11 @@
             </effect_group>
         </buff>
     </append>
+    <!-- Affix set bonuses -->
+    <append xpath="/buffs">
+        <buff name="buffRamSetLootGoblin" name_key="buffRamSetLootGoblinName" description_key="buffRamSetLootGoblinDesc" tooltip_key="buffRamSetLootGoblinTooltip" icon="ui_loot_goblin_set_bonus_icon" showonhud="true" remove_on_death="true">
+            <stack_type value="ignore"/>
+            <duration value="0"/>
+        </buff>
+    </append>
 </configs>

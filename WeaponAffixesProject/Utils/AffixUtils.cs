@@ -454,7 +454,7 @@ internal static class AffixUtils
 		return tierIndex;
 	}
 
-	private static string GetAffixBaseName(string affixName)
+	internal static string GetAffixBaseName(string affixName)
 	{
 		int tierIndex;
 		return TryGetAffixTierIndex(affixName, out tierIndex) ? affixName.Substring(0, affixName.Length - 1) : affixName;

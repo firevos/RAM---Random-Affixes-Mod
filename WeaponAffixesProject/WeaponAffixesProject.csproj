@@ -13,6 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="tmp/**/*.cs" />
     <Reference Include="0Harmony">
       <HintPath>$(GameDir)\Mods\0_TFP_Harmony\0Harmony.dll</HintPath>
       <Private>false</Private>

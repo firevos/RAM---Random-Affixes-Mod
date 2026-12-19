@@ -80,6 +80,43 @@ internal static class LootContainerTokenAbundance
 		}
 	}
 
+	internal static void EnsureGuaranteedToken(GameRandom random, List<ItemStack> spawnedItems, int capacity)
+	{
+		if (spawnedItems == null || capacity <= 0)
+			return;
+
+		int tokenIndex = spawnedItems.FindIndex(stack => IsRamToken(stack) && stack.count > 0);
+		if (tokenIndex >= 0)
+		{
+			// An existing token satisfies the guarantee, including when a prior
+			// loot bonus appended it beyond the physical container capacity.
+			if (tokenIndex >= capacity)
+			{
+				spawnedItems[capacity - 1] = spawnedItems[tokenIndex];
+			}
+			if (spawnedItems.Count > capacity)
+				spawnedItems.RemoveRange(capacity, spawnedItems.Count - capacity);
+			return;
+		}
+
+		string tokenName = WeightedGlobalTokenNames[random.Next(WeightedGlobalTokenNames.Length)];
+		ItemClass tokenClass = ItemClass.GetItemClass(tokenName);
+		if (tokenClass == null)
+			return;
+
+		var value = new ItemValue(tokenClass.Id);
+		value.SetMetadata(TokenScaledMetadataKey, 1f);
+		var token = new ItemStack(value, 1);
+		if (spawnedItems.Count < capacity)
+			spawnedItems.Add(token);
+		else
+		{
+			spawnedItems[capacity - 1] = token;
+			if (spawnedItems.Count > capacity)
+				spawnedItems.RemoveRange(capacity, spawnedItems.Count - capacity);
+		}
+	}
+
 	private static float GetTokenChanceMultiplier(EntityPlayer player)
 	{
 		return player == null ? 1f : EffectManager.GetValue(PassiveEffects.LootProb, null, 1f, player,
