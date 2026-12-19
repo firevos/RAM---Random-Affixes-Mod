@@ -7855,24 +7855,48 @@
         </item_modifier>
     </append>
 
-    <!-- Golden touch -->
-    <!-- <append xpath="/item_modifiers">
+    <!-- Golden Touch: native gold-award game event. Only Legendary, Mythic and Godlike. -->
+    <append xpath="/item_modifiers">
         <item_modifier name="affixModGoldenTouch5" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
-            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
-            <property name="CustomIcon" value="ui_golden_touch_icon_5"/>
-            <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
-            <property name="MaxModsAllowed" value="6"/>
-            <effect_group>
-                <triggered_effect trigger="onSelfKilledOther" action="AddItems">
-                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
-
-                    <property name="added_items" value="resourceGoldNugget"/>
-                    <property name="added_item_counts" value="1"/>
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_golden_touch_icon_5" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <triggered_effect trigger="onSelfKilledOther" action="CallGameEvent" event="action_give_gold">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie" />
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="0.3" />
                 </triggered_effect>
             </effect_group>
         </item_modifier>
-    </append> -->
+        <item_modifier name="affixModGoldenTouch6" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_golden_touch_icon_6" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <triggered_effect trigger="onSelfKilledOther" action="CallGameEvent" event="action_give_gold">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie" />
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="0.5" />
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModGoldenTouch7" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_golden_touch_icon_7" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <triggered_effect trigger="onSelfKilledOther" action="CallGameEvent" event="action_give_gold">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie" />
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="1" />
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
 
     <!-- Cold Resist -->
     <append xpath="/item_modifiers">
@@ -11022,6 +11046,630 @@
             <effect_group>
                 <passive_effect name="PhysicalDamageResist" operation="base_add" value="-7"/>
                 <display_value name="dPhysicalDamageResist" operation="base_add" value="-7"/>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Armor loot quantity bonuses. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModLootBonusAmmo1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_ammo_1" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.05" tags="ramAmmoLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusAmmo2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_ammo_2" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.1" tags="ramAmmoLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusAmmo3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_ammo_3" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.15" tags="ramAmmoLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusAmmo4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_ammo_4" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.2" tags="ramAmmoLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusAmmo5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_ammo_5" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.25" tags="ramAmmoLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusAmmo6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_ammo_6" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.3" tags="ramAmmoLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusAmmo7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_ammo_7" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.5" tags="ramAmmoLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusFood1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_food_1" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.05" tags="ramFoodLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusFood2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_food_2" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.1" tags="ramFoodLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusFood3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_food_3" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.15" tags="ramFoodLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusFood4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_food_4" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.2" tags="ramFoodLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusFood5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_food_5" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.25" tags="ramFoodLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusFood6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_food_6" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.3" tags="ramFoodLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusFood7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_food_7" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.5" tags="ramFoodLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusMedical1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_medical_1" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.05" tags="ramMedicalLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusMedical2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_medical_2" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.1" tags="ramMedicalLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusMedical3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_medical_3" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.15" tags="ramMedicalLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusMedical4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_medical_4" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.2" tags="ramMedicalLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusMedical5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_medical_5" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.25" tags="ramMedicalLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusMedical6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_medical_6" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.3" tags="ramMedicalLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusMedical7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_medical_7" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootQuantity" operation="perc_add" value="0.5" tags="ramMedicalLootBonus" />
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Armor token loot chance bonus. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModLootBonusTokens1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_tokens_1" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootProb" operation="perc_add" value="0.05" tags="ramTokenLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusTokens2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_tokens_2" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootProb" operation="perc_add" value="0.1" tags="ramTokenLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusTokens3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_tokens_3" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootProb" operation="perc_add" value="0.15" tags="ramTokenLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusTokens4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_tokens_4" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootProb" operation="perc_add" value="0.2" tags="ramTokenLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusTokens5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_tokens_5" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootProb" operation="perc_add" value="0.25" tags="ramTokenLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusTokens6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_tokens_6" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootProb" operation="perc_add" value="0.3" tags="ramTokenLootBonus" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModLootBonusTokens7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_loot_bonus_tokens_7" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group>
+                <passive_effect name="LootProb" operation="perc_add" value="0.5" tags="ramTokenLootBonus" />
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Sneak damage to full-health targets; matches the existing full-health threshold. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModFullHealthSneakDamagePerc1" type="attachment" installable_tags="weapon,armor" blocked_tags="noMods,motorTool">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_full_heath_sneak_damage_1" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <requirement name="StatComparePercCurrentToMax" target="other" stat="Health" operation="GTE" value="0.99" />
+                <passive_effect name="DamageBonus" operation="base_add" value="1" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="1" />
+                <display_value name="dEntityDamageSneak" operation="base_add" value="1" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFullHealthSneakDamagePerc2" type="attachment" installable_tags="weapon,armor" blocked_tags="noMods,motorTool">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_full_heath_sneak_damage_2" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <requirement name="StatComparePercCurrentToMax" target="other" stat="Health" operation="GTE" value="0.99" />
+                <passive_effect name="DamageBonus" operation="base_add" value="2" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="2" />
+                <display_value name="dEntityDamageSneak" operation="base_add" value="2" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFullHealthSneakDamagePerc3" type="attachment" installable_tags="weapon,armor" blocked_tags="noMods,motorTool">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_full_heath_sneak_damage_3" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <requirement name="StatComparePercCurrentToMax" target="other" stat="Health" operation="GTE" value="0.99" />
+                <passive_effect name="DamageBonus" operation="base_add" value="3" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="3" />
+                <display_value name="dEntityDamageSneak" operation="base_add" value="3" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFullHealthSneakDamagePerc4" type="attachment" installable_tags="weapon,armor" blocked_tags="noMods,motorTool">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_full_heath_sneak_damage_4" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <requirement name="StatComparePercCurrentToMax" target="other" stat="Health" operation="GTE" value="0.99" />
+                <passive_effect name="DamageBonus" operation="base_add" value="4" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="4" />
+                <display_value name="dEntityDamageSneak" operation="base_add" value="4" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFullHealthSneakDamagePerc5" type="attachment" installable_tags="weapon,armor" blocked_tags="noMods,motorTool">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_full_heath_sneak_damage_5" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <requirement name="StatComparePercCurrentToMax" target="other" stat="Health" operation="GTE" value="0.99" />
+                <passive_effect name="DamageBonus" operation="base_add" value="5" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="5" />
+                <display_value name="dEntityDamageSneak" operation="base_add" value="5" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFullHealthSneakDamagePerc6" type="attachment" installable_tags="weapon,armor" blocked_tags="noMods,motorTool">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_full_heath_sneak_damage_6" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <requirement name="StatComparePercCurrentToMax" target="other" stat="Health" operation="GTE" value="0.99" />
+                <passive_effect name="DamageBonus" operation="base_add" value="6" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="6" />
+                <display_value name="dEntityDamageSneak" operation="base_add" value="6" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFullHealthSneakDamagePerc7" type="attachment" installable_tags="weapon,armor" blocked_tags="noMods,motorTool">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_full_heath_sneak_damage_7" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <requirement name="StatComparePercCurrentToMax" target="other" stat="Health" operation="GTE" value="0.99" />
+                <passive_effect name="DamageBonus" operation="base_add" value="8" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="8" />
+                <display_value name="dEntityDamageSneak" operation="base_add" value="8" />
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Damage while Starving. Evaluate the buff requirement only for EntityDamage; no polling. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModStarvingDamagePerc1" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_starving_damage_1" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.1">
+                    <requirement name="HasBuff" buff="buffStatusHungry03" target="self" />
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStarvingDamagePerc2" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_starving_damage_2" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.2">
+                    <requirement name="HasBuff" buff="buffStatusHungry03" target="self" />
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStarvingDamagePerc3" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_starving_damage_3" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.3">
+                    <requirement name="HasBuff" buff="buffStatusHungry03" target="self" />
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStarvingDamagePerc4" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_starving_damage_4" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.4">
+                    <requirement name="HasBuff" buff="buffStatusHungry03" target="self" />
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStarvingDamagePerc5" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_starving_damage_5" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.5">
+                    <requirement name="HasBuff" buff="buffStatusHungry03" target="self" />
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStarvingDamagePerc6" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_starving_damage_6" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.6">
+                    <requirement name="HasBuff" buff="buffStatusHungry03" target="self" />
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStarvingDamagePerc7" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_starving_damage_7" />
+            <property name="Group" value="Weapon Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.9">
+                    <requirement name="HasBuff" buff="buffStatusHungry03" target="self" />
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Contextual loot-stage bonuses. Context tags are supplied by LocationLootStageBonuses. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModOutdoorLootStage1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_outdoor_loot_bonus_1" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.05" tags="ramWildernessLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOutdoorLootStage2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_outdoor_loot_bonus_2" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.1" tags="ramWildernessLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOutdoorLootStage3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_outdoor_loot_bonus_3" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.15" tags="ramWildernessLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOutdoorLootStage4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_outdoor_loot_bonus_4" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.2" tags="ramWildernessLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOutdoorLootStage5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_outdoor_loot_bonus_5" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.25" tags="ramWildernessLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOutdoorLootStage6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_outdoor_loot_bonus_6" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.3" tags="ramWildernessLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOutdoorLootStage7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_outdoor_loot_bonus_7" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.5" tags="ramWildernessLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPoiChestLootStage1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_poi_chest_loot_bonus_1" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.05" tags="ramPoiMainChestLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPoiChestLootStage2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_poi_chest_loot_bonus_2" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.1" tags="ramPoiMainChestLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPoiChestLootStage3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_poi_chest_loot_bonus_3" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.15" tags="ramPoiMainChestLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPoiChestLootStage4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_poi_chest_loot_bonus_4" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.2" tags="ramPoiMainChestLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPoiChestLootStage5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_poi_chest_loot_bonus_5" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.25" tags="ramPoiMainChestLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPoiChestLootStage6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_poi_chest_loot_bonus_6" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.3" tags="ramPoiMainChestLootStage" />
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPoiChestLootStage7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
+            <property name="CustomIcon" value="ui_poi_chest_loot_bonus_7" />
+            <property name="Group" value="Armor Mods" />
+            <property name="Tags" value="affix_mod" />
+            <property name="MaxModsAllowed" value="6" />
+            <effect_group tiered="false">
+                <passive_effect name="LootStage" operation="perc_add" value="0.5" tags="ramPoiMainChestLootStage" />
             </effect_group>
         </item_modifier>
     </append>

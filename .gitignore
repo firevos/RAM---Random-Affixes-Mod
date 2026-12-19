@@ -6,6 +6,11 @@
 # Custom folders
 ImagesToProcess/
 references/
+WhiteIcons/
+FinishedIcons/
+WeaponAffixesProject/tmp/
+WeaponAffixesProject/output/
+WeaponAffixesProject/Tools/
 
 # User-specific files
 *.rsuser

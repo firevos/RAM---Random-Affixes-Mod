@@ -99,10 +99,10 @@
 
     <!-- Affix Tokens -->
     <append xpath="/lootcontainers/lootgroup[@name='groupShoppingCart']">
-        <item group="groupAffixTokens" loot_prob_template="veryLowDelayed" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="veryLowDelayed" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupSafeBooks']">
-        <item group="groupAffixTokens" loot_prob_template="veryLowDelayed" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="veryLowDelayed" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupCampingTents']">
         <item name="affixRerollToken" count="1" loot_prob_template="ramVeryVeryLow" force_prob="true"/>
@@ -116,34 +116,34 @@
         <item name="affixRerollToken" count="1" loot_prob_template="veryLowDelayed" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootcontainer[@name='cashRegister']">
-        <item group="groupAffixTokens" loot_prob_template="veryLowDelayed" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="veryLowDelayed" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupZpackStrong']">
-        <item group="groupAffixTokens" loot_prob_template="veryLow" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="veryLow" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupZpackBoss']">
-        <item group="groupAffixTokens" loot_prob_template="low" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="low" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupPoliceCarBonus']">
         <item name="affixRerollToken" loot_prob_template="low" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupHiddenStash']">
-        <item group="groupAffixTokens" loot_prob_template="veryLowDelayed" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="veryLowDelayed" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupValuablesExtraLarge']">
-        <item group="groupAffixTokens" loot_prob_template="low" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="low" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootcontainer[@name='atmLoot']">
-        <item group="groupAffixTokens" loot_prob_template="veryLowDelayed" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="veryLowDelayed" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupReinforcedChestT3']">
         <item name="affixRerollToken" count="1" loot_prob_template="veryLowDelayed"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupHardenedChestT4']">
-        <item group="groupAffixTokens" loot_prob_template="veryLow" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="veryLow" force_prob="true"/>
     </append>
     <append xpath="/lootcontainers/lootgroup[@name='groupHardenedChestT5']">
-        <item group="groupAffixTokens" loot_prob_template="low" force_prob="true"/>
+        <item group="groupAffixTokens" tags="ramTokenLootBonus" loot_prob_template="low" force_prob="true"/>
     </append>
 
     <!-- For Quest rewards -->

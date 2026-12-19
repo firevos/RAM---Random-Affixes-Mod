@@ -43,7 +43,7 @@
 
     <insertBefore xpath="/items/item[@name='casinoCoin']">
         <item name="affixBlankToken">
-            <property name="Tags" value="blank"/>
+            <property name="Tags" value="blank,ramTokenLootBonus"/>
             <property name="HoldType" value="45"/>
             <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
             <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
@@ -59,7 +59,7 @@
         </item>
 
         <item name="affixRerollToken">
-            <property name="Tags" value="reroll"/>
+            <property name="Tags" value="reroll,ramTokenLootBonus"/>
             <property name="HoldType" value="45"/>
             <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
             <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
@@ -75,7 +75,7 @@
         </item>
 
         <item name="affixExtractionToken">
-            <property name="Tags" value="extraction"/>
+            <property name="Tags" value="extraction,ramTokenLootBonus"/>
             <property name="HoldType" value="45"/>
             <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
             <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
@@ -91,7 +91,7 @@
         </item>
 
         <item name="affixSwapToken">
-            <property name="Tags" value="swap"/>
+            <property name="Tags" value="swap,ramTokenLootBonus"/>
             <property name="HoldType" value="45"/>
             <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
             <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
@@ -107,7 +107,7 @@
         </item>
 
         <item name="affixUpgradeToken">
-            <property name="Tags" value="upgrade"/>
+            <property name="Tags" value="upgrade,ramTokenLootBonus"/>
             <property name="HoldType" value="45"/>
             <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
             <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
@@ -123,7 +123,7 @@
         </item>
 
         <item name="affixUnlockToken">
-            <property name="Tags" value="unlock"/>
+            <property name="Tags" value="unlock,ramTokenLootBonus"/>
             <property name="HoldType" value="45"/>
             <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
             <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
@@ -139,7 +139,7 @@
         </item>
 
         <item name="affixAscensionToken">
-            <property name="Tags" value="ascend"/>
+            <property name="Tags" value="ascend,ramTokenLootBonus"/>
             <property name="HoldType" value="45"/>
             <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
             <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
