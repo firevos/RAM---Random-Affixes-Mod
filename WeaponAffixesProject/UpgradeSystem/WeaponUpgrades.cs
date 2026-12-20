@@ -1,129 +1,131 @@
-﻿using System;
+using System;
+using WeaponBuffMod.HarmonyPatches;
 
-namespace WeaponAffixesProject
+namespace WeaponAffixesProject;
+
+internal static class WeaponUpgrades
 {
-    internal static class WeaponUpgrades
+    internal const string KillsMetadataKey = "kills";
+    internal const string UpgradesMetadataKey = "upgrades";
+    internal const string TotalUpgradesMetadataKey = "totalUpgrades";
+    internal const string NextUpgradeMetadataKey = "nextUpgrade";
+    internal const string LastUpgradeMetadataKey = "lastUpgrade";
+    internal const string AscensionsMetadataKey = "ascensions";
+
+    internal static void OnEntityDeathWeaponUpgrades(EntityPlayerLocal player, ItemValue heldItem, int killCount)
     {
-        internal const string KillsMetadataKey = "kills";
-        internal const string UpgradesMetadataKey = "upgrades";
-        internal const string TotalUpgradesMetadataKey = "totalUpgrades";
-        internal const string NextUpgradeMetadataKey = "nextUpgrade";
-        internal const string LastUpgradeMetadataKey = "lastUpgrade";
-        internal const string AscensionsMetadataKey = "ascensions";
+        if (!heldItem.ItemClass.HasAnyTags(AffixUtils.WeaponTag | AffixUtils.ToolTag) ||
+            !heldItem.TryGetMetadata(KillsMetadataKey, out float kills) ||
+            !heldItem.TryGetMetadata(UpgradesMetadataKey, out float upgrades) ||
+            !heldItem.TryGetMetadata(NextUpgradeMetadataKey, out float nextUpgrade) ||
+            !heldItem.TryGetMetadata(LastUpgradeMetadataKey, out float lastUpgrade))
+            return;
 
-        internal static void OnEntityDeathWeaponUpgrades(EntityPlayerLocal player, ItemValue heldItem, int killCount)
+        kills += killCount;
+        heldItem.SetMetadata(KillsMetadataKey, kills);
+
+        try
         {
-            int magicSlayerLvl = AffixUtils.GetProgressionLevel(player, "perkMagicSlayer");
-
-            if (!heldItem.ItemClass.HasAnyTags(FastTags<TagGroup.Global>.GetTag("weapon")) && !heldItem.ItemClass.HasAnyTags(FastTags<TagGroup.Global>.GetTag("tool")))
+            int killsToUpgrade = GetKillInterval(player);
+            if (nextUpgrade == 0)
+            {
+                heldItem.SetMetadata(NextUpgradeMetadataKey, killsToUpgrade * (upgrades + 1));
                 return;
-            if (!heldItem.TryGetMetadata("kills", out float kills) || !heldItem.TryGetMetadata("upgrades", out float upgrades) || !heldItem.TryGetMetadata("nextUpgrade", out float nextUpgrade) || !heldItem.TryGetMetadata("lastUpgrade", out float lastUpgrade))
+            }
+            if (nextUpgrade - lastUpgrade > killsToUpgrade * (upgrades + 1))
+            {
+                nextUpgrade = lastUpgrade + killsToUpgrade * (upgrades + 1);
+                heldItem.SetMetadata(NextUpgradeMetadataKey, nextUpgrade);
+            }
+
+            if (kills < nextUpgrade)
                 return;
 
-            if (WeaponAffixesProject.RamDebug.Enabled)
-                Log.Out($"current kills: {kills}\ncurrent upgrades: {upgrades}\ncurrent nextUpgrade: {nextUpgrade}\ncurrent lastUpgrade: {lastUpgrade}");
-            kills += killCount;
-            heldItem.SetMetadata("kills", kills);
-
+            string affixName = string.Empty;
             int totalAffixes = AffixUtils.GetEffectiveMaxAffixes(player);
-            int maxUpgrade = 4;
-            if (AffixUtils.ChallengeGroupIsCompleted(player, "ram basics"))
-                maxUpgrade += 2;
+            int maxUpgrade = AffixUtils.ChallengeGroupIsCompleted(player, "ram basics") ? 6 : 4;
+            if (!AffixSystem.CheckUpgradeUnlockAffix(heldItem, ref affixName, totalAffixes, maxUpgrade, player))
+                return;
 
-            DoUpgradeUnlockCheck(kills, upgrades, lastUpgrade, nextUpgrade, maxUpgrade, totalAffixes, magicSlayerLvl, heldItem, player);
-
+            float interval = killsToUpgrade * (upgrades + 2);
+            string key = affixName.Contains("Common") ? "ttaffixunlock" : "ttaffixup";
+            GameManager.ShowTooltip(player, string.Format(Localization.Get(key, false), upgrades + 1, interval, affixName), string.Empty, "read_skillbook_final");
+            RecordUpgrade(heldItem, upgrades);
+            heldItem.SetMetadata(NextUpgradeMetadataKey, nextUpgrade + interval);
+            heldItem.SetMetadata(LastUpgradeMetadataKey, kills);
         }
-
-        internal static void DoUpgradeUnlockCheck(float kills, float upgrades, float lastUpgrade, float nextUpgrade, int maxUpgrade, int totalAffixes, int magicSlayerLvl, ItemValue heldItem, EntityPlayerLocal player)
+        catch (Exception e)
         {
-            try
-            {
-                bool didUpgrade = false;
-                string affixName = "";
-                int killsToUpgrade = AffixUtils.GetAdjustedKillsToUpgrade(magicSlayerLvl);
-                if (nextUpgrade == 0)
-                {
-                    heldItem.SetMetadata("nextUpgrade", killsToUpgrade * (upgrades + 1));
-                    return;
-                }
-                if (nextUpgrade - lastUpgrade > killsToUpgrade * (upgrades + 1))
-                {
-                    nextUpgrade = lastUpgrade + killsToUpgrade * (upgrades + 1);
-                    heldItem.SetMetadata("nextUpgrade", nextUpgrade);
-                }
-
-                if (kills >= nextUpgrade)
-                {
-                    didUpgrade = AffixSystem.CheckUpgradeUnlockAffix(heldItem, ref affixName, totalAffixes, maxUpgrade, player);
-                }
-                if (didUpgrade)
-                {
-                    if (affixName.Contains("Common"))
-                        GameManager.ShowTooltip(player, string.Format(Localization.Get("ttaffixunlock", false), upgrades + 1, killsToUpgrade * (upgrades + 2), affixName), string.Empty, "read_skillbook_final");
-                    else
-                        GameManager.ShowTooltip(player, string.Format(Localization.Get("ttaffixup", false), upgrades + 1, killsToUpgrade * (upgrades + 2), affixName), string.Empty, "read_skillbook_final");
-                    RecordUpgrade(heldItem, upgrades);
-                    heldItem.SetMetadata("nextUpgrade", nextUpgrade + killsToUpgrade * (upgrades + 2));
-                    heldItem.SetMetadata("lastUpgrade", kills);
-                }
-            }
-            catch (Exception e)
-            {
-                if (WeaponAffixesProject.RamDebug.Enabled)
-                    Log.Out($"'{e}'");
-            }
+            if (RamDebug.Enabled)
+                Log.Out($"'{e}'");
         }
+    }
 
-        internal static void RecordUpgrade(ItemValue item, float currentCycleUpgrades)
-        {
-            if (!item.TryGetMetadata(TotalUpgradesMetadataKey, out float totalUpgrades))
-                totalUpgrades = currentCycleUpgrades;
+    private static int GetKillInterval(EntityPlayer player) =>
+        AffixUtils.GetAdjustedKillsToUpgrade(AffixUtils.GetProgressionLevel(player, "perkMagicSlayer"));
 
-            float newTotalUpgrades = totalUpgrades + 1;
-            item.SetMetadata(UpgradesMetadataKey, currentCycleUpgrades + 1);
-            item.SetMetadata(TotalUpgradesMetadataKey, newTotalUpgrades);
+    internal static bool RecordTokenUpgrade(ItemValue item, EntityPlayer player)
+    {
+        if (!item.TryGetMetadata(UpgradesMetadataKey, out float upgrades) ||
+            !item.TryGetMetadata(NextUpgradeMetadataKey, out float _) ||
+            !item.TryGetMetadata(LastUpgradeMetadataKey, out float lastUpgrade))
+            return false;
 
-            if (newTotalUpgrades >= 15)
-                AffixUtils.ApplyQuestEventManagerUseItem("affixModEntityDamageBase3");
-        }
+        int interval = GetKillInterval(player);
+        RecordUpgrade(item, upgrades);
+        item.SetMetadata(NextUpgradeMetadataKey, lastUpgrade + interval * (upgrades + 2));
+        return true;
+    }
 
-        internal static float GetTotalUpgrades(ItemValue item)
-        {
-            if (item == null)
-                return 0;
-            if (item.TryGetMetadata(TotalUpgradesMetadataKey, out float totalUpgrades))
-                return totalUpgrades;
-            return item.TryGetMetadata(UpgradesMetadataKey, out float upgrades) ? upgrades : 0;
-        }
+    private static void RecordUpgrade(ItemValue item, float currentCycleUpgrades)
+    {
+        if (!item.TryGetMetadata(TotalUpgradesMetadataKey, out float totalUpgrades))
+            totalUpgrades = currentCycleUpgrades;
 
-        internal static void ResetUpgradeCycleForAscension(ItemValue item, EntityPlayer player)
-        {
-            item.SetMetadata(TotalUpgradesMetadataKey, GetTotalUpgrades(item));
-            item.SetMetadata(KillsMetadataKey, 0f);
-            item.SetMetadata(UpgradesMetadataKey, 0f);
-            item.SetMetadata(LastUpgradeMetadataKey, 0f);
-            item.SetMetadata(NextUpgradeMetadataKey, (float)AffixUtils.GetAdjustedKillsToUpgrade(AffixUtils.GetProgressionLevel(player, "perkMagicSlayer")));
-        }
+        float newTotalUpgrades = totalUpgrades + 1;
+        item.SetMetadata(UpgradesMetadataKey, currentCycleUpgrades + 1);
+        item.SetMetadata(TotalUpgradesMetadataKey, newTotalUpgrades);
 
-        internal static void SetYOffset(ref int _yOffset)
-        {
-            if (!IsKillcounterVisible()) return;
+        if (newTotalUpgrades >= 15)
+            ChallengeEvents.UsedItem("affixModEntityDamageBase3");
+    }
 
-            var lp = GameManager.Instance?.myEntityPlayerLocal;
-            if (lp == null) return;
+    internal static float GetTotalUpgrades(ItemValue item)
+    {
+        if (item == null)
+            return 0;
+        if (item.TryGetMetadata(TotalUpgradesMetadataKey, out float totalUpgrades))
+            return totalUpgrades;
+        return item.TryGetMetadata(UpgradesMetadataKey, out float upgrades) ? upgrades : 0;
+    }
 
-            ItemValue held = lp.inventory?.holdingItemItemValue;
-            if (held == null || held.IsEmpty()) return;
+    internal static void ResetUpgradeCycleForAscension(ItemValue item, EntityPlayer player)
+    {
+        item.SetMetadata(TotalUpgradesMetadataKey, GetTotalUpgrades(item));
+        item.SetMetadata(KillsMetadataKey, 0f);
+        item.SetMetadata(UpgradesMetadataKey, 0f);
+        item.SetMetadata(LastUpgradeMetadataKey, 0f);
+        item.SetMetadata(NextUpgradeMetadataKey, (float)GetKillInterval(player));
+    }
 
-            bool hasKills = held.TryGetMetadata("kills", out float _);
-            bool hasUpg = held.TryGetMetadata("upgrades", out float _);
+    internal static void SetYOffset(ref int _yOffset)
+    {
+        if (!IsKillcounterVisible()) return;
 
-            if (hasKills || hasUpg) _yOffset += 46;
-        }
+        var lp = GameManager.Instance?.myEntityPlayerLocal;
+        if (lp == null) return;
 
-        internal static bool IsKillcounterVisible()
-        {
-            return CustomSandboxSettings.GetInt(CustomSandboxSettings.ToggleKillcounter, 1) != 0;
-        }
+        ItemValue held = lp.inventory?.holdingItemItemValue;
+        if (held == null || held.IsEmpty()) return;
+
+        bool hasKills = held.TryGetMetadata(KillsMetadataKey, out float _);
+        bool hasUpg = held.TryGetMetadata(UpgradesMetadataKey, out float _);
+
+        if (hasKills || hasUpg) _yOffset += 46;
+    }
+
+    internal static bool IsKillcounterVisible()
+    {
+        return RamSandboxOptions.GetToggleKillcounterValue() != 0;
     }
 }

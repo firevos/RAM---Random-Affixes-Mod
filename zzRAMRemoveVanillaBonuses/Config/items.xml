@@ -1,15 +1,9 @@
 <configs>
-    <!-- Remove mod and tier bonus damage -->
-    <set xpath="/items/item[property[@name='Tags' and contains(@value,'weapon')]]/effect_group/passive_effect[@name='ModPowerBonus']/@value">
+    <!-- Include the two spears explicitly for versions where they inherit their weapon tags. -->
+    <set xpath="/items/item[property[@name='Tags' and contains(@value,'weapon')] or @name='meleeWpnSpearT1IronSpear' or @name='meleeWpnSpearT3SteelSpear']/effect_group/passive_effect[@name='ModPowerBonus']/@value">
         0
     </set>
-    <remove xpath="/items/item[property[@name='Tags' and contains(@value,'weapon')]]/effect_group/passive_effect[@tier and @name='EntityDamage']" />
-
-    <!-- For some reason spears extend base stonespear and therefore something fucks up, so lets do them manually -->
-    <set xpath="/items/item[@name='meleeWpnSpearT1IronSpear' or @name='meleeWpnSpearT3SteelSpear']/effect_group/passive_effect[@name='ModPowerBonus']/@value">
-        0
-    </set>
-    <remove xpath="/items/item[@name='meleeWpnSpearT1IronSpear' or @name='meleeWpnSpearT3SteelSpear']/effect_group/passive_effect[@tier and @name='EntityDamage']" />
+    <remove xpath="/items/item[property[@name='Tags' and contains(@value,'weapon')] or @name='meleeWpnSpearT1IronSpear' or @name='meleeWpnSpearT3SteelSpear']/effect_group/passive_effect[@tier and @name='EntityDamage']" />
 
     <!-- Remove all bonuses from armors -->
     <remove xpath="/items/item[not(@name='armorSkillMagazine') and not(@name='resourceSewingKit')][property[@name='Tags' and contains(@value,'armor')]]/effect_group[not(@name) or @name='']"/>

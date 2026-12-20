@@ -1,11 +1,85 @@
-# 7 Days to Die mod development
+# RAM — Random Affixes Mod
+
+These instructions apply throughout this repository. Use the 7 Days to Die runtime workflow below for game changes only.
+
+## Before changing anything
+
+1. Read the request, check `git status --short` and inspect the relevant diff. Preserve existing work, including untracked files and moves. Keep edits focused on the requested feature or fix.
+2. Read the closest existing implementation and trace its callers through C#, Harmony, XML, localization and assets as applicable. Search for an existing helper before adding another implementation.
+3. Identify what must stay the same. Preserve balance, progression, saved items, inventory costs, challenge events, UI behavior and compatibility unless the request calls for a change. Flag unrelated issues separately.
+4. Verify assumptions about game behavior against the **installed version**. Inspect the relevant methods in `7DaysToDie_Data/Managed/Assembly-CSharp.dll` and the vanilla definitions in `Data/Config`. The installed `Mods/0_TFP_Harmony/Mono.Cecil.dll` can read signatures and method bodies. Check overloads, parameter names, static versus instance methods, side effects and event order.
+
+## Ticket workflow
+
+- When starting work on a ticket, move it to `in progress` in the ticket tracker.
+- When the work is complete and ready for testing, move the ticket to `testing`.
+
+## Where changes belong
+
+Organize by feature under `WeaponAffixesProject/`. Keep the root for `BuffMod.cs` and the project file. Put feature-specific Harmony patches alongside the feature. Keep shared hooks thin and delegate gameplay rules to the owning feature.
+
+| Folder | Responsibility |
+| --- | --- |
+| `Affixes/` | Individual effects, sets and shared affix logic. Use `AffixPool` for eligibility and exclusions, `AffixRarity` for weights, `AffixSystem` for installation and upgrades, and `AffixUtils` for shared identification and lookup. |
+| `Affixes/Loot/` | Loot rolls, quantity, token abundance, location bonuses and loot-related set effects. |
+| `Tokens/` | Inventory actions. Reuse `AffixToken` for payment and `AffixAssembly` for selection, extraction and assembly-window refresh. |
+| `Combining/` | Merge previews, selection, transfer rules, costs and combine-window patches. |
+| `RamBench/` | Storage scans, sources, filtering, sorting, paging and bench actions. Keep scans separate from display controllers. |
+| `UpgradeSystem/` | Kill tracking, upgrade cycles, ascension metadata and the kill-counter display. |
+| `Challenges/` | Challenge objectives, milestones and shared `ChallengeEvents`. |
+| `Settings/` | Sandbox option definitions, registration and dynamic localization tokens. |
+| `HarmonyPatches/` | Shared game entry points such as combat, death and ammunition. |
+| `UI/` and `Infrastructure/` | Shared item controls in `UI/`. Game compatibility helpers and diagnostics in `Infrastructure/`. |
+| `Tools/` and `tmp/` | Reusable development checks in `Tools/`. Isolated probes, saves, logs and scratch output in ignored `tmp/`. |
+
+Keep the main mod's configuration and assets in `zzRandomAffixesMod/`. Keep optional vanilla-bonus changes in `zzRAMRemoveVanillaBonuses/`. Icon tooling lives in `Helper Scripts/` and shares `tier_icons.py`. Update the README and this guide when paths or workflows change.
+
+## Code quality and performance
+
+- Target .NET Framework 4.8 and the game's Unity/Mono runtime. Use modern C# supported by the project, four-space indentation, descriptive names, guard clauses and file-scoped namespaces where appropriate. Preserve global namespaces required by XUi.
+- Give each class a clear responsibility. Keep UI controllers focused on presentation and input. Extract shared rules when callers would otherwise duplicate them. Avoid speculative abstractions, unrelated formatting changes and catch-all utility files.
+- Use named constants for shared IDs, limits and metadata keys. Comment non-obvious game constraints and compatibility decisions. Remove obsolete paths, temporary logging and unused imports from touched code.
+- Prefer direct game APIs where available. Keep Harmony patches narrowly targeted. Preserve vanilla checks and unrelated behavior. Scope temporary overrides to the relevant operation and restore state in `finally`.
+- Keep per-frame updates, combat callbacks and loot rolls inexpensive. Avoid repeated registration, reflection, stack traces, full scans, unnecessary cloning and intermediate collections. Register settings at lifecycle events. Read current values without rebuilding the options UI.
+- Keep caches and event subscriptions tied to their owner. Account for world reloads, changed equipment and closed windows. Measure performance claims on comparable workloads.
+
+## Gameplay and compatibility rules
+
+- For every new implementation, first check the installed game's existing effects, buffs, item modifiers and related game APIs, as well as existing mod helpers, for behavior that can be reused or combined to build the affix or feature. Prefer reuse when it meets the requirements, and use custom code for behavior the existing mechanisms cannot express.
+- For every new affix or feature, prioritize an XML-only implementation when the game's XML effects and configuration can express the behavior. Implement as much as XML supports, and add C# or Harmony patches only for behavior that requires runtime logic XML cannot provide. Keep XML and code responsibilities complementary and avoid applying the same effect twice.
+- For a new affix, first check whether existing XML effects express the behavior. Put custom C# in `Affixes/Affix<Name>.cs` or the relevant feature subfolder. Reuse the game's event path and existing hooks. Avoid applying the same bonus in both XML and C#.
+- Keep `Config/item_modifiers.xml`, `Config/Localization.csv`, icons and any affected buffs, sets, loot or challenges synchronized. Match existing ID and tier conventions. Check installable and blocked tags, set membership, values, units and descriptions for every affected tier. `ItemTags` and `ModifierTags` have different purposes.
+- Preserve the distinction between ordinary modifiers (`modifications`) and dedicated affixes (`cosmeticMods`). Handle null, empty and sparse slots. Use game setters or the existing compatibility helpers and notify the game after direct changes.
+- Keep normal tiers 1–6, Godlike tier 7 and zero-based tier indices distinct. Preserve duplicate-family exclusions, stacking rules, fallback order, random draw order and probability boundaries during refactors. Compare seeded outcomes as well as aggregate rates.
+- Keep inventory changes consistent. Revalidate the source and capacity before moving items, charge only for successful actions, preserve sibling modifiers, and fire each intended challenge event once. Refresh affected UI after the change.
+- Treat XML controller names, namespaces, assembly names, Harmony targets, item IDs, localization keys, sandbox IDs and saved metadata keys as compatibility contracts. If a change requires renaming one, update all references and address existing saves explicitly.
+
+## Build and compatibility checks
+
+Run from the repository root. The current installation and project paths are
+
+```powershell
+$gameDir = 'D:\SteamLibrary\steamapps\common\7 Days To Die'
+$project = '.\WeaponAffixesProject\WeaponAffixesProject.csproj'
+$checker = '.\WeaponAffixesProject\Tools\Verify-GameCompatibility.ps1'
+dotnet build $project --no-restore -v minimal "-p:GameDir=$gameDir"
+& $checker -GameDir $gameDir
+```
+
+If restore data is missing or stale, run `dotnet restore $project` and retry. Resolve new warnings and errors. The checker defaults to `WeaponAffixesProject/bin/Debug/WeaponAffixesProject.dll` and `zzRandomAffixesMod/Config`. Pass `-ModDll` and `-ModConfig` to check a different candidate. When the optional add-on changes, also run
+
+```powershell
+& $checker -GameDir $gameDir -ModConfig (Resolve-Path '.\zzRAMRemoveVanillaBonuses\Config').Path
+```
+
+Validate affected XML against the installed game, including patch order and overlapping XPath selectors. Check localization for duplicate or missing keys, format placeholders and valid CSV columns. Resolve icon references against the appropriate atlas.
 
 ## Required tests
 
-These instructions apply specifically to **7 Days to Die** development in this repository. Do not apply this game-testing workflow to unrelated projects or applications.
-
 For every new affix and every update to 7 Days to Die mod behavior or configuration, run relevant tests in an **actual, isolated game instance** before declaring the work complete. This includes XML-only changes. Build success, XML validation, compatibility checks, probability calculations, and tests with mocked game APIs are useful checks, but they do not establish that an affix works in the game.
 
+- For refactors affecting runtime code, capture the original behavior where practical. Run the same fixtures against the final candidate and investigate unexpected differences. Focus on the affected paths and shared callers.
+- For inventory or bench changes, exercise real actions with valid inputs, missing costs, full inventory and changed source slots as applicable. Check item counts, costs, selection, ordering and progression before and after each operation.
 - Reproduce a reported bug before changing its implementation whenever possible.
 - Test the final candidate, including its XML, DLL, and relevant assets. Verify from the startup log which mod files the game actually loaded.
 - Compare a baseline without the affix against the equipped affix. Test the normal mod slots and the dedicated affix slots whenever both are supported.
@@ -16,26 +90,7 @@ For every new affix and every update to 7 Days to Die mod behavior or configurat
 - Record the fixture, equipped modifiers, expected result, measured result, and log location. Report the scope of the test accurately: headless runtime tests do not verify UI appearance or every multiplayer scenario.
 - If a runtime test cannot run, explain the concrete blocker and what remains unverified. Do not claim a gameplay fix was verified from static checks alone.
 
-Documentation-only changes do not require starting the game.
-
-## Local paths and preliminary checks
-
-Current game installation:
-
-```powershell
-$gameDir = 'D:\SteamLibrary\steamapps\common\7 Days To Die'
-```
-
-The main project is `WeaponAffixesProject/WeaponAffixesProject/WeaponAffixesProject.csproj`. The distributable mod is `zzRandomAffixesMod`.
-
-Run the relevant build and existing compatibility checker:
-
-```powershell
-dotnet build WeaponAffixesProject/WeaponAffixesProject/WeaponAffixesProject.csproj --no-restore -v minimal
-& WeaponAffixesProject/Tools/Verify-GameCompatibility.ps1
-```
-
-The checker defaults to the built DLL and repository mod configuration. Pass `-GameDir`, `-ModDll`, or `-ModConfig` when testing a different candidate. Also validate affected XML, localization, and icon references.
+Documentation-only changes do not require starting the game. For standalone tooling changes, test the affected commands on temporary inputs and compare outputs. If the generated files change the shipped mod, verify those files in the game too.
 
 ## Preparing an isolated runtime test
 
@@ -53,9 +108,11 @@ The checker defaults to the built DLL and repository mod configuration. Pass `-G
    - `ServerPort`: an unused test port, for example `39180`.
    - `EACEnabled`: `false`; `ServerAllowCrossplay`: `false`.
    - `TelnetEnabled`: `false`, unless specifically needed for the test.
-8. Ensure the intended candidate mod is loaded. The game also loads the installation's legacy `Mods` directory: changing `UserDataFolder` isolates saves, but does **not** by itself isolate all loaded mods. Check the startup log for duplicate mods, assembly paths, and XML errors. The successful token tests used the candidate in the installed game's `Mods/zzRandomAffixesMod` and kept the diagnostic probe only in the isolated user-data directory. Keep temporary diagnostic code out of the shipped mod.
+8. Copy `zzRandomAffixesMod` into `<test-root>/userdata/Mods/` and put the candidate DLL in that copy. Include the optional add-on when relevant. Keep the probe in its own mod folder. The game also scans the installation's legacy `Mods` directory. Confirm from the startup log that the isolated candidate loaded, inspect duplicate warnings and XML errors, and compare the loaded files' hashes with the candidate. Leave the live installation untouched during testing.
 
-The existing local example is `WeaponAffixesProject/tmp/token-runtime-probe/Probe.cs` with `Probe.csproj`, `serverconfig.xml`, `runtime.log`, and `probe-results.txt`. It demonstrates actual engine tests of both modifier-slot types and full T5 loot containers. It is a temporary diagnostic fixture, not a general test suite: adapt or recreate it for the current change, remove hardcoded saved-player paths, and add assertions. Do not depend on temporary files surviving a fresh checkout.
+Use the dedicated server below for server-side logic. For XUi, local inventory, held items or callbacks requiring `EntityPlayerLocal`, use an isolated offline client instead. Replace `-dedicated` with `-skipintro`, start the isolated world from the probe, and run player-dependent assertions after `ModEvents.PlayerSpawnedInWorld` reports a local player. Allow any deferred game updates to finish before checking results. Keep the same isolation, shutdown and timeout safeguards.
+
+If present, `WeaponAffixesProject/tmp/refactor-test/Probe.cs` illustrates the offline client approach. Temporary probes are machine-local examples. Inspect and adapt them to the task, remove any hardcoded saved-player paths, and recreate them if absent. For reproducible rolls, seed the existing generator in the isolated probe without replacing a static readonly random instance or changing production code.
 
 ## Running the game test
 
@@ -73,7 +130,10 @@ $testProcess = Start-Process `
     -WorkingDirectory $gameDir `
     -ArgumentList $arguments `
     -WindowStyle Hidden -PassThru
-$testProcess.WaitForExit()
+if (!$testProcess.WaitForExit(200000)) {
+    if (!$testProcess.HasExited) { $testProcess.Kill() }
+    throw "Isolated game timed out. Inspect $testRoot\runtime.log"
+}
 $testProcess.ExitCode
 ```
 
@@ -85,4 +145,9 @@ $testProcess.ExitCode
 
 When diagnosing a user's save, read a **copy** of the needed files. For saved item IDs, also copy the corresponding `itemmappings.nim` into the isolated save before startup and verify that the mappings match. `PlayerDataFile.Load` and `StreamUtils.FromBlob(...equipmentData...)` can inspect copied equipment in the engine without writing to the original save. Avoid retaining or exposing unrelated player data.
 
-After relevant checks pass, copy the candidate into the live game mod folder when the user has requested deployment, and verify copied files by hash. Keep the evidence for the tested candidate; if behavior or configuration changes again, rerun the affected runtime tests.
+## Before handing back the work
+
+- Review `git status --short`, `git diff` and `git diff --check`. Inspect new files as well as tracked edits. Confirm that file moves preserved references and no probe code, saves, logs, build directories or unrelated generated assets entered the package.
+- When updating the distributable after C# changes, copy the **exact tested DLL** to `zzRandomAffixesMod/WeaponAffixesProject.dll`. Compare SHA-256 hashes with `Get-FileHash`. Keep evidence for that candidate. If the DLL, configuration or relevant assets change again, rerun the affected checks before shipping.
+- After relevant checks pass, deploy game changes to the live game's `Mods` folder by default. Verify deployed files by hash. Do not deploy when the user explicitly requests otherwise. Do not commit, push or publish unless requested.
+- Summarize the main changes, why they matter, any intentional behavior changes and what was verified. Include relevant results, log locations, remaining limitations and whether the repository package or live installation changed.

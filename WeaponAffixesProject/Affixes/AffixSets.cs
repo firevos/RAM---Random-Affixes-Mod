@@ -23,7 +23,12 @@ internal static class AffixSets
     internal static readonly AffixSetDefinition LootGoblin = new AffixSetDefinition(
         "ramSetLootGoblin", "buffRamSetLootGoblin", 5);
 
-    private static readonly AffixSetDefinition[] Definitions = { LootGoblin };
+    internal static readonly AffixSetDefinition Debilitator = new AffixSetDefinition(
+        "ramSetDebilitator", "buffRamSetDebilitator", 4);
+    internal static readonly AffixSetDefinition Pyromancer = new AffixSetDefinition(
+        "ramSetPyromancer", "buffRamSetPyromancer", 4);
+
+    private static readonly AffixSetDefinition[] Definitions = { LootGoblin, Debilitator, Pyromancer };
 
     private static float nextRefresh;
 

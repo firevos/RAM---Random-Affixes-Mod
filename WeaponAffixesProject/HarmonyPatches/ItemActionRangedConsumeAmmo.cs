@@ -1,14 +1,13 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using WeaponAffixesProject.Affixes;
 
-namespace WeaponAffixesProject
+namespace WeaponAffixesProject;
+
+[HarmonyPatch(typeof(ItemActionRanged), nameof(ItemActionRanged.ConsumeAmmo))]
+public static class ItemActionRangedConsumeAmmo
 {
-    [HarmonyPatch(typeof(ItemActionRanged), nameof(ItemActionRanged.ConsumeAmmo))]
-    public static class ItemActionRangedConsumeAmmo
+    private static void Prefix(ItemActionData _actionData)
     {
-        private static void Prefix(ItemActionData _actionData)
-        {
-            AffixBulletRecovery.BulletRecoveryCheck(_actionData);
-        }
+        AffixBulletRecovery.BulletRecoveryCheck(_actionData);
     }
 }

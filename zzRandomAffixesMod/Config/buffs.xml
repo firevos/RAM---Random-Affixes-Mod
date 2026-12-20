@@ -2524,4 +2524,23 @@
             <duration value="0"/>
         </buff>
     </append>
+    <append xpath="/buffs">
+        <buff name="buffRamSetDebilitator" name_key="buffRamSetDebilitatorName" description_key="buffRamSetDebilitatorDesc" tooltip_key="buffRamSetDebilitatorTooltip" icon="ui_debilitator_set_bonus_icon" showonhud="true" remove_on_death="true">
+            <stack_type value="ignore"/>
+            <duration value="0"/>
+        </buff>
+    </append>
+    <append xpath="/buffs">
+        <buff name="buffRamSetPyromancer" name_key="buffRamSetPyromancerName" description_key="buffRamSetPyromancerDesc" tooltip_key="buffRamSetPyromancerTooltip" icon="ui_pyromancer_set_bonus_icon" showonhud="true" remove_on_death="true">
+            <stack_type value="ignore"/>
+            <duration value="0"/>
+        </buff>
+    </append>
+    <!-- Keep the last damage rate active for extended burns. -->
+    <set xpath="/buffs/buff[@name='buffBurningMolotov']//passive_effect[@name='HealthChangeOT' and @value='1,5,11,13']/@duration">0,8,14,18,3600</set>
+    <set xpath="/buffs/buff[@name='buffBurningMolotov']//passive_effect[@name='HealthChangeOT' and @value='1,5,11,13']/@value">1,5,11,13,13</set>
+    <set xpath="/buffs/buff[@name='buffBurningMolotov']//passive_effect[@name='HealthChangeOT' and @value='5,18,25.5,28']/@duration">0,8,14,18,3600</set>
+    <set xpath="/buffs/buff[@name='buffBurningMolotov']//passive_effect[@name='HealthChangeOT' and @value='5,18,25.5,28']/@value">5,18,25.5,28,28</set>
+    <set xpath="/buffs/buff[@name='buffBurningFlamingArrow']//passive_effect[@name='HealthChangeOT']/@duration">0,12,16,3600</set>
+    <set xpath="/buffs/buff[@name='buffBurningFlamingArrow']//passive_effect[@name='HealthChangeOT']/@value">4,12.3,15,15</set>
 </configs>

@@ -9,7 +9,8 @@ references/
 FinishedIcons/
 WeaponAffixesProject/tmp/
 WeaponAffixesProject/output/
-WeaponAffixesProject/Tools/
+WeaponAffixesProject/Tools/*
+!WeaponAffixesProject/Tools/Verify-GameCompatibility.ps1
 
 # User-specific files
 *.rsuser

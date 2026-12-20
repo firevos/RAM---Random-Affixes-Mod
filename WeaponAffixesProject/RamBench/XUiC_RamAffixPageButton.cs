@@ -3,61 +3,12 @@ using UnityEngine.Scripting;
 namespace WeaponAffixesProject;
 
 [Preserve]
-public abstract class XUiC_RamAffixPageButton : XUiController
+public abstract class XUiC_RamAffixPageButton : XUiC_RamAffixButton
 {
-    private bool bound;
-
+    protected override bool BindChildButton => true;
     protected abstract int Direction { get; }
 
-    public override void Init()
-    {
-        base.Init();
-        Bind();
-    }
-
-    public override void Update(float dt)
-    {
-        base.Update(dt);
-        Bind();
-    }
-
-    public override void Pressed(int mouseButton)
-    {
-        ChangePage(mouseButton);
-    }
-
-    private void Bind()
-    {
-        if (bound)
-            return;
-
-        OnPress += OnButtonPressed;
-        OnMouseUpDown += OnPageMouseUpDown;
-        XUiController button = GetChildById("button");
-        if (button != null)
-        {
-            button.OnPress += OnButtonPressed;
-            button.OnMouseUpDown += OnPageMouseUpDown;
-        }
-        bound = true;
-    }
-
-    private void OnButtonPressed(XUiController sender, int mouseButton)
-    {
-        ChangePage(mouseButton);
-    }
-
-    private void OnPageMouseUpDown(XUiController sender, bool isDown)
-    {
-        if (!isDown)
-            ChangePage(0);
-    }
-
-    private void ChangePage(int mouseButton)
-    {
-        if (mouseButton == 0)
-            GetParentByType<XUiC_RamAffixBrowser>()?.ChangePage(Direction);
-    }
+    protected override void Activate(XUiC_RamAffixBrowser browser) => browser.ChangePage(Direction);
 }
 
 [Preserve]

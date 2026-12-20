@@ -3,7 +3,7 @@ using UnityEngine.Scripting;
 [Preserve]
 public class XUiC_RamAffixStack : XUiC_ItemStack
 {
-    internal WeaponAffixesProject.RamAffixSource Source { get; private set; }
+    internal WeaponAffixesProject.RamAffixSource AffixSource { get; private set; }
     public override void Init()
     {
         base.Init();
@@ -51,12 +51,11 @@ public class XUiC_RamAffixStack : XUiC_ItemStack
 
     public void SetDisplayStack(ItemStack stack, WeaponAffixesProject.RamAffixSource source = null)
     {
-        Source = source;
+        AffixSource = source;
         base.setItemStack(stack);
         IsDirty = true;
         RefreshBindings();
     }
-
 
     public override bool GetBindingValueInternal(ref string value, string bindingName)
     {

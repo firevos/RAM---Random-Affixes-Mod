@@ -1,33 +1,65 @@
-using System.Collections.Generic;
-
 namespace WeaponAffixesProject;
 
 internal static class RamAffixActions
 {
-    internal static bool CanUpgrade(RamAffixSource s) => s != null && s.IsCosmetic && s.ParentStack?.itemValue?.ItemClass != null && !s.ParentStack.itemValue.ItemClass.HasAnyTags(AffixUtils.UniqueAffixTag) && AffixUtils.TryGetAffixTierIndex(s.Affix.ItemClass.Name, out int tier) && tier < 5;
-    internal static bool CanExtract(RamAffixSource s) => s != null && s.ParentStack?.itemValue?.ItemClass != null && !s.ParentStack.itemValue.ItemClass.HasAnyTags(AffixUtils.UniqueAffixTag) && !AffixUtils.IsGodlikeAffix(s.Affix.ItemClass);
+    private static bool CanModify(RamAffixSource source) =>
+        source?.IsCurrent == true && source.ParentStack.itemValue?.ItemClass != null && source.Affix?.ItemClass != null &&
+        !source.ParentStack.itemValue.ItemClass.HasAnyTags(AffixUtils.UniqueAffixTag);
+
+    internal static bool CanUpgrade(RamAffixSource source) =>
+        CanModify(source) && source.IsCosmetic &&
+        AffixUtils.TryGetAffixTierIndex(source.Affix.ItemClass.Name, out int index) &&
+        index + 1 < AffixUtils.MaxNormallyObtainableAffixTier;
+
+    internal static bool CanExtract(RamAffixSource source) =>
+        CanModify(source) && !AffixUtils.IsGodlikeAffix(source.Affix.ItemClass);
 
     internal static void Upgrade(XUiC_RamAffixBrowser browser)
     {
-        RamAffixSource s = browser?.SelectedSource; EntityPlayerLocal p = GameManager.Instance.myEntityPlayerLocal;
-        if (!CanUpgrade(s) || p == null || !HasToken(browser, p, "affixUpgradeToken", "ttUpgradeAffixRequiresItem")) return;
-        string name = s.Affix.ItemClass.Name;
-        if (!AffixSystem.UpgradeAffix(s.ParentStack.itemValue, new List<int> { s.Slot }, ref name)) { Deny(p, "ttFailedToUpgrade"); return; }
-        Consume(browser, "affixUpgradeToken"); GameManager.ShowTooltip(p, Localization.Get("ttUpgradeAffixSucces"), string.Empty, "recipe_unlocked"); AffixUtils.ApplyAffixTokenUseEvents("affixUpgradeToken"); browser.RefreshNow();
+        var source = browser?.SelectedSource;
+        var player = GameManager.Instance?.myEntityPlayerLocal;
+        if (!CanUpgrade(source) || player == null ||
+            !AffixToken.TryGet(browser.Ui, player, AffixToken.Upgrade, "ttUpgradeAffixRequiresItem", out var token))
+            return;
+
+        string name = source.Affix.ItemClass.Name;
+        if (!AffixSystem.UpgradeAffix(source.ParentStack.itemValue, new[] { source.Slot }, ref name))
+        {
+            GameManager.ShowTooltip(player, Localization.Get("ttFailedToUpgrade"), string.Empty, "ui_denied");
+            return;
+        }
+
+        Complete(browser, player, token, "ttUpgradeAffixSucces");
     }
 
     internal static void Extract(XUiC_RamAffixBrowser browser)
     {
-        RamAffixSource s = browser?.SelectedSource; EntityPlayerLocal p = GameManager.Instance.myEntityPlayerLocal;
-        if (!CanExtract(s) || p == null || !HasToken(browser, p, "affixExtractionToken", "ttExtractionAffixRequiresItem")) return;
-        if (!browser.Ui.PlayerInventory.AddItemNoPartial(new ItemStack(s.Affix.Clone(), 1), true)) { Deny(p, "xuiInventoryFullForPickup"); return; }
-        if (s.IsCosmetic) { var old=s.ParentStack.itemValue.cosmeticMods; var list=new List<ItemValue>(); for(int i=0;i<old.Length;i++) if(i!=s.Slot) list.Add(old[i]); s.ParentStack.itemValue.SetCosmeticMods(list.ToArray()); }
-        else s.ParentStack.itemValue.SetModification(s.Slot, null);
-        Consume(browser, "affixExtractionToken"); GameManager.ShowTooltip(p, Localization.Get("ttExtractionAffixSucces"), string.Empty, "recipe_unlocked"); AffixUtils.ApplyAffixTokenUseEvents("affixExtractionToken"); browser.RefreshNow();
+        var source = browser?.SelectedSource;
+        var player = GameManager.Instance?.myEntityPlayerLocal;
+        if (!CanExtract(source) || player == null ||
+            !AffixToken.TryGet(browser.Ui, player, AffixToken.Extraction, "ttExtractionAffixRequiresItem", out var token))
+            return;
+
+        if (!browser.Ui.PlayerInventory.AddItemNoPartial(new ItemStack(source.Affix.Clone(), 1), true))
+        {
+            GameManager.ShowTooltip(player, Localization.Get("xuiInventoryFullForPickup"), string.Empty, "ui_denied");
+            return;
+        }
+
+        var parent = source.ParentStack.itemValue;
+        if (source.IsCosmetic)
+            AffixSystem.RemoveSlot(parent, source.Slot);
+        else
+            parent.SetModification(source.Slot, null);
+
+        Complete(browser, player, token, "ttExtractionAffixSucces");
     }
 
-    private static bool HasToken(XUiC_RamAffixBrowser b, EntityPlayerLocal p, string token, string missing)
-    { var c=ItemClass.GetItemClass(token); if(c==null) return false; if(b.Ui.PlayerInventory.GetItemCount(new ItemValue(c.Id))>0) return true; b.Ui.CollectedItemList?.AddItemStack(new ItemStack(new ItemValue(c.Id),0)); Deny(p,string.Format(Localization.Get(missing),c.localizedName)); return false; }
-    private static void Consume(XUiC_RamAffixBrowser b,string token) { var c=ItemClass.GetItemClass(token); var v=new ItemValue(c.Id); b.Ui.PlayerInventory.RemoveItems(new List<ItemStack>{new ItemStack(v,1)}); b.Ui.CollectedItemList?.RemoveItemStack(new ItemStack(v,1)); }
-    private static void Deny(EntityPlayerLocal p,string key) => GameManager.ShowTooltip(p,Localization.Get(key),string.Empty,"ui_denied");
+    private static void Complete(XUiC_RamAffixBrowser browser, EntityPlayerLocal player, ItemValue token, string message)
+    {
+        AffixToken.Consume(browser.Ui, token);
+        GameManager.ShowTooltip(player, Localization.Get(message), string.Empty, "recipe_unlocked");
+        ChallengeEvents.UsedToken(token.ItemClass.Name);
+        browser.RefreshNow();
+    }
 }

@@ -1,15 +1,17 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Scripting;
+using WeaponAffixesProject;
 
 [Preserve]
 public class XUiC_ActiveItemKillsUpgrades : XUiController
 {
+    private const int HudBaseY = 55;
     private EntityPlayerLocal localPlayer;
 
     private float kills;
-    private float lastKills;
+    private float nextUpgrade;
     private bool hasKills;
-    private bool haslastKills;
+    private bool hasNextUpgrade;
     private bool ammoHudVisible;
     private bool killcounterVisible = true;
     private int baseY;
@@ -38,29 +40,31 @@ public class XUiC_ActiveItemKillsUpgrades : XUiController
 
         ItemValue heldItem = localPlayer.inventory.holdingItemItemValue;
 
-        float newKills = 0f, newlastKills = 0f;
-        bool newHasKills = false, newHaslastKills = false;
+        float newKills = 0f, newNextUpgrade = 0f;
+        bool newHasKills = false, newHasNextUpgrade = false;
         bool newAmmoHudVisible = false;
-        bool newKillcounterVisible = WeaponAffixesProject.WeaponUpgrades.IsKillcounterVisible();
+        bool newKillcounterVisible = WeaponUpgrades.IsKillcounterVisible();
 
         if (heldItem != null && !heldItem.IsEmpty())
         {
-            newHasKills = heldItem.TryGetMetadata("kills", out newKills);
-            newHaslastKills = heldItem.TryGetMetadata("nextUpgrade", out newlastKills);
+            newHasKills = heldItem.TryGetMetadata(WeaponUpgrades.KillsMetadataKey, out newKills);
+            newHasNextUpgrade = heldItem.TryGetMetadata(WeaponUpgrades.NextUpgradeMetadataKey, out newNextUpgrade);
 
-            float magSize = EffectManager.GetValue(PassiveEffects.MagazineSize, heldItem, 0f, localPlayer);
-
-            newAmmoHudVisible = magSize > 0f;
+            // The stats panel never follows the ammo HUD.
+            newAmmoHudVisible = baseY == HudBaseY &&
+                EffectManager.GetValue(PassiveEffects.MagazineSize, heldItem, 0f, localPlayer) > 0f;
         }
 
-        bool needsRefresh = IsDirty || newKills != kills || newlastKills != lastKills || newHasKills != hasKills || newHaslastKills != haslastKills || newAmmoHudVisible != ammoHudVisible || newKillcounterVisible != killcounterVisible;
+        bool needsRefresh = IsDirty || newKills != kills || newNextUpgrade != nextUpgrade ||
+            newHasKills != hasKills || newHasNextUpgrade != hasNextUpgrade ||
+            newAmmoHudVisible != ammoHudVisible || newKillcounterVisible != killcounterVisible;
 
         if (needsRefresh)
         {
             kills = newKills;
-            lastKills = newlastKills;
+            nextUpgrade = newNextUpgrade;
             hasKills = newHasKills;
-            haslastKills = newHaslastKills;
+            hasNextUpgrade = newHasNextUpgrade;
             ammoHudVisible = newAmmoHudVisible;
             killcounterVisible = newKillcounterVisible;
 
@@ -77,7 +81,7 @@ public class XUiC_ActiveItemKillsUpgrades : XUiController
 
         // Only the HUD instance follows the ammo display. The character stats
         // instance must remain aligned with the vanilla stat rows.
-        if (baseY != 55) return;
+        if (baseY != HudBaseY) return;
 
         int y = baseY;
         if (ammoHudVisible) y += 46;
@@ -94,15 +98,15 @@ public class XUiC_ActiveItemKillsUpgrades : XUiController
                 return true;
 
             case "nextUpgrade":
-                _value = haslastKills ? Mathf.FloorToInt(lastKills).ToString() : "0";
+                _value = hasNextUpgrade ? Mathf.FloorToInt(nextUpgrade).ToString() : "0";
                 return true;
 
             case "kuvisible":
-                _value = (killcounterVisible && (hasKills || haslastKills)).ToString().ToLower();
+                _value = (killcounterVisible && (hasKills || hasNextUpgrade)).ToString().ToLowerInvariant();
                 return true;
 
             case "kustatsvisible":
-                _value = (hasKills || haslastKills).ToString().ToLower();
+                _value = (hasKills || hasNextUpgrade).ToString().ToLowerInvariant();
                 return true;
         }
 

@@ -692,7 +692,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_dismember_icon_1"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group tiered="false">
                 <passive_effect name="DismemberChance" operation="base_add" value="0.05"/>
@@ -703,7 +703,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_dismember_icon_2"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group tiered="false">
                 <passive_effect name="DismemberChance" operation="base_add" value="0.1"/>
@@ -714,7 +714,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_dismember_icon_3"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group tiered="false">
                 <passive_effect name="DismemberChance" operation="base_add" value="0.15"/>
@@ -725,7 +725,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_dismember_icon_4"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group tiered="false">
                 <passive_effect name="DismemberChance" operation="base_add" value="0.2"/>
@@ -736,7 +736,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_dismember_icon_5"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group tiered="false">
                 <passive_effect name="DismemberChance" operation="base_add" value=".25"/>
@@ -747,7 +747,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_dismember_icon_6"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group tiered="false">
                 <passive_effect name="DismemberChance" operation="base_add" value=".3"/>
@@ -758,7 +758,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_dismember_icon_7"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group tiered="false">
                 <passive_effect name="DismemberChance" operation="base_add" value="0.5"/>
@@ -2631,7 +2631,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_slow_icon_1"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffInjurySlow">
@@ -2645,7 +2645,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_slow_icon_2"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffInjurySlow">
@@ -2659,7 +2659,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_slow_icon_3"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffInjurySlow">
@@ -2673,7 +2673,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_slow_icon_4"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffInjurySlow">
@@ -2687,7 +2687,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_slow_icon_5"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffInjurySlow">
@@ -2701,7 +2701,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_slow_icon_6"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffInjurySlow">
@@ -2715,7 +2715,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_slow_icon_7"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffInjurySlow">
@@ -3953,7 +3953,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_cripple_icon_1"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryCrippled01">
@@ -3967,7 +3967,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_cripple_icon_2"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryCrippled01">
@@ -3981,7 +3981,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_cripple_icon_3"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryCrippled01">
@@ -3995,7 +3995,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_cripple_icon_4"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryCrippled01">
@@ -4009,7 +4009,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_cripple_icon_5"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryCrippled01">
@@ -4023,7 +4023,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_cripple_icon_6"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryCrippled01">
@@ -4037,7 +4037,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_cripple_icon_7"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryCrippled01">
@@ -4054,7 +4054,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_ragdoll_icon_1"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryKnockdown01">
@@ -4068,7 +4068,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_ragdoll_icon_2"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryKnockdown01">
@@ -4082,7 +4082,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_ragdoll_icon_3"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryKnockdown01">
@@ -4096,7 +4096,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_ragdoll_icon_4"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryKnockdown01">
@@ -4110,7 +4110,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_ragdoll_icon_5"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryKnockdown01">
@@ -4124,7 +4124,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_ragdoll_icon_6"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryKnockdown01">
@@ -4138,7 +4138,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_ragdoll_icon_7"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryKnockdown01">
@@ -4155,7 +4155,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_bleed_icon_1"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1">
@@ -4168,7 +4168,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_bleed_icon_2"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1">
@@ -4181,7 +4181,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_bleed_icon_3"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1">
@@ -4194,7 +4194,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_bleed_icon_4"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1">
@@ -4207,7 +4207,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_bleed_icon_5"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1">
@@ -4220,7 +4220,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_bleed_icon_6"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1"/>
@@ -4232,7 +4232,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_bleed_icon_7"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1"/>
@@ -4246,7 +4246,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_shock_icon_1"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffShocked" duration="4">
@@ -4259,7 +4259,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_shock_icon_2"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffShocked" duration="4">
@@ -4272,7 +4272,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_shock_icon_3"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffShocked" duration="5">
@@ -4285,7 +4285,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_shock_icon_4"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffShocked" duration="5">
@@ -4298,7 +4298,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_shock_icon_5"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffShocked" duration="6">
@@ -4311,7 +4311,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_shock_icon_6"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffShocked" duration="6">
@@ -4324,7 +4324,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_shock_icon_7"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffShocked" duration="10">
@@ -4340,15 +4340,18 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_burn_icon_1"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator,ramSetPyromancer"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
-                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="10"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningElement"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="10">
+                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="5"/>
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="16">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="0"/></triggered_effect>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="12">
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="18">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="1"/></triggered_effect>
+                    <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBurningMolotov">
+                        <requirement name="HitLocation" body_parts="head"/></triggered_effect>
             </effect_group>
         </item_modifier>
 
@@ -4356,15 +4359,18 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_burn_icon_2"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator,ramSetPyromancer"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
-                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="20"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningElement"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="10">
+                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="10"/>
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="16">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="0"/></triggered_effect>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="12">
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="18">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="1"/></triggered_effect>
+                    <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBurningMolotov">
+                        <requirement name="HitLocation" body_parts="head"/></triggered_effect>
             </effect_group>
         </item_modifier>
 
@@ -4372,15 +4378,18 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_burn_icon_3"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator,ramSetPyromancer"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
-                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="30"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningElement"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="10">
+                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="15"/>
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="16">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="0"/></triggered_effect>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="12">
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="18">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="1"/></triggered_effect>
+                    <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBurningMolotov">
+                        <requirement name="HitLocation" body_parts="head"/></triggered_effect>
             </effect_group>
         </item_modifier>
 
@@ -4388,15 +4397,18 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_burn_icon_4"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator,ramSetPyromancer"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
-                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="40"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningElement"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="10">
+                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="20"/>
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="16">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="0"/></triggered_effect>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="12">
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="18">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="1"/></triggered_effect>
+                    <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBurningMolotov">
+                        <requirement name="HitLocation" body_parts="head"/></triggered_effect>
             </effect_group>
         </item_modifier>
 
@@ -4404,15 +4416,18 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_burn_icon_5"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator,ramSetPyromancer"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
-                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="50"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningElement"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="10">
+                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="30"/>
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="16">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="0"/></triggered_effect>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="12">
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="18">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="1"/></triggered_effect>
+                    <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBurningMolotov">
+                        <requirement name="HitLocation" body_parts="head"/></triggered_effect>
             </effect_group>
         </item_modifier>
 
@@ -4420,15 +4435,18 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_burn_icon_6"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator,ramSetPyromancer"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
-                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="60"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningElement"/>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="10">
+                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="40"/>
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="16">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="0"/></triggered_effect>
-                    <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="12">
+                    <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="18">
+                        <requirement name="HitLocation" body_parts="head"/>
                         <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="1"/></triggered_effect>
+                    <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBurningMolotov">
+                        <requirement name="HitLocation" body_parts="head"/></triggered_effect>
             </effect_group>
         </item_modifier>
 
@@ -4436,14 +4454,18 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_burn_icon_7"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator,ramSetPyromancer"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
-                <triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningElement"/>
-                <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="10">
+                <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="60"/>
+                <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="16">
+                        <requirement name="HitLocation" body_parts="head"/>
                     <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="0"/></triggered_effect>
-                <triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="12">
+                <triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="%buffBurningMolotovDuration" operation="set" value="18">
+                        <requirement name="HitLocation" body_parts="head"/>
                     <requirement name="ProgressionLevel" progression_name="perkFiremansAlmanacMolotov" operation="Equals" value="1"/></triggered_effect>
+                <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBurningMolotov">
+                        <requirement name="HitLocation" body_parts="head"/></triggered_effect>
             </effect_group>
         </item_modifier>
     </append>
@@ -4454,7 +4476,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_stun_icon_1"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryStunned03" duration="4">
@@ -4468,7 +4490,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_stun_icon_2"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryStunned03" duration="4">
@@ -4482,7 +4504,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_stun_icon_3"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryStunned03" duration="4">
@@ -4496,7 +4518,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_stun_icon_4"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryStunned03" duration="4">
@@ -4510,7 +4532,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_stun_icon_5"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryStunned03" duration="4">
@@ -4524,7 +4546,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_stun_icon_6"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryStunned03" duration="4">
@@ -4538,7 +4560,7 @@
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
             <property name="CustomIcon" value="ui_stun_icon_7"/>
             <property name="Group" value="Weapon Mods"/>
-            <property name="Tags" value="affix_mod"/>
+            <property name="Tags" value="affix_mod,ramSetDebilitator"/>
             <property name="MaxModsAllowed" value="6"/>
             <effect_group>
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryStunned03" duration="4">
@@ -6780,6 +6802,80 @@
         </item_modifier>
     </append>
 
+    <!-- Explosive Resistance -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModExplosiveResistance1" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_explosion_resistance_1"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="1" tags="heat,electrical"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModExplosiveResistance2" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_explosion_resistance_2"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="2" tags="heat,electrical"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModExplosiveResistance3" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_explosion_resistance_3"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="3" tags="heat,electrical"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModExplosiveResistance4" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_explosion_resistance_4"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="4" tags="heat,electrical"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModExplosiveResistance5" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_explosion_resistance_5"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="5" tags="heat,electrical"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModExplosiveResistance6" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_explosion_resistance_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="6" tags="heat,electrical"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModExplosiveResistance7" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_explosion_resistance_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="9" tags="heat,electrical"/>
+            </effect_group>
+        </item_modifier>
+    </append>
+
     <!-- Armor rating -->
     <append xpath="/item_modifiers">
         <item_modifier name="affixModEntityArmor1" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
@@ -7863,12 +7959,6 @@
             <property name="Group" value="Weapon Mods" />
             <property name="Tags" value="affix_mod" />
             <property name="MaxModsAllowed" value="6" />
-            <effect_group tiered="false">
-                <triggered_effect trigger="onSelfKilledOther" action="CallGameEvent" event="action_give_gold">
-                    <requirement name="EntityTagCompare" target="other" tags="zombie" />
-                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="0.3" />
-                </triggered_effect>
-            </effect_group>
         </item_modifier>
         <item_modifier name="affixModGoldenTouch6" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
@@ -7876,12 +7966,6 @@
             <property name="Group" value="Weapon Mods" />
             <property name="Tags" value="affix_mod" />
             <property name="MaxModsAllowed" value="6" />
-            <effect_group tiered="false">
-                <triggered_effect trigger="onSelfKilledOther" action="CallGameEvent" event="action_give_gold">
-                    <requirement name="EntityTagCompare" target="other" tags="zombie" />
-                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="0.5" />
-                </triggered_effect>
-            </effect_group>
         </item_modifier>
         <item_modifier name="affixModGoldenTouch7" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
             <property name="Extends" value="modGeneralMaster" param1="CustomIcon" />
@@ -7889,12 +7973,6 @@
             <property name="Group" value="Weapon Mods" />
             <property name="Tags" value="affix_mod" />
             <property name="MaxModsAllowed" value="6" />
-            <effect_group tiered="false">
-                <triggered_effect trigger="onSelfKilledOther" action="CallGameEvent" event="action_give_gold">
-                    <requirement name="EntityTagCompare" target="other" tags="zombie" />
-                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="1" />
-                </triggered_effect>
-            </effect_group>
         </item_modifier>
     </append>
 
@@ -11679,6 +11757,951 @@
             <effect_group tiered="false">
                 <passive_effect name="LootStage" operation="perc_add" value="0.5" tags="ramPoiMainChestLootStage" />
             </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Fire Resistance -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModFireResistance1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fire_resistance_1"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fireresistance,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModFireResistance2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fire_resistance_2"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fireresistance,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModFireResistance3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fire_resistance_3"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fireresistance,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModFireResistance4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fire_resistance_4"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fireresistance,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModFireResistance5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fire_resistance_5"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fireresistance,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModFireResistance6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fire_resistance_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fireresistance,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModFireResistance7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fire_resistance_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fireresistance,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+    </append>
+    <!-- Consumable Food, Water and Health Bonus -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModConsumableBonus1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_food_water_health_1"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,consumablebonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModConsumableBonus2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_food_water_health_2"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,consumablebonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModConsumableBonus3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_food_water_health_3"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,consumablebonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModConsumableBonus4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_food_water_health_4"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,consumablebonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModConsumableBonus5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_food_water_health_5"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,consumablebonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModConsumableBonus6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_food_water_health_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,consumablebonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModConsumableBonus7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_food_water_health_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,consumablebonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+    </append>
+    <!-- Healing Item Bonus -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModHealingItemBonus1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_healing_from_items_1"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,healingitembonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHealingItemBonus2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_healing_from_items_2"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,healingitembonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHealingItemBonus3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_healing_from_items_3"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,healingitembonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHealingItemBonus4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_healing_from_items_4"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,healingitembonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHealingItemBonus5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_healing_from_items_5"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,healingitembonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHealingItemBonus6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_healing_from_items_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,healingitembonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHealingItemBonus7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bonus_healing_from_items_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,healingitembonus"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+    </append>
+    <!-- Fiery Retaliation -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModFieryRetaliation1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fiery_retaliation_1"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fieryretaliation,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <triggered_effect trigger="onOtherAttackedSelf" action="AddBuff" target="other" buff="buffBurningElement">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="10"/>
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFieryRetaliation2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fiery_retaliation_2"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fieryretaliation,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <triggered_effect trigger="onOtherAttackedSelf" action="AddBuff" target="other" buff="buffBurningElement">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="20"/>
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFieryRetaliation3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fiery_retaliation_3"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fieryretaliation,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <triggered_effect trigger="onOtherAttackedSelf" action="AddBuff" target="other" buff="buffBurningElement">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="30"/>
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFieryRetaliation4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fiery_retaliation_4"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fieryretaliation,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <triggered_effect trigger="onOtherAttackedSelf" action="AddBuff" target="other" buff="buffBurningElement">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="40"/>
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFieryRetaliation5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fiery_retaliation_5"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fieryretaliation,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <triggered_effect trigger="onOtherAttackedSelf" action="AddBuff" target="other" buff="buffBurningElement">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="50"/>
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFieryRetaliation6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fiery_retaliation_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fieryretaliation,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <triggered_effect trigger="onOtherAttackedSelf" action="AddBuff" target="other" buff="buffBurningElement">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LT" value="60"/>
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModFieryRetaliation7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_fiery_retaliation_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,fieryretaliation,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <triggered_effect trigger="onOtherAttackedSelf" action="AddBuff" target="other" buff="buffBurningElement">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                </triggered_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Blazing Fury -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModBlazingFury1" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blazing_fury_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,blazingfury,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="AttacksPerMinute" operation="perc_add" value="0.1">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBlazingFury2" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blazing_fury_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,blazingfury,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="AttacksPerMinute" operation="perc_add" value="0.2">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBlazingFury3" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blazing_fury_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,blazingfury,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="AttacksPerMinute" operation="perc_add" value="0.3">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBlazingFury4" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blazing_fury_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,blazingfury,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="AttacksPerMinute" operation="perc_add" value="0.4">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBlazingFury5" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blazing_fury_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,blazingfury,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="AttacksPerMinute" operation="perc_add" value="0.5">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBlazingFury6" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blazing_fury_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,blazingfury,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="AttacksPerMinute" operation="perc_add" value="0.6">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBlazingFury7" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blazing_fury_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,blazingfury,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="AttacksPerMinute" operation="perc_add" value="0.9">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Combustion -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModCombustion1" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_combustion_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,combustion,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.1">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="HasBuff" target="other" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModCombustion2" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_combustion_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,combustion,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.2">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="HasBuff" target="other" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModCombustion3" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_combustion_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,combustion,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.3">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="HasBuff" target="other" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModCombustion4" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_combustion_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,combustion,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.4">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="HasBuff" target="other" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModCombustion5" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_combustion_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,combustion,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.5">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="HasBuff" target="other" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModCombustion6" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_combustion_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,combustion,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.6">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="HasBuff" target="other" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModCombustion7" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_combustion_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,combustion,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.9">
+                    <requirement name="EntityTagCompare" target="other" tags="zombie"/>
+                    <requirement name="HasBuff" target="other" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Burn Duration -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModBurnDuration1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burn_duration_1"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,burnduration,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBurnDuration2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burn_duration_2"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,burnduration,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBurnDuration3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burn_duration_3"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,burnduration,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBurnDuration4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burn_duration_4"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,burnduration,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBurnDuration5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burn_duration_5"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,burnduration,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBurnDuration6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burn_duration_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,burnduration,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBurnDuration7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burn_duration_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,burnduration,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+    </append>
+    <!-- Burning Rage -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModBurningRage1" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burning_rage_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,burningrage,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.15">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBurningRage2" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burning_rage_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,burningrage,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.30">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBurningRage3" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burning_rage_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,burningrage,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.45">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBurningRage4" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burning_rage_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,burningrage,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.60">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBurningRage5" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burning_rage_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,burningrage,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.75">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBurningRage6" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burning_rage_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,burningrage,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.90">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBurningRage7" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_burning_rage_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,burningrage,ramSetPyromancer"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1.20">
+                    <requirement name="HasBuff" target="self" buff="buffBurningFlamingArrow,buffBurningMolotov,buffBurningEnvironmentHack,buffBurningEnvironment,buffBurningElement,buffHazardBurningElement"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Primitive damage applies to attacks and block damage with T0 equipment. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModPrimitiveDamage1" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_primitive_damage_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,primitivedamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.1">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.1">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPrimitiveDamage2" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_primitive_damage_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,primitivedamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.2">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.2">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPrimitiveDamage3" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_primitive_damage_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,primitivedamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.3">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.3">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPrimitiveDamage4" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_primitive_damage_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,primitivedamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.4">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.4">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPrimitiveDamage5" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_primitive_damage_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,primitivedamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.5">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.5">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPrimitiveDamage6" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_primitive_damage_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,primitivedamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.6">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.6">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModPrimitiveDamage7" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_primitive_damage_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,primitivedamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.9">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.9">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T0"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Iron damage applies to attacks and block damage with T1 equipment. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModIronTierDamage1" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_iron_tier_damage_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,irontierdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.075">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.075">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModIronTierDamage2" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_iron_tier_damage_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,irontierdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.15">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.15">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModIronTierDamage3" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_iron_tier_damage_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,irontierdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.225">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.225">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModIronTierDamage4" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_iron_tier_damage_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,irontierdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.30">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.30">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModIronTierDamage5" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_iron_tier_damage_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,irontierdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.375">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.375">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModIronTierDamage6" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_iron_tier_damage_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,irontierdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.45">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.45">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModIronTierDamage7" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_iron_tier_damage_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,irontierdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.60">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.60">
+                    <requirement name="HoldingItemHasTags" target="self" tags="T1"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Storm damage follows the active storm debuffs, which the game removes on shelter. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModStormDamage1" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_storm_damage_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,stormdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.15">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.15">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStormDamage2" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_storm_damage_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,stormdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.30">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.30">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStormDamage3" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_storm_damage_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,stormdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.45">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.45">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStormDamage4" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_storm_damage_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,stormdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.60">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.60">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStormDamage5" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_storm_damage_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,stormdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.75">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.75">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStormDamage6" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_storm_damage_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,stormdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="0.90">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="0.90">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModStormDamage7" type="attachment" installable_tags="weapon,tool,armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_storm_damage_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,stormdamage"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1.25">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+                <passive_effect name="BlockDamage" operation="perc_add" value="1.25">
+                    <requirement name="HasBuff" target="self" buff="buffBurnt_Storm_Stage01,buffBurnt_Storm_Stage02,buffDesert_Storm_Stage01,buffDesert_Storm_Stage02,buffSnow_Storm_Stage01,buffSnow_Storm_Stage02,buffWasteland_Storm_Stage01,buffWasteland_Storm_Stage02"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+    <!-- Bullet resistance is applied after armor by the damage handler. -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModBulletResistance1" type="attachment" installable_tags="armorHead" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bullet_resistance_1"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bulletresistance"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBulletResistance2" type="attachment" installable_tags="armorHead" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bullet_resistance_2"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bulletresistance"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBulletResistance3" type="attachment" installable_tags="armorHead" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bullet_resistance_3"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bulletresistance"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBulletResistance4" type="attachment" installable_tags="armorHead" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bullet_resistance_4"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bulletresistance"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBulletResistance5" type="attachment" installable_tags="armorHead" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bullet_resistance_5"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bulletresistance"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBulletResistance6" type="attachment" installable_tags="armorHead" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bullet_resistance_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bulletresistance"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBulletResistance7" type="attachment" installable_tags="armorHead" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_bullet_resistance_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bulletresistance"/>
+            <property name="MaxModsAllowed" value="6"/>
         </item_modifier>
     </append>
 </configs>

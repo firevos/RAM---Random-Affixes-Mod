@@ -1,0 +1,30 @@
+using System.Collections.Generic;
+
+namespace WeaponAffixesProject;
+
+internal static class LegendaryLootChallengeTracking
+{
+    private const string NaturalMythicChallengeEvent = "affixModLevelDamage7";
+
+    internal static void CheckNaturalMythicItems(List<ItemStack> spawnedItems)
+    {
+        if (spawnedItems == null)
+        {
+            return;
+        }
+        int requiredMythics = AffixUtils.GetNaturalMythicChallengeRequirement();
+        foreach (ItemStack spawnedItem in spawnedItems)
+        {
+            ItemValue item = spawnedItem?.itemValue;
+            if (AffixUtils.IsEquipment(item?.ItemClass) && !item.IsEmpty())
+            {
+                int mythicAffixes = AffixUtils.CountAffixesAtTier(item.cosmeticMods, 6);
+                if (mythicAffixes >= requiredMythics)
+                {
+                    ChallengeEvents.UsedItem(NaturalMythicChallengeEvent);
+                    break;
+                }
+            }
+        }
+    }
+}
