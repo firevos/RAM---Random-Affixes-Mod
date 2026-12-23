@@ -82,6 +82,7 @@
             <item name="affixSwapToken" count="1" loot_prob_template="med"/>
             <item name="affixUpgradeToken" count="1" loot_prob_template="low"/>
             <item name="affixUnlockToken" count="1" loot_prob_template="veryLow"/>
+            <item name="affixChaosToken" count="1" loot_prob_template="low"/>
         </lootgroup>
         <lootgroup name="groupJackOfAllTradesArmors">
             <item name="armorPrimitiveHelmetUnique"/>
@@ -163,6 +164,9 @@
         </lootgroup>
         <lootgroup name="groupQuestT5Token" count="all">
             <item name="affixUpgradeToken"/>
+        </lootgroup>
+        <lootgroup name="groupQuestT5ChaosToken" count="all">
+            <item name="affixChaosToken"/>
         </lootgroup>
         <lootgroup name="groupQuestT6Token" count="all">
             <item name="affixUnlockToken"/>

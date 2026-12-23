@@ -24,6 +24,12 @@ public static class XUiC_ItemActionListSetCraftingActionList
                 case XUiC_ItemStack equipment:
                     AddEquipmentActions(__instance, equipment);
                     break;
+                case XUiC_EquipmentStack wornArmor when ArmorUpgrades.IsEligibleArmor(wornArmor.ItemValue):
+                    if (ItemActionEntryAscendEquipment.CanAscend(wornArmor.ItemValue))
+                        __instance.AddActionListEntry(new ItemActionEntryAscendEquipment(wornArmor));
+                    if (ItemActionEntryChaosAffix.CanReroll(wornArmor))
+                        __instance.AddActionListEntry(new ItemActionEntryChaosAffix(wornArmor));
+                    break;
                 case XUiC_ItemCosmeticStack or XUiC_ItemPartStack:
                     AddPartActions(__instance, (XUiC_BasePartStack)itemController);
                     break;
@@ -55,8 +61,10 @@ public static class XUiC_ItemActionListSetCraftingActionList
             return;
 
         list.AddActionListEntry(new ItemActionEntryUnlockAffix(controller));
-        if (item.HasAnyTags(AffixUtils.WeaponTag))
-            list.AddActionListEntry(new ItemActionEntryAscendWeapon(controller));
+        if (ItemActionEntryChaosAffix.CanReroll(controller))
+            list.AddActionListEntry(new ItemActionEntryChaosAffix(controller));
+        if (ItemActionEntryAscendEquipment.CanAscend(controller.itemStack?.itemValue))
+            list.AddActionListEntry(new ItemActionEntryAscendEquipment(controller));
     }
 
     private static void AddPartActions(XUiC_ItemActionList list, XUiC_BasePartStack controller)

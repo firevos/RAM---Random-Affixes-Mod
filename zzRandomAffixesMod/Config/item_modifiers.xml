@@ -4240,6 +4240,225 @@
         </item_modifier>
     </append>
 
+    <!-- Hemorrhage -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModHemorrhage1" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_hemorrhage_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,hemorrhage"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHemorrhage2" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_hemorrhage_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,hemorrhage"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHemorrhage3" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_hemorrhage_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,hemorrhage"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHemorrhage4" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_hemorrhage_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,hemorrhage"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHemorrhage5" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_hemorrhage_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,hemorrhage"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHemorrhage6" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_hemorrhage_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,hemorrhage"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModHemorrhage7" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_hemorrhage_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,hemorrhage"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+    </append>
+
+    <!-- Deep Wounds -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModDeepWounds1" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_deep_wounds_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,deepwounds"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModDeepWounds2" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_deep_wounds_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,deepwounds"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModDeepWounds3" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_deep_wounds_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,deepwounds"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModDeepWounds4" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_deep_wounds_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,deepwounds"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModDeepWounds5" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_deep_wounds_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,deepwounds"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModDeepWounds6" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_deep_wounds_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,deepwounds"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModDeepWounds7" type="attachment" installable_tags="tool,melee" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_deep_wounds_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,deepwounds"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+    </append>
+
+    <!-- Blood Harvest -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModBloodHarvest6" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_harvest_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodharvest"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+        <item_modifier name="affixModBloodHarvest7" type="attachment" installable_tags="armorChest" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_harvest_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodharvest"/>
+            <property name="MaxModsAllowed" value="6"/>
+        </item_modifier>
+    </append>
+
+    <!-- Blood Frenzy -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModBloodFrenzy1" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_frenzy_1"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodfrenzy"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <requirement name="HasBuff" buff="buffaffixModBloodFrenzy1"/>
+                <passive_effect name="WalkSpeed" operation="perc_add" value=".05"/>
+                <passive_effect name="RunSpeed" operation="perc_add" value=".05"/>
+                <passive_effect name="CrouchSpeed" operation="perc_add" value=".05"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBloodFrenzy2" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_frenzy_2"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodfrenzy"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <requirement name="HasBuff" buff="buffaffixModBloodFrenzy2"/>
+                <passive_effect name="WalkSpeed" operation="perc_add" value=".1"/>
+                <passive_effect name="RunSpeed" operation="perc_add" value=".1"/>
+                <passive_effect name="CrouchSpeed" operation="perc_add" value=".1"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBloodFrenzy3" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_frenzy_3"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodfrenzy"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <requirement name="HasBuff" buff="buffaffixModBloodFrenzy3"/>
+                <passive_effect name="WalkSpeed" operation="perc_add" value=".15"/>
+                <passive_effect name="RunSpeed" operation="perc_add" value=".15"/>
+                <passive_effect name="CrouchSpeed" operation="perc_add" value=".15"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBloodFrenzy4" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_frenzy_4"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodfrenzy"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <requirement name="HasBuff" buff="buffaffixModBloodFrenzy4"/>
+                <passive_effect name="WalkSpeed" operation="perc_add" value=".2"/>
+                <passive_effect name="RunSpeed" operation="perc_add" value=".2"/>
+                <passive_effect name="CrouchSpeed" operation="perc_add" value=".2"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBloodFrenzy5" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_frenzy_5"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodfrenzy"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <requirement name="HasBuff" buff="buffaffixModBloodFrenzy5"/>
+                <passive_effect name="WalkSpeed" operation="perc_add" value=".25"/>
+                <passive_effect name="RunSpeed" operation="perc_add" value=".25"/>
+                <passive_effect name="CrouchSpeed" operation="perc_add" value=".25"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBloodFrenzy6" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_frenzy_6"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodfrenzy"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <requirement name="HasBuff" buff="buffaffixModBloodFrenzy6"/>
+                <passive_effect name="WalkSpeed" operation="perc_add" value=".3"/>
+                <passive_effect name="RunSpeed" operation="perc_add" value=".3"/>
+                <passive_effect name="CrouchSpeed" operation="perc_add" value=".3"/>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModBloodFrenzy7" type="attachment" installable_tags="armor" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_blood_frenzy_7"/>
+            <property name="Group" value="Armor Mods"/>
+            <property name="Tags" value="affix_mod,bloodfrenzy"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <requirement name="HasBuff" buff="buffaffixModBloodFrenzy7"/>
+                <passive_effect name="WalkSpeed" operation="perc_add" value=".5"/>
+                <passive_effect name="RunSpeed" operation="perc_add" value=".5"/>
+                <passive_effect name="CrouchSpeed" operation="perc_add" value=".5"/>
+            </effect_group>
+        </item_modifier>
+    </append>
+
     <!-- Shock % -->
     <append xpath="/item_modifiers">
         <item_modifier name="affixModShock1" type="attachment" installable_tags="tool,weapon" blocked_tags="noMods">
@@ -4330,6 +4549,94 @@
                 <triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffShocked" duration="10">
                     <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="35"/>
                 </triggered_effect>
+            </effect_group>
+        </item_modifier>
+    </append>
+
+    <!-- Overcharge -->
+    <append xpath="/item_modifiers">
+        <item_modifier name="affixModOvercharge1" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_overcharge_1"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,overcharge"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value=".075">
+                    <requirement name="HasBuff" target="other" buff="buffShocked,buffTwitchShocked"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOvercharge2" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_overcharge_2"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,overcharge"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value=".15">
+                    <requirement name="HasBuff" target="other" buff="buffShocked,buffTwitchShocked"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOvercharge3" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_overcharge_3"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,overcharge"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value=".225">
+                    <requirement name="HasBuff" target="other" buff="buffShocked,buffTwitchShocked"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOvercharge4" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_overcharge_4"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,overcharge"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value=".3">
+                    <requirement name="HasBuff" target="other" buff="buffShocked,buffTwitchShocked"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOvercharge5" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_overcharge_5"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,overcharge"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value=".375">
+                    <requirement name="HasBuff" target="other" buff="buffShocked,buffTwitchShocked"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOvercharge6" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_overcharge_6"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,overcharge"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value=".45">
+                    <requirement name="HasBuff" target="other" buff="buffShocked,buffTwitchShocked"/>
+                </passive_effect>
+            </effect_group>
+        </item_modifier>
+        <item_modifier name="affixModOvercharge7" type="attachment" installable_tags="weapon,tool" blocked_tags="noMods">
+            <property name="Extends" value="modGeneralMaster" param1="CustomIcon"/>
+            <property name="CustomIcon" value="ui_overcharge_7"/>
+            <property name="Group" value="Weapon Mods"/>
+            <property name="Tags" value="affix_mod,overcharge"/>
+            <property name="MaxModsAllowed" value="6"/>
+            <effect_group tiered="false">
+                <passive_effect name="EntityDamage" operation="perc_add" value=".6">
+                    <requirement name="HasBuff" target="other" buff="buffShocked,buffTwitchShocked"/>
+                </passive_effect>
             </effect_group>
         </item_modifier>
     </append>

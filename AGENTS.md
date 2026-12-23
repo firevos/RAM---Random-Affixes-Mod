@@ -12,7 +12,7 @@ These instructions apply throughout this repository. Use the 7 Days to Die runti
 ## Ticket workflow
 
 - When starting work on a ticket, move it to `in progress` in the ticket tracker.
-- When the work is complete and ready for testing, move the ticket to `testing`.
+- When implementation is complete and ready for the testing sub-agent, move the ticket to `testing`.
 
 ## Where changes belong
 
@@ -27,12 +27,19 @@ Organize by feature under `WeaponAffixesProject/`. Keep the root for `BuffMod.cs
 | `RamBench/` | Storage scans, sources, filtering, sorting, paging and bench actions. Keep scans separate from display controllers. |
 | `UpgradeSystem/` | Kill tracking, upgrade cycles, ascension metadata and the kill-counter display. |
 | `Challenges/` | Challenge objectives, milestones and shared `ChallengeEvents`. |
+| `Journal/` | RAM Journal entry selection and display. Add page keys and localized titles and bodies through XUi configuration and localization. |
 | `Settings/` | Sandbox option definitions, registration and dynamic localization tokens. |
 | `HarmonyPatches/` | Shared game entry points such as combat, death and ammunition. |
 | `UI/` and `Infrastructure/` | Shared item controls in `UI/`. Game compatibility helpers and diagnostics in `Infrastructure/`. |
 | `Tools/` and `tmp/` | Reusable development checks in `Tools/`. Isolated probes, saves, logs and scratch output in ignored `tmp/`. |
 
 Keep the main mod's configuration and assets in `zzRandomAffixesMod/`. Keep optional vanilla-bonus changes in `zzRAMRemoveVanillaBonuses/`. Icon tooling lives in `Helper Scripts/` and shares `tier_icons.py`. Update the README and this guide when paths or workflows change.
+
+## New affix icons
+
+- When a ticket requests a new affix and an icon, use the existing icons in `OriginalIcons/` as style references. Create a 160×160 PNG with a fully white (`#FFFFFF`) design on a transparent background.
+- Name the original `ui_{affix_name}_1.png` and save it in `C:\Users\thoma\Documents\Github\RAM---Random-Affixes-Mod\OriginalIcons`.
+- Use `Helper Scripts/make_all_tier_icons.py` to generate all seven rarity variants (`_1` through `_7`). Pass a temporary input folder containing only the new source icon and `zzRandomAffixesMod/UIAtlases/ItemIconAtlas/` as the output folder. Reference the generated icons in the corresponding affix tiers in `Config/item_modifiers.xml`.
 
 ## Code quality and performance
 
@@ -53,6 +60,15 @@ Keep the main mod's configuration and assets in `zzRandomAffixesMod/`. Keep opti
 - Keep normal tiers 1–6, Godlike tier 7 and zero-based tier indices distinct. Preserve duplicate-family exclusions, stacking rules, fallback order, random draw order and probability boundaries during refactors. Compare seeded outcomes as well as aggregate rates.
 - Keep inventory changes consistent. Revalidate the source and capacity before moving items, charge only for successful actions, preserve sibling modifiers, and fire each intended challenge event once. Refresh affected UI after the change.
 - Treat XML controller names, namespaces, assembly names, Harmony targets, item IDs, localization keys, sandbox IDs and saved metadata keys as compatibility contracts. If a change requires renaming one, update all references and address existing saves explicitly.
+
+## Testing delegation
+
+- For every implementation requiring verification, the implementation agent delegates testing to a single sub-agent using `spawn_agent` with `model="gpt-6-luna"` and `fork_turns="none"`. Always select GPT-6 Luna explicitly, regardless of the model implementing the change. Batch all related checks into that handoff.
+- The implementation agent must complete the requested source and configuration changes, review its diff, and preserve any pre-change candidate or fixture needed for a baseline test. It does not run builds, compatibility checks, test probes or runtime tests itself.
+- Give the testing sub-agent the original request, repository path, changed files, expected behavior, relevant baseline or reproduction steps, and any deployment restrictions. Instruct it to read this guide, perform the applicable checks below, and own verification and deployment through completion. Tell it that it is the testing agent so it does not delegate the tests again.
+- After successfully spawning Luna, the implementation agent immediately ends its turn with a brief implementation summary and pending testing status. Do not call `wait_agent`, poll the sub-agent, wait passively, or keep the parent turn open. Allow Luna to continue independently.
+- The testing sub-agent builds and tests the final candidate, fixes recoverable test setup or build problems within the requested scope, and reruns affected checks as needed. Its final report includes passed and failed assertions, expected and actual behavior, remaining checks, relevant log paths, candidate hashes and packaging/deployment status. Never deploy a candidate that failed required checks.
+- Once all testing work is finished, the testing sub-agent returns the complete report as its final answer and retains its evidence with the test logs. If a failure requires further implementation work, report the precise failure and leave deployment pending. The implementation agent may review results and address unresolved failures when the user resumes the task in a later turn.
 
 ## Build and compatibility checks
 
@@ -76,11 +92,11 @@ Validate affected XML against the installed game, including patch order and over
 
 ## Required tests
 
-For every new affix and every update to 7 Days to Die mod behavior or configuration, run relevant tests in an **actual, isolated game instance** before declaring the work complete. This includes XML-only changes. Build success, XML validation, compatibility checks, probability calculations, and tests with mocked game APIs are useful checks, but they do not establish that an affix works in the game.
+For every new affix and every update to 7 Days to Die mod behavior or configuration, the testing sub-agent runs relevant tests in an **actual, isolated game instance** before declaring verification complete. This includes XML-only changes. Build success, XML validation, compatibility checks, probability calculations, and tests with mocked game APIs are useful checks, but they do not establish that an affix works in the game.
 
 - For refactors affecting runtime code, capture the original behavior where practical. Run the same fixtures against the final candidate and investigate unexpected differences. Focus on the affected paths and shared callers.
 - For inventory or bench changes, exercise real actions with valid inputs, missing costs, full inventory and changed source slots as applicable. Check item counts, costs, selection, ordering and progression before and after each operation.
-- Reproduce a reported bug before changing its implementation whenever possible.
+- Reproduce a reported bug against the pre-change candidate whenever possible, then run the same reproduction against the final candidate.
 - Test the final candidate, including its XML, DLL, and relevant assets. Verify from the startup log which mod files the game actually loaded.
 - Compare a baseline without the affix against the equipped affix. Test the normal mod slots and the dedicated affix slots whenever both are supported.
 - Verify the affected quality values, installation restrictions, stacking behavior, and relevant edge cases. Temporary Godlike test values must agree with their descriptions; restore intended values when requested.
@@ -90,7 +106,7 @@ For every new affix and every update to 7 Days to Die mod behavior or configurat
 - Record the fixture, equipped modifiers, expected result, measured result, and log location. Report the scope of the test accurately: headless runtime tests do not verify UI appearance or every multiplayer scenario.
 - If a runtime test cannot run, explain the concrete blocker and what remains unverified. Do not claim a gameplay fix was verified from static checks alone.
 
-Documentation-only changes do not require starting the game. For standalone tooling changes, test the affected commands on temporary inputs and compare outputs. If the generated files change the shipped mod, verify those files in the game too.
+Documentation-only changes do not require starting the game or delegating runtime tests. For standalone tooling changes, the testing sub-agent tests the affected commands on temporary inputs and compares outputs. If the generated files change the shipped mod, verify those files in the game too.
 
 ## Preparing an isolated runtime test
 
@@ -147,7 +163,7 @@ When diagnosing a user's save, read a **copy** of the needed files. For saved it
 
 ## Before handing back the work
 
-- Review `git status --short`, `git diff` and `git diff --check`. Inspect new files as well as tracked edits. Confirm that file moves preserved references and no probe code, saves, logs, build directories or unrelated generated assets entered the package.
+- The implementation agent reviews `git status --short`, `git diff` and `git diff --check` before delegation. The testing sub-agent repeats the review after verification. Inspect new files as well as tracked edits. Confirm that file moves preserved references and no probe code, saves, logs, build directories or unrelated generated assets entered the package.
 - When updating the distributable after C# changes, copy the **exact tested DLL** to `zzRandomAffixesMod/WeaponAffixesProject.dll`. Compare SHA-256 hashes with `Get-FileHash`. Keep evidence for that candidate. If the DLL, configuration or relevant assets change again, rerun the affected checks before shipping.
 - After relevant checks pass, deploy game changes to the live game's `Mods` folder by default. Verify deployed files by hash. Do not deploy when the user explicitly requests otherwise. Do not commit, push or publish unless requested.
 - Summarize the main changes, why they matter, any intentional behavior changes and what was verified. Include relevant results, log locations, remaining limitations and whether the repository package or live installation changed.

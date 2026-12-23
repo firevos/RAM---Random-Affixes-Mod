@@ -10,6 +10,8 @@ internal static class AffixToken
     internal const string Reroll = "affixRerollToken";
     internal const string Swap = "affixSwapToken";
     internal const string Unlock = "affixUnlockToken";
+    internal const string Chaos = "affixChaosToken";
+    internal const string Ascension = "affixAscensionToken";
 
     internal static bool TryGet(XUi ui, EntityPlayerLocal player, string name, string missingKey,
         out ItemValue token, string sound = "ui_denied")

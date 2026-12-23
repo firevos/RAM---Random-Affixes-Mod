@@ -26,7 +26,7 @@ internal static class LootContainerTokenAbundance
         AffixToken.Reroll, AffixToken.Reroll, AffixToken.Reroll, AffixToken.Reroll, AffixToken.Reroll,
         AffixToken.Extraction, AffixToken.Extraction, AffixToken.Extraction,
         AffixToken.Swap, AffixToken.Swap, AffixToken.Swap,
-        AffixToken.Upgrade, AffixToken.Unlock
+        AffixToken.Upgrade, AffixToken.Unlock, AffixToken.Chaos
     };
 
     private static readonly HashSet<string> TokenNames = new(WeightedGlobalTokenNames) { "affixBlankToken" };

@@ -18,12 +18,15 @@ The [C# project](WeaponAffixesProject/WeaponAffixesProject.csproj) targets .NET 
 | `Tokens` | Inventory actions, token costs and assembly-window updates |
 | `Combining` | Merge previews, slot selection, transfer costs and combine-window patches |
 | `RamBench` | Storage scanning, affix sources, search, sorting and bench actions |
-| `UpgradeSystem` | Weapon progression, saved metadata and kill-counter display |
+| `UpgradeSystem` | Weapon and armor progression, saved metadata and kill-counter display |
 | `Challenges` | Challenge events, objective descriptions and equipment or loot milestones |
+| `Journal` | RAM Journal entries, page selection and reading window |
 | `Settings` | Sandbox options and dynamic localization values |
 | `UI` and `Infrastructure` | Shared item controls, game compatibility helpers and diagnostics |
 
 Keep feature-specific patches with the feature. Keep controller names and namespaces in sync with [the XUi configuration](zzRandomAffixesMod/Config/XUi_InGame/windows.xml). New affixes also need entries in [item_modifiers.xml](zzRandomAffixesMod/Config/item_modifiers.xml), [Localization.csv](zzRandomAffixesMod/Config/Localization.csv) and the appropriate icon atlas.
+
+To add a RAM Journal page, add its unique key to the comma-separated `entries` attribute of `windowRamJournal` in `XUi_InGame/windows.xml`. Add the matching body key and a title key ending in `_title` to `Localization.csv`. The journal lists pages in that order and handles paging and content scrolling automatically.
 
 Run these commands from the repository root. Replace the game path if needed.
 
@@ -33,4 +36,4 @@ dotnet build WeaponAffixesProject/WeaponAffixesProject.csproj "-p:GameDir=$gameD
 & ./WeaponAffixesProject/Tools/Verify-GameCompatibility.ps1 -GameDir $gameDir
 ```
 
-The checker resolves compiled game references, checks Harmony targets and XML controllers, and matches patch paths against the installed game's XML. Follow [the isolated runtime instructions](AGENTS.md) to verify gameplay. The build writes to `WeaponAffixesProject/bin/Debug`. The distributable DLL and assets live in [zzRandomAffixesMod](zzRandomAffixesMod).
+The checker resolves compiled game references, checks Harmony targets and XML controllers, and matches patch paths against the installed game's XML. For agent-driven changes, the implementation agent ends its turn after delegating verification, deployment and results reporting to GPT-6 Luna. See [the testing delegation and isolated runtime instructions](AGENTS.md). The build writes to `WeaponAffixesProject/bin/Debug`. The distributable DLL and assets live in [zzRandomAffixesMod](zzRandomAffixesMod).

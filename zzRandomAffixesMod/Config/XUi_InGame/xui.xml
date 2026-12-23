@@ -1,4 +1,10 @@
 <configs>
+    <insertAfter xpath="/xui/window_group[@name='players']">
+        <window_group name="ramJournal">
+            <window name="windowRamJournal"/>
+        </window_group>
+    </insertAfter>
+
     <append xpath="/xui">
         <window_group name="workstation_ramAffixBench" controller="WeaponAffixesProject.XUiC_RamBenchWindowGroup,WeaponAffixesProject" open_backpack_on_open="true" close_compass_on_open="true" defaultselected="affixGrid">
             <window name="windowCraftingList" visible="false"/>

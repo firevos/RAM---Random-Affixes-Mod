@@ -1,4 +1,32 @@
 <configs>
+    <!-- Extend only the inventory navigation header. Retain the Creative tab and gamepad paging. -->
+    <setattribute xpath="/windows/window[@name='windowPagingHeader']" name="size">650,43</setattribute>
+    <setattribute xpath="/windows/window[@name='windowPagingHeader']" name="pos">-325,-9</setattribute>
+    <setattribute xpath="/windows/window[@name='windowPagingHeader']/sprite[@style='paging.window.background']" name="size">644,37</setattribute>
+    <set xpath="/windows/window[@name='windowPagingHeader']/iconbutton[@name='Creative']/@pos">626,-21</set>
+    <set xpath="/windows/window[@name='windowPagingHeader']/gamepad_icon[@name='RB_Icon']/@pos">658,-20</set>
+    <insertAfter xpath="/windows/window[@name='windowPagingHeader']/iconbutton[@name='Players']">
+        <iconbutton pos="576,-21" depth="3" selectable="true" collider_scale="1.5" name="RamJournal" sprite="ui_game_symbol_book" tooltip_key="xuiRamJournal" snap="false" gamepad_selectable="false"/>
+    </insertAfter>
+
+    <!-- A dedicated five-row RAM layout. Keep the overall height close to the vanilla four weather rows. -->
+    <insertAfter xpath="/windows/window[@name='windowChallengeList']/rect[@name='content']/grid[@name='weatherList']">
+        <grid name="ramChallengeList" display_key="ram" rows="5" cols="1" pos="6,-49" width="650" height="660"
+              cell_width="650" cell_height="132" repeat_content="true" arrangement="vertical" controller="ChallengeGroupList">
+            <rect name="0" width="650" height="132" style="scroll" controller="ChallengeGroupEntry">
+                <sprite depth="3" name="backgroundMain" sprite="menu_empty3px" pos="-3,3" width="650" height="132" color="[black]" type="sliced" fillcenter="false"/>
+                <sprite depth="1" name="background" pos="-1,1" height="130" width="647" color="[darkGrey]" type="sliced"/>
+                <label depth="4" pos="10,-3" width="290" height="29" text="{groupname}" font_size="28" color="[white]"/>
+                <label depth="4" pos="300,-3" width="330" height="29" text="{groupreward}" font_size="26" color="[selectedColor]" justify="right" overflow="shrinkcontent"/>
+                <grid depth="6" name="newList" rows="1" cols="7" pos="35,-32" width="581" height="74" cell_width="83" cell_height="74"
+                      repeat_content="true" arrangement="horizontal" controller="ChallengeEntryList">
+                    <weather_challenge_entry name="0"/>
+                </grid>
+                <label depth="4" pos="10,-108" width="630" height="21" text="{groupobjective}" font_size="22" color="[disabledLabelColor]" overflow="shrinkcontent"/>
+            </rect>
+        </grid>
+    </insertAfter>
+
     <set xpath="/windows/window[@name='windowAssemble']/rect[@name='content']//grid[@name='cosmeticparts']/preceding-sibling::rect[@name='header'][1]/@pos">
         -387, 46
     </set>
@@ -35,16 +63,70 @@
         </rect>
     </insertBefore>
 
-    <append xpath="/windows/window[@name='CharacterFrameWindow']//rect[@controller='TabSelectorTab' and @tab_key='stats2']">
-        <rect name="ramHeldWeaponKills" pos="0,-510" width="327" height="30" controller="XUiC_ActiveItemKillsUpgrades,WeaponAffixesProject" visible="{kustatsvisible}">
-            <sprite depth="8" sprite="menu_empty3px" height="33" color="[black]" type="sliced" fillcenter="false" />
-            <sprite depth="1" color="[darkGrey]" type="sliced" />
-            <label depth="3" pos="10,-17" width="200" height="27" font_size="26" text_key="ramHeldWeaponKills" pivot="left" justify="left" color="[white]" />
-            <label depth="3" pos="320,-17" width="105" height="27" font_size="26" text="{kills}/{nextUpgrade}" justify="right" color="[selectedColor]" pivot="right" />
+    <!-- Use unused vanilla stats rows for weapon and armor kill progress. -->
+    <set xpath="/windows/window[@name='CharacterFrameWindow']//rect[@tab_key='stats2']/grid/@repeat_content">false</set>
+    <setattribute xpath="/windows/window[@name='CharacterFrameWindow']//rect[@tab_key='stats2']/grid" name="controller">XUiC_ArmorKillsUpgrades,WeaponAffixesProject</setattribute>
+    <remove xpath="/windows/window[@name='CharacterFrameWindow']//rect[@tab_key='stats2']/grid/player_stats_generic_entry" />
+    <append xpath="/windows/window[@name='CharacterFrameWindow']//rect[@tab_key='stats2']/grid">
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="1" />
+        <player_stats_generic_entry backgroundcolor="[darkGrey]" index="2" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="3" />
+        <player_stats_generic_entry backgroundcolor="[darkGrey]" index="4" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="5" />
+        <player_stats_generic_entry backgroundcolor="[darkGrey]" index="6" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="7" />
+        <player_stats_generic_entry backgroundcolor="[darkGrey]" index="8" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="9" />
+        <player_stats_generic_entry backgroundcolor="[darkGrey]" index="10" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="11" />
+        <player_stats_generic_entry backgroundcolor="[darkGrey]" index="12" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="13" />
+        <player_stats_generic_entry backgroundcolor="[darkGrey]" index="14" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="15" />
+        <player_stats_generic_entry backgroundcolor="[darkGrey]" index="16" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="17" />
+        <rect name="ramHeldWeaponKills" height="33" controller="XUiC_ActiveItemKillsUpgrades,WeaponAffixesProject">
+            <player_stats_entry backgroundcolor="[darkGrey]" textcontent="{# kustatsvisible ? localization('ramHeldWeaponKills') : ''}" valuecontent="{# kustatsvisible ? kills + '/' + nextUpgrade : ''}" />
         </rect>
+        <player_stats_entry backgroundcolor="[darkestGrey]" textcontent="{ramarmortitle0}" valuecontent="{ramarmorkills0}" />
+        <player_stats_entry backgroundcolor="[darkGrey]" textcontent="{ramarmortitle1}" valuecontent="{ramarmorkills1}" />
+        <player_stats_entry backgroundcolor="[darkestGrey]" textcontent="{ramarmortitle2}" valuecontent="{ramarmorkills2}" />
+        <player_stats_entry backgroundcolor="[darkGrey]" textcontent="{ramarmortitle3}" valuecontent="{ramarmorkills3}" />
+        <player_stats_generic_entry backgroundcolor="[darkestGrey]" index="23" />
     </append>
 
     <append xpath="/windows">
+        <!-- Add page localization keys to entries in reading order. Each key has a matching _title key. -->
+        <window name="windowRamJournal" width="1100" height="655" panel="Center" cursor_area="true"
+                controller="WeaponAffixesProject.XUiC_RamJournal,WeaponAffixesProject" entries="ramJournalWelcome,ramJournalAffixes,ramJournalRarity,ramJournalSlots,ramJournalProgression,ramJournalLootBonuses,ramJournalTokens,ramJournalBlankToken,ramJournalRerollToken,ramJournalExtractionToken,ramJournalSwapToken,ramJournalUpgradeToken,ramJournalUnlockToken,ramJournalChaosToken,ramJournalAscensionToken,ramJournalMagicFind,ramJournalMagicSlayer,ramJournalChallenges,ramJournalBasics,ramJournalIntermediate,ramJournalAdvanced,ramJournalExpert,ramJournalLegendary,ramJournalWorldSettings,ramJournalWorkstation,ramJournalCombining,ramJournalSets,ramJournalLootGoblin,ramJournalDebilitator,ramJournalPyromancer,ramJournalUniques,ramJournalVanillaBonuses">
+            <rect name="header" height="43" depth="1">
+                <headerbg/>
+                <sprite depth="2" style="icon32px" pos="4,-5" sprite="ui_game_symbol_book"/>
+                <label style="header.name" width="1050" text_key="xuiRamJournal"/>
+            </rect>
+            <rect name="entryPanel" pos="0,-46" width="340" height="609" depth="1">
+                <boxbg/>
+                <grid name="entryList" pos="6,-6" rows="12" cols="1" cell_width="328" cell_height="45" repeat_content="true" arrangement="vertical" hide_inactive="false">
+                    <simplebutton name="entry" width="328" height="42" justify="left" font_size="24"/>
+                </grid>
+                <simplebutton name="previousPage" pos="6,-555" width="90" height="42" caption_key="xuiRamJournalPrevious" font_size="22"/>
+                <label name="pageNumber" pos="170,-576" width="140" height="36" pivot="center" justify="center" text="{ramjournalpage}" font_size="24"/>
+                <simplebutton name="nextPage" pos="244,-555" width="90" height="42" caption_key="xuiRamJournalNext" font_size="22"/>
+            </rect>
+            <rect name="readingPanel" pos="346,-46" width="754" height="609" depth="1">
+                <boxbg/>
+                <label name="entryTitle" depth="3" pos="14,-12" width="726" height="48" text="{ramjournaltitle}" font_size="32"/>
+                <rect name="entryContent" pos="14,-66" width="726" height="529" depth="2" on_scroll="true" gamepad_selectable="true" snap="false" use_selection_box="true">
+                    <defaultscrollbar/>
+                    <scrollview name="entryScroll" pos="0,0" width="706" height="529" clippingsoftness="0,10" resetpositiononopen="false" updatepositiononopen="false">
+                        <table name="entryBodyLayout" pos="8,-6" width="690" reposition_twice="true">
+                            <label name="entryText" depth="4" width="690" height="34" text="{ramjournaltext}" font_size="26" color="[white]" justify="left" pivot="topleft" overflow="resizeheight"/>
+                        </table>
+                    </scrollview>
+                </rect>
+            </rect>
+        </window>
+
         <window name="windowRamAffixDetails" width="629" height="419" panel="Right" cursor_area="true" controller="WeaponAffixesProject.XUiC_RamAffixDetails,WeaponAffixesProject">
             <rect name="header" height="43" depth="1">
                 <headerbg/>

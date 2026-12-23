@@ -19,6 +19,8 @@ internal static class AffixUtils
 
     internal static readonly FastTags<TagGroup.Global> ToolTag = FastTags<TagGroup.Global>.GetTag("tool");
 
+    private static readonly FastTags<TagGroup.Global> BleedWeaponTags = FastTags<TagGroup.Global>.Parse("tool,melee");
+
     internal const int MaxNormallyObtainableAffixTier = 6;
 
     internal const int MaxRecognizedAffixTier = 7;
@@ -192,6 +194,21 @@ internal static class AffixUtils
         var tiers = new List<int>();
         AddTiers(item, FastTags<TagGroup.Global>.GetTag(tagName), NormalizeAffixLookupText(tagName), tiers);
         return tiers;
+    }
+
+    internal static ItemValue GetBleedSourceItem(EntityBuffs buffs, int instigatorId, string instigatorItemName)
+    {
+        if (buffs.parent == null || instigatorId == buffs.parent.entityId ||
+            buffs.parent.world?.GetEntity(instigatorId) is not EntityPlayer player)
+            return null;
+
+        ItemValue item = player.inventory?.holdingItemItemValue;
+        if (item == null || item.IsEmpty() || !item.ItemClass.ItemTags.Test_AnySet(BleedWeaponTags) ||
+            (!string.IsNullOrEmpty(instigatorItemName) &&
+             !string.Equals(item.ItemClass.Name, instigatorItemName, StringComparison.OrdinalIgnoreCase)))
+            return null;
+
+        return item;
     }
 
     internal static List<int> GetAllAffixesFromArmor(EntityPlayer player, string tagName)

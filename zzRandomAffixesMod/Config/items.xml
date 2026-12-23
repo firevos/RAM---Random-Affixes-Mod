@@ -153,6 +153,22 @@
             <property name="SoundPickup" value="coins_grab"/>
             <property name="SoundPlace" value="coins_place"/>
         </item>
+
+        <item name="affixChaosToken">
+            <property name="Tags" value="chaos,ramTokenLootBonus"/>
+            <property name="HoldType" value="45"/>
+            <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+            <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+            <property name="Material" value="MresourceScrapBrassSmall"/>
+            <property name="MeltTimePerUnit" value=".4"/>
+            <property name="Weight" value="100"/>
+            <property name="Stacknumber" value="10"/>
+            <property name="EconomicValue" value="4500"/>
+            <property name="EconomicBundleSize" value="1"/>
+            <property name="SellableToTrader" value="false"/>
+            <property name="SoundPickup" value="coins_grab"/>
+            <property name="SoundPlace" value="coins_place"/>
+        </item>
     </insertBefore>
 
     <insertBefore xpath="/items/item[@name='questRewardT1BookBundle']">
@@ -164,7 +180,7 @@
             <property name="ItemTypeIcon" value="bundle"/>
             <property name="DescriptionKey" value="questRewardTokenBundleDesc"/>
             <property class="Action0">
-                <property name="Random_item" value="affixRerollToken,affixExtractionToken,affixSwapToken,affixUpgradeToken"/>
+                <property name="Random_item" value="affixRerollToken,affixExtractionToken,affixSwapToken,affixUpgradeToken,affixChaosToken"/>
                 <property name="Random_item_count" value="1,1,1,1,1,1,1,1,1,1"/>
                 <property name="Random_count" value="10"/>
             </property>
@@ -738,4 +754,14 @@
             </property>
         </item>
     </insertAfter>
+
+    <!-- Initialize kill progression on all modifiable armor, including RAM's unique items. -->
+    <append xpath="/items/item[property[@name='Tags' and contains(concat(',', @value, ','), ',armor,') and not(contains(concat(',', @value, ','), ',noMods,'))]]">
+        <effect_group name="armor kill count">
+            <triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="kills"/>
+            <triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="upgrades"/>
+            <triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="nextUpgrade"/>
+            <triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="lastUpgrade"/>
+        </effect_group>
+    </append>
 </configs>

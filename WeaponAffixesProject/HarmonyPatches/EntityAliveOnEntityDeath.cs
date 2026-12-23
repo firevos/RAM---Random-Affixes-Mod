@@ -15,11 +15,16 @@ public static class EntityAliveOnEntityDeath
         if (player == null) return;
 
         ItemValue heldItem = player.inventory?.holdingItemItemValue;
-        if (heldItem == null || heldItem.IsEmpty()) return;
+        if (heldItem == null || heldItem.IsEmpty())
+        {
+            ArmorUpgrades.OnZombieKilled(player, 1);
+            return;
+        }
 
         // The killing hit can occur while the firing action is still running.
         int killCount = AffixBonusKills.CheckBonusKills(__instance, player, heldItem);
         GameManager.Instance.StartCoroutine(ApplyKillEffectsAfterShot(player, heldItem, killCount));
+        ArmorUpgrades.OnZombieKilled(player, killCount);
     }
 
     private static System.Collections.IEnumerator ApplyKillEffectsAfterShot(EntityPlayerLocal player, ItemValue heldItem, int killCount)

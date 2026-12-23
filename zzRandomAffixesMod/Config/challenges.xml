@@ -1,6 +1,6 @@
 <configs>
     <insertAfter xpath="/challenges/challenge_category[@name='Biome Progression']">
-        <challenge_category name="RAM" title_key="xuiRAM" icon="ui_game_symbol_extract" display_key="weather"/>
+        <challenge_category name="RAM" title_key="xuiRAM" icon="ui_game_symbol_extract" display_key="ram"/>
     </insertAfter>
 
     <insertAfter xpath="/challenges/challenge_group[@name='Wasteland Survival']">
@@ -12,6 +12,9 @@
 
         <challenge_group category="RAM" name="RAM Advanced" title_key="challengeGroupRAMAdvanced"
             reward_text_key="challengeRewardBonusRAMAdvanced" objective_text_key="challengeObjectiveBonusRAMAdvanced" reward_event="challenge_reward_2000" hidden_by="Basics"/>
+
+        <challenge_group category="RAM" name="RAM Expert" title_key="challengeGroupRAMExpert"
+            reward_text_key="challengeRewardBonusRAMExpert" objective_text_key="challengeObjectiveBonusRAMExpert" hidden_by="Basics"/>
 
         <challenge_group category="RAM" name="RAM Legendary" title_key="challengeGroupRAMLegendary"
             reward_text_key="challengeRewardBonusRAMLegendary" objective_text_key="challengeObjectiveBonusRAMLegendary" reward_event="challenge_group_legendary" hidden_by="Basics"/>
@@ -147,6 +150,36 @@
             short_description_key="challengeGetElevenAffixesShort" description_key="challengeGetElevenAffixesDesc"
             reward_text_key="challenge_reward_2000xp" reward_event="challenge_reward_2000">
             <objective type="UseItem" item="affixModEntityDamageBase5" count="1"/>
+        </challenge>
+
+        <!-- Expert: reserve seven display slots. The placeholder item name is deliberately never emitted by RAM challenge events. -->
+        <challenge name="RAMExpertPlaceholder01" title_key="challengeRAMExpertPlaceholder" icon="ui_challenge_ascend_weapon" group="RAM Expert"
+            short_description_key="challengeRAMExpertPlaceholderShort" description_key="challengeRAMExpertPlaceholderDesc" reward_event="" reward_text_key="challengeRewardBonusRAMExpert">
+            <objective type="UseItem" item="ramExpertPlaceholderObjective" count="1" override_text_key="challengeRAMExpertPlaceholderObjective"/>
+        </challenge>
+        <challenge name="RAMExpertPlaceholder02" title_key="challengeRAMExpertPlaceholder" icon="ui_challenge_ascend_weapon" group="RAM Expert"
+            short_description_key="challengeRAMExpertPlaceholderShort" description_key="challengeRAMExpertPlaceholderDesc" reward_event="" reward_text_key="challengeRewardBonusRAMExpert">
+            <objective type="UseItem" item="ramExpertPlaceholderObjective" count="1" override_text_key="challengeRAMExpertPlaceholderObjective"/>
+        </challenge>
+        <challenge name="RAMExpertPlaceholder03" title_key="challengeRAMExpertPlaceholder" icon="ui_challenge_ascend_weapon" group="RAM Expert"
+            short_description_key="challengeRAMExpertPlaceholderShort" description_key="challengeRAMExpertPlaceholderDesc" reward_event="" reward_text_key="challengeRewardBonusRAMExpert">
+            <objective type="UseItem" item="ramExpertPlaceholderObjective" count="1" override_text_key="challengeRAMExpertPlaceholderObjective"/>
+        </challenge>
+        <challenge name="RAMExpertPlaceholder04" title_key="challengeRAMExpertPlaceholder" icon="ui_challenge_ascend_weapon" group="RAM Expert"
+            short_description_key="challengeRAMExpertPlaceholderShort" description_key="challengeRAMExpertPlaceholderDesc" reward_event="" reward_text_key="challengeRewardBonusRAMExpert">
+            <objective type="UseItem" item="ramExpertPlaceholderObjective" count="1" override_text_key="challengeRAMExpertPlaceholderObjective"/>
+        </challenge>
+        <challenge name="RAMExpertPlaceholder05" title_key="challengeRAMExpertPlaceholder" icon="ui_challenge_ascend_weapon" group="RAM Expert"
+            short_description_key="challengeRAMExpertPlaceholderShort" description_key="challengeRAMExpertPlaceholderDesc" reward_event="" reward_text_key="challengeRewardBonusRAMExpert">
+            <objective type="UseItem" item="ramExpertPlaceholderObjective" count="1" override_text_key="challengeRAMExpertPlaceholderObjective"/>
+        </challenge>
+        <challenge name="RAMExpertPlaceholder06" title_key="challengeRAMExpertPlaceholder" icon="ui_challenge_ascend_weapon" group="RAM Expert"
+            short_description_key="challengeRAMExpertPlaceholderShort" description_key="challengeRAMExpertPlaceholderDesc" reward_event="" reward_text_key="challengeRewardBonusRAMExpert">
+            <objective type="UseItem" item="ramExpertPlaceholderObjective" count="1" override_text_key="challengeRAMExpertPlaceholderObjective"/>
+        </challenge>
+        <challenge name="RAMExpertPlaceholder07" title_key="challengeRAMExpertPlaceholder" icon="ui_challenge_ascend_weapon" group="RAM Expert"
+            short_description_key="challengeRAMExpertPlaceholderShort" description_key="challengeRAMExpertPlaceholderDesc" reward_event="" reward_text_key="challengeRewardBonusRAMExpert">
+            <objective type="UseItem" item="ramExpertPlaceholderObjective" count="1" override_text_key="challengeRAMExpertPlaceholderObjective"/>
         </challenge>
 
         <!-- Legendary -->

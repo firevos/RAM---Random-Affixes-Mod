@@ -18,9 +18,7 @@ internal static class AffixSystem
             try
             {
                 var item = stack?.itemValue;
-                if (item?.ItemClass == null || item.ModificationCount == 0 || item.Quality == 0 ||
-                    item.ItemClass.HasAnyTags(FastTags<TagGroup.Global>.GetTag("noMods")) ||
-                    !AffixUtils.IsEquipment(item.ItemClass))
+                if (!CanRollLootAffixes(item))
                     continue;
 
                 if (item.TryGetMetadata(AffixesRolledMetadataKey, out float rolled) && rolled > 0)
@@ -33,6 +31,34 @@ internal static class AffixSystem
                     Log.Out($"Failed to roll loot affixes: '{e}'");
             }
         }
+    }
+
+    private static bool CanRollLootAffixes(ItemValue item) =>
+        item?.ItemClass != null && item.ModificationCount > 0 && item.Quality > 0 &&
+        !item.ItemClass.HasAnyTags(FastTags<TagGroup.Global>.GetTag("noMods")) && AffixUtils.IsEquipment(item.ItemClass);
+
+    internal static bool CanChaosReroll(ItemValue item) =>
+        CanRollLootAffixes(item) && !item.IsEmpty() && !item.ItemClass.HasAnyTags(AffixUtils.UniqueAffixTag);
+
+    internal static bool TryCreateChaosReroll(ItemValue original, EntityPlayer player, out ItemValue result)
+    {
+        result = null;
+        if (!CanChaosReroll(original))
+            return false;
+
+        // Stage the roll on a copy so a failed roll leaves the original item untouched.
+        ItemValue candidate = original.Clone();
+        // Match the cosmetic-slot initialization of a freshly created ItemValue.
+        candidate.ResizeCosmeticMods(0);
+        if (candidate.ItemClass.HasAnyTags(ItemClassModifier.CosmeticItemTags))
+            candidate.ResizeCosmeticMods(1);
+
+        if (!RollLootAffixes(candidate, player))
+            return false;
+
+        WeaponUpgrades.ResetProgressForChaos(candidate, player);
+        result = candidate;
+        return true;
     }
 
     internal static void ApplyUniqueAffixes(ItemValue itemValue)
@@ -61,9 +87,14 @@ internal static class AffixSystem
             return;
         }
 
+        RollLootAffixes(itemValue, player);
+    }
+
+    private static bool RollLootAffixes(ItemValue itemValue, EntityPlayer player)
+    {
         var pool = new AffixPool(itemValue);
         if (pool.IsEmpty)
-            return;
+            return false;
 
         int remaining = CountModsToApply(itemValue, player);
         itemValue.SetMetadata(AffixesRolledMetadataKey, 1f);
@@ -75,7 +106,7 @@ internal static class AffixSystem
 
             int tier = AffixRarity.RollTierIndex(itemValue, player);
             if (!pool.TrySelect(tier, out var selected))
-                return;
+                break;
 
             itemValue.SetCosmeticMod(slot, new ItemValue(selected.Id));
             remaining--;
@@ -83,8 +114,10 @@ internal static class AffixSystem
                 break;
             pool.ExcludeFamily(selected);
             if (pool.IsEmpty)
-                return;
+                break;
         }
+        // A roll can legitimately produce zero affixes under low abundance settings.
+        return true;
     }
 
     internal static int CountModsToApply(ItemValue itemValue, EntityPlayer player)

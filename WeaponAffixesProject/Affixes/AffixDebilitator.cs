@@ -30,6 +30,8 @@ internal static class AffixDebilitator
 
     [ThreadStatic] private static bool spreading;
 
+    internal static bool IsSpreading => spreading;
+
     private sealed class TransferredTimer
     {
         internal string Name;
@@ -180,6 +182,9 @@ internal static class AffixDebilitator
                     BuffValue applied = nearest.Buffs.GetBuff(name);
                     if (applied == null)
                         continue;
+
+                    if (string.Equals(name, "buffInjuryBleeding", StringComparison.OrdinalIgnoreCase))
+                        AffixHemorrhage.TransferBonus(__instance, nearest.Buffs);
 
                     if (timedByCVar)
                     {

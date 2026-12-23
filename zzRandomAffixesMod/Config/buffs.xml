@@ -1,4 +1,61 @@
 <configs>
+    <!-- Hemorrhage: apply the inflicting weapon's bonus after vanilla computes the bleed damage. -->
+    <append xpath="/buffs/buff[@name='buffInjuryBleeding']/effect_group[triggered_effect[@cvar='$bleedAmount']]">
+        <triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$bleedAmount" operation="percentadd" value="@$ramHemorrhageBonus">
+            <requirement name="CVarCompare" cvar="$ramHemorrhageBonus" operation="GT" value="0"/>
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$bleedAmount" operation="percentadd" value="@$ramHemorrhageBonus">
+            <requirement name="CVarCompare" cvar="$ramHemorrhageBonus" operation="GT" value="0"/>
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="$ramHemorrhageBonus"/>
+    </append>
+
+    <!-- Blood Frenzy timers -->
+    <append xpath="/buffs">
+        <buff name="buffaffixModBloodFrenzy1" name_key="buffaffixModBloodFrenzy1Name" description_key="buffaffixModBloodFrenzy1Desc" showonhud="true" icon="ui_blood_frenzy" icon_color="255,255,255" remove_on_death="true">
+            <stack_type value="replace"/>
+            <duration value="2"/>
+            <display_value value="duration"/>
+            <display_value_format value="time"/>
+        </buff>
+        <buff name="buffaffixModBloodFrenzy2" name_key="buffaffixModBloodFrenzy2Name" description_key="buffaffixModBloodFrenzy2Desc" showonhud="true" icon="ui_blood_frenzy" icon_color="104,249,104" remove_on_death="true">
+            <stack_type value="replace"/>
+            <duration value="3"/>
+            <display_value value="duration"/>
+            <display_value_format value="time"/>
+        </buff>
+        <buff name="buffaffixModBloodFrenzy3" name_key="buffaffixModBloodFrenzy3Name" description_key="buffaffixModBloodFrenzy3Desc" showonhud="true" icon="ui_blood_frenzy" icon_color="56,166,246" remove_on_death="true">
+            <stack_type value="replace"/>
+            <duration value="4"/>
+            <display_value value="duration"/>
+            <display_value_format value="time"/>
+        </buff>
+        <buff name="buffaffixModBloodFrenzy4" name_key="buffaffixModBloodFrenzy4Name" description_key="buffaffixModBloodFrenzy4Desc" showonhud="true" icon="ui_blood_frenzy" icon_color="133,46,200" remove_on_death="true">
+            <stack_type value="replace"/>
+            <duration value="5"/>
+            <display_value value="duration"/>
+            <display_value_format value="time"/>
+        </buff>
+        <buff name="buffaffixModBloodFrenzy5" name_key="buffaffixModBloodFrenzy5Name" description_key="buffaffixModBloodFrenzy5Desc" showonhud="true" icon="ui_blood_frenzy" icon_color="214,209,98" remove_on_death="true">
+            <stack_type value="replace"/>
+            <duration value="6"/>
+            <display_value value="duration"/>
+            <display_value_format value="time"/>
+        </buff>
+        <buff name="buffaffixModBloodFrenzy6" name_key="buffaffixModBloodFrenzy6Name" description_key="buffaffixModBloodFrenzy6Desc" showonhud="true" icon="ui_blood_frenzy" icon_color="255,54,70" remove_on_death="true">
+            <stack_type value="replace"/>
+            <duration value="7"/>
+            <display_value value="duration"/>
+            <display_value_format value="time"/>
+        </buff>
+        <buff name="buffaffixModBloodFrenzy7" name_key="buffaffixModBloodFrenzy7Name" description_key="buffaffixModBloodFrenzy7Desc" showonhud="true" icon="ui_blood_frenzy" icon_color="255,213,74" remove_on_death="true">
+            <stack_type value="replace"/>
+            <duration value="10"/>
+            <display_value value="duration"/>
+            <display_value_format value="time"/>
+        </buff>
+    </append>
+
     <!-- Remove old armor full set bonuses -->
     <remove xpath="/buffs/buff[@name='buffLumberjackSetBonus']"/>
     <remove xpath="/buffs/buff[@name='buffPreacherSetBonus']"/>
@@ -2534,6 +2591,30 @@
         <buff name="buffRamSetPyromancer" name_key="buffRamSetPyromancerName" description_key="buffRamSetPyromancerDesc" tooltip_key="buffRamSetPyromancerTooltip" icon="ui_pyromancer_set_bonus_icon" showonhud="true" remove_on_death="true">
             <stack_type value="ignore"/>
             <duration value="0"/>
+        </buff>
+    </append>
+    <!-- Experimental frost: the elemental fire damage rate and duration with cold visuals. -->
+    <append xpath="/buffs">
+        <buff name="buffRamFrost" name_key="buffRamFrostName" description_key="buffRamFrostDesc" tooltip_key="buffRamFrostDesc" icon="ui_game_symbol_cold" icon_color="140,215,255">
+            <damage_type value="Cold"/>
+            <stack_type value="replace"/>
+            <duration value="10"/>
+            <display_value value="duration"/>
+            <effect_group>
+                <passive_effect name="HealthChangeOT" operation="base_subtract" value="1.5"/>
+                <triggered_effect trigger="onSelfBuffRemove" action="RemoveParticleEffectFromEntity" particle="p_ramFrost"/>
+                <triggered_effect trigger="onSelfDied" action="RemoveParticleEffectFromEntity" particle="p_ramFrost"/>
+            </effect_group>
+            <effect_group>
+                <requirement name="!IsSDCS"/>
+                <triggered_effect trigger="onSelfBuffStart" action="WeaponAffixesProject.Affixes.Frost.AttachRamFrost, WeaponAffixesProject" parent_transform="LOD0" shape_mesh="true"/>
+                <triggered_effect trigger="onSelfEnteredGame" action="WeaponAffixesProject.Affixes.Frost.AttachRamFrost, WeaponAffixesProject" parent_transform="LOD0" shape_mesh="true"/>
+            </effect_group>
+            <effect_group>
+                <requirement name="IsSDCS"/>
+                <triggered_effect trigger="onSelfBuffStart" action="WeaponAffixesProject.Affixes.Frost.AttachRamFrost, WeaponAffixesProject" parent_transform=".body" shape_mesh="true"/>
+                <triggered_effect trigger="onSelfEnteredGame" action="WeaponAffixesProject.Affixes.Frost.AttachRamFrost, WeaponAffixesProject" parent_transform=".body" shape_mesh="true"/>
+            </effect_group>
         </buff>
     </append>
     <!-- Keep the last damage rate active for extended burns. -->
