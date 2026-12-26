@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 namespace WeaponAffixesProject;
 
@@ -15,9 +14,16 @@ public static class AffixBringItDown
         if (player == null)
             return 0f;
 
-        List<int> bringDowns = AffixUtils.GetAllAffixesFromItem(_damageSource.AttackingItem, "bringdown");
-        bringDowns.AddRange(AffixUtils.GetAllAffixesFromArmor(player, "bringdown"));
+        int total = DamageTiers(AffixUtils.GetAllAffixesFromItem(_damageSource.AttackingItem, "bringdown"))
+            + DamageTiers(AffixUtils.GetAllAffixesFromArmor(player, "bringdown"));
+        return total * 0.03f;
+    }
 
-        return bringDowns.Sum(tier => tier == 7 ? 8 : tier) * 0.03f;
+    private static int DamageTiers(IReadOnlyList<int> tiers)
+    {
+        int total = 0;
+        for (int i = 0; i < tiers.Count; i++)
+            total += tiers[i] == 7 ? 8 : tiers[i];
+        return total;
     }
 }

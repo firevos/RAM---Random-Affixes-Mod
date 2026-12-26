@@ -15,9 +15,7 @@ internal static class AffixConsumableBonus
         if (entity is not EntityPlayer player || player.isEntityRemote)
             return default;
 
-        float bonus = 0f;
-        foreach (int tier in AffixUtils.GetAllAffixesFromArmor(player, AffixTag))
-            bonus += Bonuses[tier - 1];
+        float bonus = AffixUtils.GetArmorBonus(player, AffixTag, Bonuses);
 
         return bonus > 0f ? new Consumption(player, bonus) : default;
     }

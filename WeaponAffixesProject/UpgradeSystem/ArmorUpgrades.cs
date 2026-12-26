@@ -2,11 +2,9 @@ namespace WeaponAffixesProject;
 
 internal static class ArmorUpgrades
 {
-    private static readonly FastTags<TagGroup.Global> NoModsTag = FastTags<TagGroup.Global>.GetTag("noMods");
-
     internal static bool IsEligibleArmor(ItemValue item) =>
         item?.ItemClass != null && !item.IsEmpty() && item.ItemClass.HasAnyTags(AffixUtils.ArmorTag) &&
-        !item.ItemClass.HasAnyTags(NoModsTag);
+        !item.ItemClass.HasAnyTags(AffixUtils.NoModsTag);
 
     internal static ItemValue GetEquippedArmor(EntityPlayer player, EquipmentSlots slot)
     {
@@ -35,7 +33,8 @@ internal static class ArmorUpgrades
         int armorCount = 0;
         for (var slot = EquipmentSlots.Head; slot <= EquipmentSlots.Feet; slot++)
         {
-            if (GetEquippedArmor(player, slot) != null)
+            ItemValue armor = GetEquippedArmor(player, slot);
+            if (armor != null && !AffixUtils.HasFixedAffixes(armor))
                 armorCount++;
         }
         if (armorCount == 0)
@@ -45,7 +44,7 @@ internal static class ArmorUpgrades
         for (var slot = EquipmentSlots.Head; slot <= EquipmentSlots.Feet; slot++)
         {
             ItemValue armor = GetEquippedArmor(player, slot);
-            if (armor == null || selected-- != 0)
+            if (armor == null || AffixUtils.HasFixedAffixes(armor) || selected-- != 0)
                 continue;
 
             InitializeProgress(armor);

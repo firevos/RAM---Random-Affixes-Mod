@@ -39,7 +39,28 @@ internal static class AffixAssembly
         parent = controller?.xui?.AssembleItem?.CurrentItem;
         player = GameManager.Instance?.myEntityPlayerLocal;
         return player != null && parent?.itemValue != null && !parent.itemValue.IsEmpty()
-            && part?.ItemClass?.Name.StartsWith("affixMod", StringComparison.Ordinal) == true;
+            && part?.ItemClass?.Name.StartsWith("affixMod", StringComparison.Ordinal) == true
+            && !(part is XUiC_ItemCosmeticStack && AffixUtils.HasFixedAffixes(parent.itemValue));
+    }
+
+    internal static void RefreshInventoryItem(XUi ui, XUiC_ItemStack controller, ItemStack stack)
+    {
+        controller.itemStack = stack;
+        controller.IsDirty = true;
+        controller.InfoWindow?.SetItemStack(controller, true);
+        if (ui.AssembleItem?.CurrentItemStackController == controller)
+            Refresh(ui, stack);
+    }
+
+    internal static void RefreshWornArmor(XUi ui, XUiC_EquipmentStack controller)
+    {
+        var grid = controller.GetParentByType<XUiC_EquipmentStackGrid>();
+        if (grid != null)
+            grid.SetStacks(grid.GetSlots());
+        controller.IsDirty = true;
+        controller.InfoWindow?.SetItemStack(controller, true);
+        if (ui.AssembleItem?.currentEquipmentStackController == controller)
+            Refresh(ui, controller.ItemStack);
     }
 
     internal static void Refresh(XUi xui, ItemStack itemStack, bool updateModel = true)

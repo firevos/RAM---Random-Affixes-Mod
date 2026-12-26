@@ -1,15 +1,9 @@
-using System;
-using System.Collections.Generic;
-
 namespace WeaponAffixesProject;
 
 internal class ItemActionEntryAscendEquipment : BaseItemActionEntry
 {
     private const string AscendWeaponChallengeEvent = "affixModGiantslayer7";
     private const string AscendWeaponThreeTimesChallengeEvent = "affixModBuffDuration7";
-    private const int KillsPerAscension = 5; // Temporary gameplay test value; normal requirement is 5000.
-    private const int BaseMaxAscensions = 3;
-    private const int LegendaryMaxAscensions = 4;
     private readonly ItemValue selectedItem;
 
     public ItemActionEntryAscendEquipment(XUiController controller)
@@ -23,16 +17,13 @@ internal class ItemActionEntryAscendEquipment : BaseItemActionEntry
         };
     }
 
-    public override void RefreshEnabled()
-    {
-        base.Enabled = true;
-    }
+    public override void RefreshEnabled() => Enabled = true;
 
     internal static bool CanAscend(ItemValue item)
     {
         var itemClass = item?.ItemClass;
         return itemClass != null && !item.IsEmpty() &&
-            !itemClass.HasAnyTags(FastTags<TagGroup.Global>.GetTag("noMods") | AffixUtils.UniqueAffixTag) &&
+            !itemClass.HasAnyTags(AffixUtils.NoModsTag | AffixUtils.UniqueAffixTag) &&
             itemClass.HasAnyTags(AffixUtils.WeaponTag | AffixUtils.ArmorTag);
     }
 
@@ -74,9 +65,9 @@ internal class ItemActionEntryAscendEquipment : BaseItemActionEntry
         }
 
         item.TryGetMetadata(WeaponUpgrades.AscensionsMetadataKey, out float ascensions);
-        int maxAscensions = AffixUtils.ChallengeGroupIsCompleted(player, "ram legendary")
-            ? LegendaryMaxAscensions
-            : BaseMaxAscensions;
+        int maxAscensions = AffixProgression.ChallengeGroupIsCompleted(player, "ram legendary")
+            ? EquipmentAscension.LegendaryMaxAscensions
+            : EquipmentAscension.BaseMaxAscensions;
         if (ascensions >= maxAscensions)
         {
             GameManager.ShowTooltip(player, string.Format(Localization.Get("ttAscendWeaponMaxAscensions"), maxAscensions), string.Empty, "ui_denied");
@@ -87,25 +78,22 @@ internal class ItemActionEntryAscendEquipment : BaseItemActionEntry
             return;
 
         item.TryGetMetadata(WeaponUpgrades.KillsMetadataKey, out float kills);
-        int requiredKills = KillsPerAscension * ((int)ascensions + 1);
+        int requiredKills = EquipmentAscension.KillsPerAscension * ((int)ascensions + 1);
         if (kills < requiredKills)
         {
-            GameManager.ShowTooltip(player, string.Format(Localization.Get("ttAscendWeaponRequiresKills"), requiredKills, (int)kills), string.Empty, "ui_denied");
+            string requirementKey = ArmorUpgrades.IsEligibleArmor(item) ? "ttAscendArmorRequiresXP" : "ttAscendWeaponRequiresKills";
+            GameManager.ShowTooltip(player, string.Format(Localization.Get(requirementKey), requiredKills, (int)kills), string.Empty, "ui_denied");
             return;
         }
 
-        List<int> mythicSlots = GetMythicAffixSlots(item);
+        var mythicSlots = EquipmentAscension.GetMythicAffixSlots(item);
         if (mythicSlots.Count == 0)
         {
             GameManager.ShowTooltip(player, Localization.Get("ttAscendWeaponRequiresMythic"), string.Empty, "ui_denied");
             return;
         }
 
-        bool isFourthAscension = ascensions >= BaseMaxAscensions;
-        int requestedUpgrades = isFourthAscension
-            ? mythicSlots.Count
-            : AffixUtils.GetConfiguredMaxAffixes() <= 6 ? 1 : 2;
-        int ascendedAffixes = AscendMythicAffixes(item, mythicSlots, requestedUpgrades);
+        int ascendedAffixes = EquipmentAscension.AscendMythicAffixes(item, mythicSlots, ascensions);
         if (ascendedAffixes == 0)
         {
             GameManager.ShowTooltip(player, Localization.Get("ttAscendWeaponFailed"), string.Empty, "ui_denied");
@@ -129,78 +117,18 @@ internal class ItemActionEntryAscendEquipment : BaseItemActionEntry
         if (item.ItemClass.HasAnyTags(AffixUtils.WeaponTag))
         {
             ChallengeEvents.UsedItem(AscendWeaponChallengeEvent);
-            if (newAscensions == BaseMaxAscensions)
+            if (newAscensions == EquipmentAscension.BaseMaxAscensions)
                 ChallengeEvents.UsedItem(AscendWeaponThreeTimesChallengeEvent);
         }
 
         if (equippedController != null)
         {
             ui.PlayerEquipment.RefreshEquipment();
-            var equipmentGrid = equippedController.GetParentByType<XUiC_EquipmentStackGrid>();
-            if (equipmentGrid != null)
-                equipmentGrid.SetStacks(equipmentGrid.GetSlots());
-            equippedController.IsDirty = true;
-            equippedController.InfoWindow?.SetItemStack(equippedController, true);
-            if (ui.AssembleItem?.currentEquipmentStackController == equippedController)
-                AffixAssembly.Refresh(ui, equippedController.ItemStack);
+            AffixAssembly.RefreshWornArmor(ui, equippedController);
         }
         else
-        {
-            itemController.itemStack = itemStack;
-            itemController.IsDirty = true;
-            itemController.InfoWindow?.SetItemStack(itemController, true);
-            if (ui.AssembleItem?.CurrentItemStackController == itemController)
-                AffixAssembly.Refresh(ui, itemStack);
-        }
+            AffixAssembly.RefreshInventoryItem(ui, itemController, itemStack);
+
         GameManager.ShowTooltip(player, string.Format(Localization.Get("ttAscendWeaponSuccess"), ascendedAffixes, (int)ascensions + 1), string.Empty, "recipe_unlocked");
-    }
-
-    private static List<int> GetMythicAffixSlots(ItemValue item)
-    {
-        List<int> slots = new List<int>();
-        if (item.cosmeticMods == null)
-            return slots;
-
-        for (int i = 0; i < item.cosmeticMods.Length; i++)
-        {
-            ItemValue affix = item.cosmeticMods[i];
-            if (affix?.ItemClass == null || !AffixUtils.IsAffixMod(affix.ItemClass))
-                continue;
-            if (AffixUtils.TryGetAffixTierIndex(affix.ItemClass.Name, out int tierIndex) &&
-                tierIndex + 1 == AffixUtils.MaxNormallyObtainableAffixTier)
-                slots.Add(i);
-        }
-
-        return slots;
-    }
-
-    private static int AscendMythicAffixes(ItemValue item, List<int> mythicSlots, int requestedUpgrades)
-    {
-        int upgradeCount = Math.Min(requestedUpgrades, mythicSlots.Count);
-        int ascended = 0;
-
-        for (int i = 0; i < upgradeCount; i++)
-        {
-            int selectedListIndex = AffixUtils.rng.Next(mythicSlots.Count);
-            int affixSlot = mythicSlots[selectedListIndex];
-            mythicSlots.RemoveAt(selectedListIndex);
-
-            ItemClassModifier oldAffix = item.cosmeticMods[affixSlot].ItemClass as ItemClassModifier;
-            if (oldAffix == null)
-                continue;
-
-            string godlikeName = AffixUtils.GetAffixBaseName(oldAffix.Name) + AffixUtils.MaxRecognizedAffixTier;
-            if (!(ItemClass.GetItemClass(godlikeName, false) is ItemClassModifier godlikeAffix))
-            {
-                if (RamDebug.Enabled)
-                    Log.Out($"[Affix] Godlike affix '{godlikeName}' was not found.");
-                continue;
-            }
-
-            AffixSystem.ReplaceAffix(item, affixSlot, godlikeAffix);
-            ascended++;
-        }
-
-        return ascended;
     }
 }

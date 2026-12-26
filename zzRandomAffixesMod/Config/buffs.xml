@@ -10,6 +10,31 @@
         <triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="$ramHemorrhageBonus"/>
     </append>
 
+    <!-- Bloodreaper runs the bleed update every half second on accelerated applications. -->
+    <append xpath="/buffs/buff[@name='buffInjuryBleeding']/effect_group/triggered_effect[@trigger='onSelfBuffUpdate' and @cvar='$bleedDuration' and @value='-1']">
+        <requirement name="CVarCompare" cvar="$ramExsanguination" operation="LTE" value="0"/>
+    </append>
+    <insertAfter xpath="/buffs/buff[@name='buffInjuryBleeding']/effect_group/triggered_effect[@trigger='onSelfBuffUpdate' and @cvar='$bleedDuration' and @value='-1']">
+        <triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$bleedDuration" operation="add" value="-.5">
+            <requirement name="CVarCompare" cvar="$ramExsanguination" operation="GT" value="0"/>
+        </triggered_effect>
+    </insertAfter>
+    <append xpath="/buffs/buff[@name='buffInjuryBleeding']">
+        <effect_group>
+            <requirement name="CVarCompare" cvar="$ramExsanguination" operation="GT" value="0"/>
+            <passive_effect name="HealthChangeOT" operation="base_subtract" value="@$bleedAmount"/>
+        </effect_group>
+    </append>
+    <append xpath="/buffs/buff[@name='buffInjuryBleeding']/effect_group[triggered_effect[@cvar='$bleedAmount']]">
+        <triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="$ramExsanguination"/>
+    </append>
+    <append xpath="/buffs">
+        <buff name="buffRamSetBloodreaper" name_key="buffRamSetBloodreaperName" description_key="buffRamSetBloodreaperDesc" tooltip_key="buffRamSetBloodreaperTooltip" icon="ui_bloodreaper_set_bonus_icon" showonhud="true" remove_on_death="true">
+            <stack_type value="ignore"/>
+            <duration value="0"/>
+        </buff>
+    </append>
+
     <!-- Blood Frenzy timers -->
     <append xpath="/buffs">
         <buff name="buffaffixModBloodFrenzy1" name_key="buffaffixModBloodFrenzy1Name" description_key="buffaffixModBloodFrenzy1Desc" showonhud="true" icon="ui_blood_frenzy" icon_color="255,255,255" remove_on_death="true">
@@ -2562,18 +2587,6 @@
         </buff>
     </append>
 
-    <!-- Permadeath buff -->
-    <append xpath="/buffs">
-        <buff name="buffPermadeathPenalty" name_key="buffPermadeathPenaltyName" description_key="buffPermadeathPenaltyDesc" showonhud="false">
-            <effect_group>
-                <triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".deathPenalty" operation="set" value="@$deathCount"/>
-                <triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".deathPenalty" operation="multiply" value="-5"/>
-
-                <passive_effect name="EntityDamage" operation="base_add" value="@.deathPenalty"/>
-                <triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar=".deathPenalty"/>
-            </effect_group>
-        </buff>
-    </append>
     <!-- Affix set bonuses -->
     <append xpath="/buffs">
         <buff name="buffRamSetLootGoblin" name_key="buffRamSetLootGoblinName" description_key="buffRamSetLootGoblinDesc" tooltip_key="buffRamSetLootGoblinTooltip" icon="ui_loot_goblin_set_bonus_icon" showonhud="true" remove_on_death="true">
@@ -2593,17 +2606,45 @@
             <duration value="0"/>
         </buff>
     </append>
-    <!-- Experimental frost: the elemental fire damage rate and duration with cold visuals. -->
+    <append xpath="/buffs">
+        <buff name="buffRamSetStormcaller" name_key="buffRamSetStormcallerName" description_key="buffRamSetStormcallerDesc" tooltip_key="buffRamSetStormcallerTooltip" icon="ui_stormcaller_set_bonus_icon" showonhud="true" remove_on_death="true">
+            <stack_type value="ignore"/>
+            <duration value="0"/>
+        </buff>
+    </append>
+    <append xpath="/buffs/buff[@name='buffIsOnFire']">
+        <effect_group>
+            <triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffRamFrost"/>
+        </effect_group>
+    </append>
     <append xpath="/buffs">
         <buff name="buffRamFrost" name_key="buffRamFrostName" description_key="buffRamFrostDesc" tooltip_key="buffRamFrostDesc" icon="ui_game_symbol_cold" icon_color="140,215,255">
             <damage_type value="Cold"/>
             <stack_type value="replace"/>
-            <duration value="10"/>
+            <duration value="20"/>
             <display_value value="duration"/>
             <effect_group>
-                <passive_effect name="HealthChangeOT" operation="base_subtract" value="1.5"/>
+                <passive_effect name="HealthChangeOT" operation="base_subtract" value="2"/>
+                <passive_effect name="HealthChangeOT" operation="base_subtract" value="@$ramFrostBonusDamage"/>
+                <passive_effect name="RunSpeed" operation="perc_subtract" value="0.75"/>
+                <passive_effect name="WalkSpeed" operation="perc_subtract" value="0.75"/>
+                <passive_effect name="CrouchSpeed" operation="perc_subtract" value="0.75"/>
+                <passive_effect name="JumpStrength" operation="perc_subtract" value="0.75"/>
                 <triggered_effect trigger="onSelfBuffRemove" action="RemoveParticleEffectFromEntity" particle="p_ramFrost"/>
+                <triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="$ramFrostDurationMax"/>
+                <triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="$ramFrostBonusDamage"/>
+                <triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="$ramAbsoluteZeroEligible,$ramFrostExposureOffsetTicks"/>
                 <triggered_effect trigger="onSelfDied" action="RemoveParticleEffectFromEntity" particle="p_ramFrost"/>
+            </effect_group>
+            <effect_group>
+                <requirement name="WeaponAffixesProject.Affixes.Frost.FrostWet, WeaponAffixesProject"/>
+                <passive_effect name="HealthChangeOT" operation="base_subtract" value="2"/>
+                <passive_effect name="HealthChangeOT" operation="base_subtract" value="@$ramFrostBonusDamage"/>
+            </effect_group>
+            <effect_group>
+                <requirement name="HasBuff" buff="buffIsOnFire"/>
+                <triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="buffRamFrost"/>
+                <triggered_effect trigger="onSelfEnteredGame" action="RemoveBuff" buff="buffRamFrost"/>
             </effect_group>
             <effect_group>
                 <requirement name="!IsSDCS"/>
@@ -2615,6 +2656,13 @@
                 <triggered_effect trigger="onSelfBuffStart" action="WeaponAffixesProject.Affixes.Frost.AttachRamFrost, WeaponAffixesProject" parent_transform=".body" shape_mesh="true"/>
                 <triggered_effect trigger="onSelfEnteredGame" action="WeaponAffixesProject.Affixes.Frost.AttachRamFrost, WeaponAffixesProject" parent_transform=".body" shape_mesh="true"/>
             </effect_group>
+        </buff>
+    </append>
+
+    <append xpath="/buffs">
+        <buff name="buffRamSetCryomancer" name_key="buffRamSetCryomancerName" description_key="buffRamSetCryomancerDesc" tooltip_key="buffRamSetCryomancerTooltip" icon="ui_cryomancer_set_bonus_icon" showonhud="true" remove_on_death="true">
+            <stack_type value="ignore"/>
+            <duration value="0"/>
         </buff>
     </append>
     <!-- Keep the last damage rate active for extended burns. -->

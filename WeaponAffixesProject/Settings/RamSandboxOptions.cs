@@ -108,35 +108,17 @@ public static class RamSandboxOptions
         }
     }
 
-    public static int GetMaxAffixesValue()
-    {
-        return GetValue(MaxAffixes);
-    }
+    public static int GetMaxAffixesValue() => GetValue(MaxAffixes);
 
-    public static int GetAffixAbundanceValue()
-    {
-        return GetValue(AffixAbundance);
-    }
+    public static int GetAffixAbundanceValue() => GetValue(AffixAbundance);
 
-    public static int GetKillsToUpgradeValue()
-    {
-        return GetValue(KillsToUpgrade);
-    }
+    public static int GetKillsToUpgradeValue() => GetValue(KillsToUpgrade);
 
-    public static int GetToggleKillcounterValue()
-    {
-        return GetValue(ToggleKillcounter);
-    }
+    public static int GetToggleKillcounterValue() => GetValue(ToggleKillcounter);
 
-    public static int GetAffixRarityValue()
-    {
-        return GetValue(AffixRarity);
-    }
+    public static int GetAffixRarityValue() => GetValue(AffixRarity);
 
-    public static int GetTokenLootAbundanceValue()
-    {
-        return GetValue(TokenLootAbundance);
-    }
+    public static int GetTokenLootAbundanceValue() => GetValue(TokenLootAbundance);
 
     private static void RegisterOption(SandboxOptions.SandboxOptionManager manager, RamSandboxOptionDefinition definition, int sortOrder)
     {
@@ -159,10 +141,8 @@ public static class RamSandboxOptions
         option.ValueOptions = new SandboxOptions.SandboxOptionValueSetInt
         {
             IntValues = definition.Values,
-            DisplayValues = LocalizeDisplayValues(definition.DisplayValueLocalizationKeys),
             DisplayFormat = definition.DisplayFormat
         };
-        option.ValueOptions.Init();
         option.SetInt(definition.DefaultValue);
         ConfigureOption(option, definition);
 

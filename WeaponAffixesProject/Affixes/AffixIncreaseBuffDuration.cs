@@ -17,7 +17,7 @@ public static class AffixIncreaseBuffDuration
 
     public static void IncreaseBuffDurationAffix(EntityPlayerLocal player, ItemValue heldItem)
     {
-        List<int> instances = AffixUtils.GetAllAffixesFromItem(heldItem, "buffduration");
+        var instances = AffixUtils.GetAllAffixesFromItem(heldItem, "buffduration");
 
         if (instances.Count == 0)
             return;

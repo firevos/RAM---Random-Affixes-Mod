@@ -7,6 +7,7 @@ namespace WeaponAffixesProject;
 [Preserve]
 public sealed class XUiC_RamJournal : XUiController
 {
+    private const int ButtonTextPadding = 8;
     private string[] entryKeys = Array.Empty<string>();
     private XUiC_SimpleButton[] entryButtons = Array.Empty<XUiC_SimpleButton>();
     private XUiC_SimpleButton previousButton;
@@ -40,11 +41,25 @@ public sealed class XUiC_RamJournal : XUiController
         for (int i = 0; i < entryButtons.Length; i++)
         {
             int row = i;
+            FitButtonLabel(entryButtons[i]);
             entryButtons[i].OnPressed += (_, _) => SelectEntry(page * entryButtons.Length + row);
         }
 
+        FitButtonLabel(previousButton);
+        FitButtonLabel(nextButton);
         previousButton.OnPressed += (_, _) => ChangePage(-1);
         nextButton.OnPressed += (_, _) => ChangePage(1);
+    }
+
+    private static void FitButtonLabel(XUiC_SimpleButton button)
+    {
+        if (button.label is not { } label)
+            return;
+
+        // The vanilla simplebutton template doesn't expose the label's overflow mode.
+        label.Overflow = UILabel.Overflow.ShrinkContent;
+        label.Width = button.ViewComponent.Width - ButtonTextPadding * 2;
+        label.Position = new Vector2i(ButtonTextPadding, label.Position.y);
     }
 
     public override void OnOpen()
@@ -63,7 +78,11 @@ public sealed class XUiC_RamJournal : XUiController
 
         // The text label must apply its new content and resize before resetting the scroll view.
         resetScrollAfterLayout = false;
-        entryScroll?.ResetPosition();
+        if (entryScroll != null)
+        {
+            entryScroll.ResetPosition();
+            entryScroll.ScrollFactor = 0f;
+        }
     }
 
     private void SelectEntry(int index)

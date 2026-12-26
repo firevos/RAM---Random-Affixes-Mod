@@ -30,7 +30,7 @@ public class XUiC_ArmorKillsUpgrades : XUiController
         for (var slot = EquipmentSlots.Head; slot <= EquipmentSlots.Feet; slot++)
         {
             var item = ArmorUpgrades.GetEquippedArmor(player, slot);
-            if (item == null)
+            if (item == null || AffixUtils.HasFixedAffixes(item))
                 continue;
 
             if (interval == 0)

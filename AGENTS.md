@@ -1,6 +1,6 @@
 # RAM — Random Affixes Mod
 
-These instructions apply throughout this repository. Use the 7 Days to Die runtime workflow below for game changes only.
+These instructions apply throughout this repository. Use unit tests and the applicable build and compatibility checks for routine verification. Use the optional 7 Days to Die runtime workflow only when the user explicitly requests in-game testing.
 
 ## Before changing anything
 
@@ -12,7 +12,7 @@ These instructions apply throughout this repository. Use the 7 Days to Die runti
 ## Ticket workflow
 
 - When starting work on a ticket, move it to `in progress` in the ticket tracker.
-- When implementation is complete and ready for the testing sub-agent, move the ticket to `testing`.
+- When implementation is complete and ready for verification, move the ticket to `testing`.
 
 ## Where changes belong
 
@@ -21,11 +21,12 @@ Organize by feature under `WeaponAffixesProject/`. Keep the root for `BuffMod.cs
 | Folder | Responsibility |
 | --- | --- |
 | `Affixes/` | Individual effects, sets and shared affix logic. Use `AffixPool` for eligibility and exclusions, `AffixRarity` for weights, `AffixSystem` for installation and upgrades, and `AffixUtils` for shared identification and lookup. |
-| `Affixes/Loot/` | Loot rolls, quantity, token abundance, location bonuses and loot-related set effects. |
+| `Affixes/Bleeding/`, `Affixes/Fire/`, `Affixes/Frost/` and `Affixes/Lightning/` | Related affix implementations, shared timers, visuals and feature-specific patches. |
+| `Affixes/Loot/` | Equipment and Chaos rolls in `AffixLootRolls`, quantity, token abundance, location bonuses and loot-related set effects. |
 | `Tokens/` | Inventory actions. Reuse `AffixToken` for payment and `AffixAssembly` for selection, extraction and assembly-window refresh. |
 | `Combining/` | Merge previews, selection, transfer rules, costs and combine-window patches. |
 | `RamBench/` | Storage scans, sources, filtering, sorting, paging and bench actions. Keep scans separate from display controllers. |
-| `UpgradeSystem/` | Kill tracking, upgrade cycles, ascension metadata and the kill-counter display. |
+| `UpgradeSystem/` | Caps and perk requirements in `AffixProgression`, kill tracking, upgrade cycles, `EquipmentAscension` and the kill-counter display. |
 | `Challenges/` | Challenge objectives, milestones and shared `ChallengeEvents`. |
 | `Journal/` | RAM Journal entry selection and display. Add page keys and localized titles and bodies through XUi configuration and localization. |
 | `Settings/` | Sandbox option definitions, registration and dynamic localization tokens. |
@@ -63,12 +64,23 @@ Keep the main mod's configuration and assets in `zzRandomAffixesMod/`. Keep opti
 
 ## Testing delegation
 
-- For every implementation requiring verification, the implementation agent delegates testing to a single sub-agent using `spawn_agent` with `model="gpt-6-luna"` and `fork_turns="none"`. Always select GPT-6 Luna explicitly, regardless of the model implementing the change. Batch all related checks into that handoff.
-- The implementation agent must complete the requested source and configuration changes, review its diff, and preserve any pre-change candidate or fixture needed for a baseline test. It does not run builds, compatibility checks, test probes or runtime tests itself.
+- **Delegate only new implementations and major changes.** Examples include a new affix, set, feature or tool, a substantial refactor, or a change that significantly affects shared gameplay rules, progression, inventory transactions or save compatibility. Judge the requested work by its impact. An XML-only feature qualifies, and unrelated changes already in the working tree do not count.
+- **Handle small changes directly without spawning Luna.** Examples include typos, localization, icon swaps, layout tweaks, routine value adjustments, minor bug fixes and small cleanups. The implementation agent owns the applicable checks, packaging and deployment. Run focused unit tests and validation checks for the affected files and behavior as applicable.
+
+### Handoff for new implementations and major changes
+
+- Use a single testing sub-agent via `spawn_agent` with `model="gpt-6-luna"` and `fork_turns="none"`. Batch all related changes and checks into one handoff.
+- The implementation agent must complete the requested source and configuration changes, review its diff, and preserve any pre-change candidate or fixture needed for a baseline test. Luna owns the builds, compatibility checks and unit tests.
 - Give the testing sub-agent the original request, repository path, changed files, expected behavior, relevant baseline or reproduction steps, and any deployment restrictions. Instruct it to read this guide, perform the applicable checks below, and own verification and deployment through completion. Tell it that it is the testing agent so it does not delegate the tests again.
+- List the required unit test cases and expected outcomes in the handoff. Include this instruction explicitly because Luna starts without the parent conversation.
+
+  > Run the relevant unit tests against the final candidate, adding focused regression tests where needed. Use mocks, stubs or controlled fixtures for game dependencies, and validate affected configuration and assets. Do not launch 7DaysToDie.exe or run in-game probes. Retain the unit test results and report any behavior that requires runtime verification separately.
+
 - After successfully spawning Luna, the implementation agent immediately ends its turn with a brief implementation summary and pending testing status. Do not call `wait_agent`, poll the sub-agent, wait passively, or keep the parent turn open. Allow Luna to continue independently.
-- The testing sub-agent builds and tests the final candidate, fixes recoverable test setup or build problems within the requested scope, and reruns affected checks as needed. Its final report includes passed and failed assertions, expected and actual behavior, remaining checks, relevant log paths, candidate hashes and packaging/deployment status. Never deploy a candidate that failed required checks.
-- Once all testing work is finished, the testing sub-agent returns the complete report as its final answer and retains its evidence with the test logs. If a failure requires further implementation work, report the precise failure and leave deployment pending. The implementation agent may review results and address unresolved failures when the user resumes the task in a later turn.
+- Luna builds and unit tests the candidate. Fix recoverable build and test setup problems and rerun affected checks. If blocked, record the attempted step, exact error or restriction, recovery attempts and unrun test cases.
+- Luna retains the evidence and reports each required test case as `PASS`, `FAIL` or `BLOCKED`, with expected and actual results, test commands, candidate hashes, result paths, remaining checks and packaging/deployment status.
+- Luna independently reads the test results and checks coverage against the handoff before finishing. Missing assertions cannot count as a pass. Retry recoverable failures and return the complete report as the final answer without waiting for the parent or another user message.
+- Luna owns packaging and live deployment as mandatory completion steps. Resolve recoverable test, build and deployment problems within the requested scope and rerun affected checks. Only leave deployment pending for a genuine unresolved failure or an explicit user instruction to skip deployment. Verify any suspected game API or permission failure against the installed game's behavior before treating it as a blocker.
 
 ## Build and compatibility checks
 
@@ -90,25 +102,29 @@ If restore data is missing or stale, run `dotnet restore $project` and retry. Re
 
 Validate affected XML against the installed game, including patch order and overlapping XPath selectors. Check localization for duplicate or missing keys, format placeholders and valid CSV columns. Resolve icon references against the appropriate atlas.
 
-## Required tests
+## Required unit tests
 
-For every new affix and every update to 7 Days to Die mod behavior or configuration, the testing sub-agent runs relevant tests in an **actual, isolated game instance** before declaring verification complete. This includes XML-only changes. Build success, XML validation, compatibility checks, probability calculations, and tests with mocked game APIs are useful checks, but they do not establish that an affix works in the game.
+For every new affix and every update to 7 Days to Die mod behavior or configuration, the agent responsible for verification runs relevant unit tests and the applicable build and compatibility checks. For XML-only changes, use automated configuration assertions and validation. Reuse existing test infrastructure where available and add focused tests in a separate test project when necessary. Use mocked game APIs or controlled fixtures for dependencies that require Unity. In-game testing is optional and is never part of Luna's handoff or a routine deployment prerequisite.
 
 - For refactors affecting runtime code, capture the original behavior where practical. Run the same fixtures against the final candidate and investigate unexpected differences. Focus on the affected paths and shared callers.
-- For inventory or bench changes, exercise real actions with valid inputs, missing costs, full inventory and changed source slots as applicable. Check item counts, costs, selection, ordering and progression before and after each operation.
+- For inventory or bench changes, test actions with valid inputs, missing costs, full inventory and changed source slots using controlled fixtures as applicable. Check item counts, costs, selection, ordering and progression before and after each operation.
 - Reproduce a reported bug against the pre-change candidate whenever possible, then run the same reproduction against the final candidate.
-- Test the final candidate, including its XML, DLL, and relevant assets. Verify from the startup log which mod files the game actually loaded.
+- Test the final candidate's logic and validate its XML, DLL and relevant assets.
 - Compare a baseline without the affix against the equipped affix. Test the normal mod slots and the dedicated affix slots whenever both are supported.
 - Verify the affected quality values, installation restrictions, stacking behavior, and relevant edge cases. Temporary Godlike test values must agree with their descriptions; restore intended values when requested.
-- Exercise the real entry point: for loot, test the full container as well as an individual loot group; for combat, test the relevant damage/event path. Inspecting an intermediate multiplier alone is insufficient.
+- Exercise the affected production methods directly where practical. For loot, cover container and individual loot group behavior. For combat, cover damage calculation and event handling with mocked dependencies as needed.
 - Use fixed random seeds and a suitable sample size for random effects. Prefer deterministic boundary assertions when available. For example, a 20% token roll with +1000% must succeed every time if the container has space.
 - For loot bonuses, verify chance versus quantity, stack overflow, available container slots, and repeated rolls. Check that unrelated loot and relative token rarities remain correct.
-- Record the fixture, equipped modifiers, expected result, measured result, and log location. Report the scope of the test accurately: headless runtime tests do not verify UI appearance or every multiplayer scenario.
-- If a runtime test cannot run, explain the concrete blocker and what remains unverified. Do not claim a gameplay fix was verified from static checks alone.
+- Record the fixture, equipped modifiers where applicable, expected result, actual result and test result location. Report the scope of unit and configuration tests accurately, including any integration behavior that remains unverified in-game.
+- If a required unit test cannot run, explain the concrete blocker and what remains unverified.
 
-Documentation-only changes do not require starting the game or delegating runtime tests. For standalone tooling changes, the testing sub-agent tests the affected commands on temporary inputs and compares outputs. If the generated files change the shipped mod, verify those files in the game too.
+For documentation-only changes, review the edits directly without delegation. For standalone tooling changes, the agent responsible for verification tests the affected commands on temporary inputs and compares outputs. If the generated files change the shipped mod, validate those files against the applicable configuration and asset checks.
 
-## Preparing an isolated runtime test
+## Optional isolated runtime testing
+
+Only use this workflow when the user explicitly requests an in-game test. The implementation agent handles that work directly outside the delegated unit testing workflow.
+
+### Preparing an isolated runtime test
 
 1. Create a test directory under `WeaponAffixesProject/tmp/<test-name>`. Keep its save, user data, probe DLL, and results there. Never run automated probes against the user's actual save.
 2. Build a small, separate .NET Framework 4.8 (`net48`) probe DLL implementing `IModApi`. Reference the installed game's `Assembly-CSharp.dll`, `LogLibrary.dll`, `UnityEngine.dll`, and `UnityEngine.CoreModule.dll`; add `0Harmony.dll` or other assemblies only if needed. Set `Private=false` for game references so they are not shipped with the probe. Do not put the probe source inside the main project's compile tree.
@@ -130,7 +146,7 @@ Use the dedicated server below for server-side logic. For XUi, local inventory, 
 
 If present, `WeaponAffixesProject/tmp/refactor-test/Probe.cs` illustrates the offline client approach. Temporary probes are machine-local examples. Inspect and adapt them to the task, remove any hardcoded saved-player paths, and recreate them if absent. For reproducible rolls, seed the existing generator in the isolated probe without replacing a static readonly random instance or changing production code.
 
-## Running the game test
+### Running the game test
 
 Build the probe and copy its DLL into its isolated mod directory. Then run the game executable directly, with a hidden window:
 
@@ -163,7 +179,7 @@ When diagnosing a user's save, read a **copy** of the needed files. For saved it
 
 ## Before handing back the work
 
-- The implementation agent reviews `git status --short`, `git diff` and `git diff --check` before delegation. The testing sub-agent repeats the review after verification. Inspect new files as well as tracked edits. Confirm that file moves preserved references and no probe code, saves, logs, build directories or unrelated generated assets entered the package.
+- Review `git status --short`, `git diff` and `git diff --check` before handing back the work. For delegated tasks, the implementation agent reviews before handoff and Luna repeats the review after verification. Inspect new files as well as tracked edits. Confirm that file moves preserved references and no probe code, saves, logs, build directories or unrelated generated assets entered the package.
 - When updating the distributable after C# changes, copy the **exact tested DLL** to `zzRandomAffixesMod/WeaponAffixesProject.dll`. Compare SHA-256 hashes with `Get-FileHash`. Keep evidence for that candidate. If the DLL, configuration or relevant assets change again, rerun the affected checks before shipping.
-- After relevant checks pass, deploy game changes to the live game's `Mods` folder by default. Verify deployed files by hash. Do not deploy when the user explicitly requests otherwise. Do not commit, push or publish unless requested.
+- **Always deploy game updates to the live game's `Mods` folder after the relevant checks pass.** Building or updating the repository distributable alone does not complete the task. This applies to C#, XML, localization, assets and delegated changes. The agent responsible for verification also owns deployment, retries recoverable copy failures and verifies deployed files by hash. No additional confirmation is needed unless the user explicitly requests skipping deployment or the environment requires authorization. In-game verification is optional and its absence does not prevent deployment. Do not commit, push or publish unless requested.
 - Summarize the main changes, why they matter, any intentional behavior changes and what was verified. Include relevant results, log locations, remaining limitations and whether the repository package or live installation changed.

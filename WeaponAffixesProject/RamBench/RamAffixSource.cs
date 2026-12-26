@@ -14,6 +14,9 @@ public sealed class RamAffixSource
     internal string Name => Affix.ItemClass.Name;
     internal int TierIndex => AffixUtils.TryGetAffixTierIndex(Name, out int index) ? index : -1;
 
+    internal bool SameSlotAs(RamAffixSource other) =>
+        ReferenceEquals(ParentStack, other.ParentStack) && IsCosmetic == other.IsCosmetic && Slot == other.Slot;
+
     // Storage can change during the five seconds between scans.
     internal bool IsCurrent
     {

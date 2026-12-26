@@ -6,7 +6,7 @@ namespace WeaponAffixesProject;
 [HarmonyPatch(typeof(XUiC_ItemInfoWindow), nameof(XUiC_ItemInfoWindow.SetInfo))]
 public static class XUiC_ItemInfoWindowSetInfo
 {
-    private static void Postfix(XUiC_ItemInfoWindow __instance, ItemStack stack)
+    private static void Postfix(XUiC_ItemInfoWindow __instance)
     {
         XUiC_RamBenchWindowGroup ramBench = __instance.GetParentByType<XUiC_RamBenchWindowGroup>();
         if (ramBench != null)
@@ -18,28 +18,24 @@ public static class XUiC_ItemInfoWindowSetInfo
                 __instance.ViewComponent.IsVisible = true;
         }
 
-        bool sameStack = stack.itemValue.type == __instance.itemStack.itemValue.type && stack.count == __instance.itemStack.count;
-        __instance.itemStack = stack.Clone();
-        bool hasItem = __instance.itemStack != null && !__instance.itemStack.IsEmpty();
-        if (__instance.itemPreview == null)
-        {
+        // Vanilla already cloned the stack, handled comparison and displayed cosmetic
+        // slot zero. Only the remaining slots need a different layout for RAM.
+        var stack = __instance.itemStack;
+        if (__instance.itemPreview == null || stack == null || stack.IsEmpty())
             return;
-        }
-        if (!sameStack || !stack.itemValue.Equals(__instance.itemStack.itemValue))
-        {
-            __instance.compareStack = ItemStack.Empty.Clone();
-        }
-        if (hasItem && __instance.itemStack.itemValue.modifications != null)
-        {
-            __instance.partList.SetMainItem(__instance.itemStack);
-            var item = __instance.itemStack.itemValue;
-            var cosmetics = item.cosmeticMods;
-            bool showAffixes = cosmetics is { Length: > 0 } && cosmetics[0] != null && !cosmetics[0].IsEmpty();
-            if (showAffixes)
-                __instance.partList.SetSlots(cosmetics, 0);
-            __instance.partList.SetSlots(item.modifications, showAffixes ? cosmetics.Length : 0);
 
-            __instance.partList.ViewComponent.IsVisible = true;
-        }
+        var item = stack.itemValue;
+        var cosmetics = item.cosmeticMods;
+        if (item.modifications == null || cosmetics is not { Length: > 1 } ||
+            cosmetics[0] == null || cosmetics[0].IsEmpty())
+            return;
+
+        var parts = __instance.partList;
+        int capacity = parts.GetItemStackControllers().Length;
+        int slot = 1;
+        for (; slot < capacity && slot < cosmetics.Length; slot++)
+            parts.SetPart(cosmetics[slot], slot);
+        for (int i = 0; slot < capacity; slot++, i++)
+            parts.SetPart(i < item.modifications.Length ? item.modifications[i] : null, slot);
     }
 }

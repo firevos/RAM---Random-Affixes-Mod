@@ -4,11 +4,10 @@ namespace WeaponAffixesProject.Affixes.Frost;
 
 public sealed class ConsoleCmdRamFrost : ConsoleCmdAbstract
 {
-    private const string FrostBuff = "buffRamFrost";
     private static readonly FastTags<TagGroup.Global> ZombieTag = FastTags<TagGroup.Global>.GetTag("zombie");
 
     public override string[] getCommands() => new[] { "ramfrost" };
-    public override string getDescription() => "Applies the experimental RAM frost effect to a zombie.";
+    public override string getDescription() => "Applies RAM frost to a zombie for 20 seconds.";
     public override string getHelp() => "Usage: ramfrost <zombie entity ID>\nUse 'le' to list entity IDs.";
 
     public override void Execute(List<string> parameters, CommandSenderInfo senderInfo)
@@ -26,7 +25,13 @@ public sealed class ConsoleCmdRamFrost : ConsoleCmdAbstract
             return;
         }
 
-        EntityBuffs.BuffStatus result = zombie.Buffs.AddBuff(FrostBuff);
+        if (zombie.Buffs.HasBuff("buffIsOnFire"))
+        {
+            SdtdConsole.Instance.Output("Frost cannot take hold while the zombie is on fire.");
+            return;
+        }
+
+        EntityBuffs.BuffStatus result = zombie.Buffs.AddBuff(FrostDamage.BuffName);
         SdtdConsole.Instance.Output($"RAM frost on entity {entityId}: {result}");
     }
 }

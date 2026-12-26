@@ -34,41 +34,36 @@ internal static class LootContainerTokenAbundance
     internal static void ScaleTokenStacks(List<ItemStack> spawnedItems)
     {
         if (spawnedItems == null || spawnedItems.Count == 0)
-        {
             return;
-        }
+
         int abundance = Math.Max(0, RamSandboxOptions.GetTokenLootAbundanceValue());
         for (int i = spawnedItems.Count - 1; i >= 0; i--)
         {
             ItemStack stack = spawnedItems[i];
-            if (IsRamToken(stack) && (!stack.itemValue.TryGetMetadata(TokenScaledMetadataKey, out float scaled) || !(scaled > 0f)))
+            if (!IsRamToken(stack) ||
+                stack.itemValue.TryGetMetadata(TokenScaledMetadataKey, out float scaled) && scaled > 0f)
+                continue;
+
+            int scaledCount = ScaleCount(stack.count, abundance);
+            if (scaledCount <= 0)
             {
-                int scaledCount = ScaleCount(stack.count, abundance);
-                if (scaledCount <= 0)
-                {
-                    spawnedItems.RemoveAt(i);
-                }
-                else
-                {
-                    stack.count = scaledCount;
-                    stack.itemValue.SetMetadata(TokenScaledMetadataKey, 1f);
-                    spawnedItems[i] = stack;
-                }
+                spawnedItems.RemoveAt(i);
+                continue;
             }
+
+            stack.count = scaledCount;
+            stack.itemValue.SetMetadata(TokenScaledMetadataKey, 1f);
         }
     }
 
     internal static void AddGlobalTokenRoll(List<ItemStack> spawnedItems, EntityPlayer player)
     {
         if (spawnedItems == null)
-        {
             return;
-        }
         var rollState = RolledLists.GetOrCreateValue(spawnedItems);
         if (rollState.GlobalTokenRolled)
-        {
             return;
-        }
+
         rollState.GlobalTokenRolled = true;
         if (AffixUtils.rng.NextDouble() < Math.Min(1d, GetTokenChanceMultiplier(player) / GlobalTokenDropChance))
         {
@@ -108,17 +103,11 @@ internal static class LootContainerTokenAbundance
             spawnedItems.RemoveRange(capacity, spawnedItems.Count - capacity);
     }
 
-    private static float GetTokenChanceMultiplier(EntityPlayer player)
-    {
-        return player == null ? 1f : EffectManager.GetValue(PassiveEffects.LootProb, null, 1f, player,
-            tags: TokenChanceTag, calcHoldingItem: false, calcProgression: false,
-            calcBuffs: false, calcChallenges: false);
-    }
+    private static float GetTokenChanceMultiplier(EntityPlayer player) =>
+        LootAffixBonuses.GetArmorMultiplier(PassiveEffects.LootProb, player, TokenChanceTag);
 
-    private static bool IsRamToken(ItemStack stack)
-    {
-        return stack != null && stack.itemValue != null && stack.itemValue.ItemClass != null && TokenNames.Contains(stack.itemValue.ItemClass.Name);
-    }
+    private static bool IsRamToken(ItemStack stack) =>
+        stack?.itemValue?.ItemClass is ItemClass item && TokenNames.Contains(item.Name);
 
     private static int ScaleCount(int count, int abundance)
     {

@@ -225,4 +225,98 @@
     <append xpath="/lootcontainers/lootgroup[@name='groupBackpacks']">
         <item group="groupJackOfAllTradesArmors" count="1" loot_prob_template="uniqueT0" force_prob="true"/>
     </append>
+    <!-- Additional targetable Uniques. Each group allocates a quality-7 item at creation. -->
+    <insertBefore xpath="/lootcontainers/lootgroup[1]">
+        <lootgroup name="groupRamUniqueColdSnap" count="1" loot_quality_template="qualQ7Template">
+            <item name="meleeWpnSledgeT3SteelSledgehammerUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueTheMeatTax" count="1" loot_quality_template="qualQ7Template">
+            <item name="meleeWpnBladeT3MacheteUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueEvictionNotice" count="1" loot_quality_template="qualQ7Template">
+            <item name="gunShotgunT1DoubleBarrelUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueQuietPlease" count="1" loot_quality_template="qualQ7Template">
+            <item name="gunBowT3CompoundCrossbowUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniquePercussiveMaintenance" count="1" loot_quality_template="qualQ7Template">
+            <item name="meleeWpnBatonT2StunBatonUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueTheBottomlessPit" count="1" loot_quality_template="qualQ7Template">
+            <item name="meleeWpnKnucklesT3SteelKnucklesUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueSmokeBreak" count="1" loot_quality_template="qualQ7Template">
+            <item name="meleeToolAxeT1IronFireaxeUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueTheLastShift" count="1" loot_quality_template="qualQ7Template">
+            <item name="meleeToolPickT2SteelPickaxeUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueGraveyardShift" count="1" loot_quality_template="qualQ7Template">
+            <item name="meleeToolShovelT1IronShovelUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueDoNoHarm" count="1" loot_quality_template="qualQ7Template">
+            <item name="armorPreacherOutfitUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueAllSalesFinal" count="1" loot_quality_template="qualQ7Template">
+            <item name="armorScavengerHelmetUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueCarryOnOnly" count="1" loot_quality_template="qualQ7Template">
+            <item name="armorAthleticBootsUnique" count="1" />
+        </lootgroup>
+        <lootgroup name="groupRamUniqueStormChaser" count="1" loot_quality_template="qualQ7Template">
+            <item name="armorNomadOutfitUnique" count="1" />
+        </lootgroup>
+    </insertBefore>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupShamwayFreezer']">
+        <item group="groupRamUniqueColdSnap" count="1" loot_prob_template="uniqueT3" force_prob="true" />
+    </append>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupShamwayCrate']">
+        <item group="groupRamUniqueTheMeatTax" count="1" loot_prob_template="uniqueT3" force_prob="true" />
+    </append>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupPoliceCarBonus']">
+        <item group="groupRamUniqueEvictionNotice" count="1" loot_prob_template="uniqueT1" force_prob="true" />
+    </append>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupBookcase']">
+        <item group="groupRamUniqueQuietPlease" count="1" loot_prob_template="uniqueT3" force_prob="true" />
+    </append>
+
+    <insertBefore xpath="/lootcontainers/lootcontainer[@name='mopowerTruck']/item[1]">
+        <item group="groupRamUniquePercussiveMaintenance" count="1" loot_prob_template="uniqueT2" force_prob="true" />
+    </insertBefore>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupFoodPileLarge']">
+        <item group="groupRamUniqueTheBottomlessPit" count="1" loot_prob_template="uniqueT3" force_prob="true" />
+    </append>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupFireTruck']">
+        <item group="groupRamUniqueSmokeBreak" count="1" loot_prob_template="uniqueT1" force_prob="true" />
+    </append>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupRollingToolbox']">
+        <item group="groupRamUniqueTheLastShift" count="1" loot_prob_template="uniqueT2" force_prob="true" />
+    </append>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupCoffins']">
+        <item group="groupRamUniqueGraveyardShift" count="1" loot_prob_template="uniqueT1" force_prob="true" />
+    </append>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupAmbulance']">
+        <item group="groupRamUniqueDoNoHarm" count="1" loot_prob_template="uniqueT2" force_prob="true" />
+    </append>
+
+    <insertBefore xpath="/lootcontainers/lootcontainer[@name='cashRegister']/item[1]">
+        <item group="groupRamUniqueAllSalesFinal" count="1" loot_prob_template="uniqueT2" force_prob="true" />
+    </insertBefore>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupLuggage']">
+        <item group="groupRamUniqueCarryOnOnly" count="1" loot_prob_template="uniqueT1" force_prob="true" />
+    </append>
+
+    <append xpath="/lootcontainers/lootgroup[@name='groupCampingTents']">
+        <item group="groupRamUniqueStormChaser" count="1" loot_prob_template="uniqueT2" force_prob="true" />
+    </append>
 </configs>

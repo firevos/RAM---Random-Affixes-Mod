@@ -38,7 +38,10 @@ internal static class CombineAffixSelectionState
 
     internal static ItemValue[] BuildResultAffixes(XUiC_CombineWindowGroup group, ItemValue itemA, ItemValue itemB)
     {
-        int limit = AffixUtils.GetConfiguredMaxAffixes();
+        if (AffixUtils.HasFixedAffixes(itemA))
+            return ItemValueExtensions.CloneItemValueArray(itemA.cosmeticMods);
+
+        int limit = AffixProgression.GetConfiguredMaxAffixes();
         var result = new List<ItemValue>(limit);
         for (int i = 0; i < limit; i++)
         {
@@ -52,9 +55,12 @@ internal static class CombineAffixSelectionState
 
     internal static int CountImports(XUiC_CombineWindowGroup group, ItemValue itemB, out int mythics)
     {
-        int count = 0;
         mythics = 0;
-        int limit = AffixUtils.GetConfiguredMaxAffixes();
+        if (AffixUtils.HasFixedAffixes(itemB))
+            return 0;
+
+        int count = 0;
+        int limit = AffixProgression.GetConfiguredMaxAffixes();
         for (int i = 0; i < limit; i++)
         {
             var affix = GetSlot(itemB, i);

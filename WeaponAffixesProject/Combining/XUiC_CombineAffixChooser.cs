@@ -22,7 +22,7 @@ public class XUiC_CombineAffixChooser : XUiController
 
     private void ApplyConfiguredSize()
     {
-        int maxAffixes = WeaponAffixesProject.AffixUtils.GetConfiguredMaxAffixes();
+        int maxAffixes = WeaponAffixesProject.AffixProgression.GetConfiguredMaxAffixes();
         if (maxAffixes == lastMaxAffixes)
             return;
 
@@ -44,7 +44,7 @@ public class XUiC_CombineAffixChooser : XUiController
 
     private static void ResizeChild(XUiController parent, string childId, int width, int height)
     {
-        XUiController child = parent.GetChildById(childId);
+        XUiController child = parent?.GetChildById(childId);
         if (child != null)
             Resize(child.ViewComponent, width, height);
     }

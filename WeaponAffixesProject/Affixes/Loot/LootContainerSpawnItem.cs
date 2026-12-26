@@ -10,7 +10,7 @@ public static class LootContainerSpawnItem
     {
         LootContainerTokenAbundance.AddGlobalTokenRoll(spawnedItems, player);
         LootContainerTokenAbundance.ScaleTokenStacks(spawnedItems);
-        AffixSystem.ApplyAffixToLootCheck(spawnedItems, player);
+        AffixLootRolls.ApplyToLoot(spawnedItems, player);
         LegendaryLootChallengeTracking.CheckNaturalMythicItems(spawnedItems);
     }
 }

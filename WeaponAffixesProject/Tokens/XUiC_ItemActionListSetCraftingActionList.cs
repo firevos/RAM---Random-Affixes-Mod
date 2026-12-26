@@ -56,7 +56,7 @@ public static class XUiC_ItemActionListSetCraftingActionList
     private static void AddEquipmentActions(XUiC_ItemActionList list, XUiC_ItemStack controller)
     {
         var item = controller.itemStack?.itemValue?.ItemClass;
-        if (!AffixUtils.IsEquipment(item) || item.HasAnyTags(FastTags<TagGroup.Global>.GetTag("noMods"))
+        if (!AffixUtils.IsEquipment(item) || item.HasAnyTags(AffixUtils.NoModsTag)
             || item.HasAnyTags(AffixUtils.UniqueAffixTag))
             return;
 

@@ -11,13 +11,8 @@ internal static class AffixHealingItemBonus
     private const string PainkillersBuff = "buffDrugPainkillers";
     private static readonly float[] Bonuses = { 0.05f, 0.10f, 0.15f, 0.20f, 0.25f, 0.30f, 0.50f };
 
-    private static float GetBonus(EntityPlayer player)
-    {
-        float bonus = 0f;
-        foreach (int tier in AffixUtils.GetAllAffixesFromArmor(player, AffixTag))
-            bonus += Bonuses[tier - 1];
-        return bonus;
-    }
+    private static float GetBonus(EntityPlayer player) =>
+        AffixUtils.GetArmorBonus(player, AffixTag, Bonuses);
 
     private static bool IsMedicalHealing(MinEventActionModifyStats action, MinEventParams context)
     {

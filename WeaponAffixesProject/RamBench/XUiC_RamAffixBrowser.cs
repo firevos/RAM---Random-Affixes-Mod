@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine.Scripting;
 
 namespace WeaponAffixesProject;
@@ -42,8 +41,7 @@ public class XUiC_RamAffixBrowser : XUiController
         filtered.Clear();
         currentPage = 0;
         sortMode = RamAffixSortMode.Rarity;
-        affixGrid?.ShowPage(filtered, currentPage);
-        RefreshBindings();
+        ShowCurrentPage();
     }
 
     public override void Update(float dt)
@@ -53,7 +51,8 @@ public class XUiC_RamAffixBrowser : XUiController
         refreshTimer -= dt;
         if (refreshTimer <= 0f)
         {
-            RefreshNearbyAffixes();
+            Rescan();
+            ShowCurrentPage();
             refreshTimer = RefreshInterval;
         }
     }
@@ -72,10 +71,10 @@ public class XUiC_RamAffixBrowser : XUiController
                 value = scan.Sources.Count.ToString();
                 return true;
             case "ramhasaffixes":
-                value = (scan.Sources.Count > 0).ToString().ToLowerInvariant();
+                value = scan.Sources.Count > 0 ? "true" : "false";
                 return true;
             case "ramnoaffixes":
-                value = (scan.Sources.Count == 0).ToString().ToLowerInvariant();
+                value = scan.Sources.Count == 0 ? "true" : "false";
                 return true;
             case "rampage":
                 value = (currentPage + 1).ToString();
@@ -84,24 +83,30 @@ public class XUiC_RamAffixBrowser : XUiController
                 value = PageCount.ToString();
                 return true;
             case "ramhaspreviouspage":
-                value = (currentPage > 0).ToString().ToLowerInvariant();
+                value = currentPage > 0 ? "true" : "false";
                 return true;
             case "ramhasnextpage":
-                value = (currentPage + 1 < PageCount).ToString().ToLowerInvariant();
+                value = currentPage + 1 < PageCount ? "true" : "false";
                 return true;
         }
 
         return base.GetBindingValueInternal(ref value, bindingName);
     }
 
-    private void RefreshNearbyAffixes()
+    private void Rescan()
     {
         affixGrid ??= GetChildByType<XUiC_RamAffixGrid>();
         var game = GameManager.Instance;
         scan.Refresh(game?.World, GetScanCenter(), game?.myEntityPlayerLocal?.PersistentPlayerData);
         ApplyFilter();
-        currentPage = Math.Max(0, Math.Min(currentPage, PageCount - 1));
+        currentPage = Math.Min(currentPage, PageCount - 1);
+    }
+
+    private void ShowCurrentPage(bool clearSelection = false)
+    {
         affixGrid?.ShowPage(filtered, currentPage);
+        if (clearSelection)
+            ShowEmptyInspect();
         RefreshBindings();
     }
 
@@ -128,37 +133,28 @@ public class XUiC_RamAffixBrowser : XUiController
 
         currentPage = newPage;
         affixGrid ??= GetChildByType<XUiC_RamAffixGrid>();
-        affixGrid?.ShowPage(filtered, currentPage);
-        ShowEmptyInspect();
-        RefreshBindings();
+        ShowCurrentPage(clearSelection: true);
     }
 
     internal void RefreshNow()
     {
         RamAffixSource previous = SelectedSource;
-        RefreshNearbyAffixes();
-        if (previous == null)
+        Rescan();
+        int index = previous == null ? -1 : filtered.FindIndex(previous.SameSlotAs);
+        if (index >= 0)
+            currentPage = index / AffixesPerPage;
+
+        // An upgrade can change the sort order. Render only the destination page.
+        ShowCurrentPage();
+        if (index < 0)
         {
             ShowEmptyInspect();
             return;
         }
 
-        for (int i = 0; i < filtered.Count; i++)
-        {
-            RamAffixSource source = filtered[i];
-            if (!ReferenceEquals(source.ParentStack, previous.ParentStack) || source.IsCosmetic != previous.IsCosmetic || source.Slot != previous.Slot)
-                continue;
-
-            currentPage = i / AffixesPerPage;
-            affixGrid?.ShowPage(filtered, currentPage);
-            int slot = i % AffixesPerPage;
-            XUiC_RamAffixStack controller = affixGrid?.GetRamStack(slot);
-            SelectAffix(controller?.ItemStack ?? new ItemStack(source.Affix, 1), source, controller);
-            RefreshBindings();
-            return;
-        }
-
-        ShowEmptyInspect();
+        var source = filtered[index];
+        var controller = affixGrid?.GetRamStack(index % AffixesPerPage);
+        SelectAffix(controller?.ItemStack ?? new ItemStack(source.Affix, 1), source, controller);
     }
 
     internal void ShowSourceItem(ItemStack parentStack)
@@ -173,7 +169,7 @@ public class XUiC_RamAffixBrowser : XUiController
 
     private void ShowItem(ItemStack stack, XUiController controller)
     {
-        itemInfoWindow?.SetInfo(stack.Clone(), controller, XUiC_ItemActionList.ItemActionListTypes.None);
+        itemInfoWindow?.SetInfo(stack, controller, XUiC_ItemActionList.ItemActionListTypes.None);
         if (itemInfoWindow?.ViewComponent != null)
             itemInfoWindow.ViewComponent.IsVisible = true;
         if (emptyInfoWindow?.ViewComponent != null)
@@ -204,27 +200,11 @@ public class XUiC_RamAffixBrowser : XUiController
     {
         currentPage = 0;
         ApplyFilter();
-        affixGrid?.ShowPage(filtered, currentPage);
-        ShowEmptyInspect();
-        RefreshBindings();
+        ShowCurrentPage(clearSelection: true);
     }
 
-    private void ApplyFilter()
-    {
-        string query = searchInput?.Text?.Trim();
-        IEnumerable<RamAffixSource> matches = scan.Sources;
-        if (!string.IsNullOrEmpty(query))
-            matches = matches.Where(source => source.Matches(query));
-
-        // OrderBy is stable. Identical affixes retain their storage scan order.
-        var comparer = StringComparer.OrdinalIgnoreCase;
-        var ordered = sortMode == RamAffixSortMode.Type
-            ? matches.OrderBy(source => AffixUtils.GetAffixBaseName(source.Name), comparer)
-                     .ThenByDescending(source => source.TierIndex)
-            : matches.OrderByDescending(source => source.TierIndex);
-
-        filtered = ordered.ThenBy(source => source.Name, comparer).ToList();
-    }
+    private void ApplyFilter() =>
+        filtered = scan.Filter(searchInput?.Text?.Trim(), sortMode);
 
     private void TryBindSearchInput()
     {
@@ -272,11 +252,5 @@ public class XUiC_RamAffixBrowser : XUiController
             return tileEntity.ToWorldPos();
 
         return xui?.playerUI?.entityPlayer?.GetBlockPosition() ?? Vector3i.zero;
-    }
-
-    private enum RamAffixSortMode
-    {
-        Rarity,
-        Type
     }
 }

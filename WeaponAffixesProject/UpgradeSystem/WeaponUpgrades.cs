@@ -1,5 +1,4 @@
 using System;
-using WeaponBuffMod.HarmonyPatches;
 
 namespace WeaponAffixesProject;
 
@@ -20,7 +19,8 @@ internal static class WeaponUpgrades
 
     internal static bool ApplyKillProgress(EntityPlayerLocal player, ItemValue item, int killCount)
     {
-        if (!item.TryGetMetadata(KillsMetadataKey, out float kills) ||
+        if (AffixUtils.HasFixedAffixes(item) ||
+            !item.TryGetMetadata(KillsMetadataKey, out float kills) ||
             !item.TryGetMetadata(UpgradesMetadataKey, out float upgrades) ||
             !item.TryGetMetadata(NextUpgradeMetadataKey, out float nextUpgrade) ||
             !item.TryGetMetadata(LastUpgradeMetadataKey, out float lastUpgrade))
@@ -48,8 +48,8 @@ internal static class WeaponUpgrades
                 return false;
 
             string affixName = string.Empty;
-            int totalAffixes = AffixUtils.GetEffectiveMaxAffixes(player);
-            int maxUpgrade = AffixUtils.ChallengeGroupIsCompleted(player, "ram basics") ? 6 : 4;
+            int totalAffixes = AffixProgression.GetEffectiveMaxAffixes(player);
+            int maxUpgrade = AffixProgression.ChallengeGroupIsCompleted(player, "ram basics") ? 6 : 4;
             if (!AffixSystem.CheckUpgradeUnlockAffix(item, ref affixName, totalAffixes, maxUpgrade, player))
                 return false;
 
@@ -73,7 +73,7 @@ internal static class WeaponUpgrades
     }
 
     internal static int GetKillInterval(EntityPlayer player) =>
-        AffixUtils.GetAdjustedKillsToUpgrade(AffixUtils.GetProgressionLevel(player, "perkMagicSlayer"));
+        AffixProgression.GetAdjustedKillsToUpgrade(AffixProgression.GetProgressionLevel(player, AffixProgression.MagicSlayer));
 
     internal static float GetNextKillRequirement(float nextUpgrade, float lastUpgrade, float upgrades, int killInterval)
     {
@@ -148,26 +148,5 @@ internal static class WeaponUpgrades
         // A Chaos reroll must replace progression data with fresh float values.
         item.RemoveMetaData(key);
         item.SetMetadata(key, value);
-    }
-
-    internal static void SetYOffset(ref int _yOffset)
-    {
-        if (!IsKillcounterVisible()) return;
-
-        var lp = GameManager.Instance?.myEntityPlayerLocal;
-        if (lp == null) return;
-
-        ItemValue held = lp.inventory?.holdingItemItemValue;
-        if (held == null || held.IsEmpty()) return;
-
-        bool hasKills = held.TryGetMetadata(KillsMetadataKey, out float _);
-        bool hasUpg = held.TryGetMetadata(UpgradesMetadataKey, out float _);
-
-        if (hasKills || hasUpg) _yOffset += 46;
-    }
-
-    internal static bool IsKillcounterVisible()
-    {
-        return RamSandboxOptions.GetToggleKillcounterValue() != 0;
     }
 }

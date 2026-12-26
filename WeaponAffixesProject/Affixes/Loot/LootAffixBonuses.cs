@@ -11,7 +11,7 @@ internal static class LootAffixBonuses
     private static readonly FastTags<TagGroup.Global> Medical = FastTags<TagGroup.Global>.Parse("medical");
     private static readonly FastTags<TagGroup.Global> QuantityTags = Ammo | Food | Medical;
 
-    private static float GetArmorMultiplier(PassiveEffects effect, EntityPlayer player, FastTags<TagGroup.Global> tags)
+    internal static float GetArmorMultiplier(PassiveEffects effect, EntityPlayer player, FastTags<TagGroup.Global> tags)
     {
         return player == null ? 1f : EffectManager.GetValue(effect, null, 1f, player, tags: tags,
             calcHoldingItem: false, calcProgression: false, calcBuffs: false, calcChallenges: false);

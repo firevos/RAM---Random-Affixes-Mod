@@ -24,9 +24,9 @@ internal sealed class ItemActionEntryChaosAffix : BaseItemActionEntry
         XUiC_ItemStack stack => stack.itemStack?.count == 1 &&
             (stack.StackLocation == XUiC_ItemStack.StackLocationTypes.Backpack ||
              stack.StackLocation == XUiC_ItemStack.StackLocationTypes.ToolBelt) &&
-            AffixSystem.CanChaosReroll(stack.itemStack.itemValue),
+            AffixLootRolls.CanChaosReroll(stack.itemStack.itemValue),
         XUiC_EquipmentStack armor => armor.EquipSlot >= EquipmentSlots.Head && armor.EquipSlot <= EquipmentSlots.Feet &&
-            AffixSystem.CanChaosReroll(armor.ItemValue),
+            AffixLootRolls.CanChaosReroll(armor.ItemValue),
         _ => false
     };
 
@@ -72,11 +72,7 @@ internal sealed class ItemActionEntryChaosAffix : BaseItemActionEntry
         if (held)
             ClearRerolledKillStreaks(original, player);
 
-        controller.itemStack = resultStack;
-        controller.IsDirty = true;
-        controller.InfoWindow?.SetItemStack(controller, true);
-        if (ui.AssembleItem?.CurrentItemStackController == controller)
-            AffixAssembly.Refresh(ui, resultStack);
+        AffixAssembly.RefreshInventoryItem(ui, controller, resultStack);
     }
 
     private void RerollWornArmor(XUi ui, EntityPlayerLocal player, XUiC_EquipmentStack controller)
@@ -98,13 +94,7 @@ internal sealed class ItemActionEntryChaosAffix : BaseItemActionEntry
         player.bPlayerEquipmentChanged = true;
         Complete(ui, player, token);
 
-        var grid = controller.GetParentByType<XUiC_EquipmentStackGrid>();
-        if (grid != null)
-            grid.SetStacks(grid.GetSlots());
-        controller.IsDirty = true;
-        controller.InfoWindow?.SetItemStack(controller, true);
-        if (ui.AssembleItem?.currentEquipmentStackController == controller)
-            AffixAssembly.Refresh(ui, controller.ItemStack);
+        AffixAssembly.RefreshWornArmor(ui, controller);
     }
 
     private static bool TryPrepare(XUi ui, EntityPlayerLocal player, ItemValue original, out ItemValue token, out ItemValue result)
@@ -112,7 +102,7 @@ internal sealed class ItemActionEntryChaosAffix : BaseItemActionEntry
         result = null;
         if (!AffixToken.TryGet(ui, player, AffixToken.Chaos, "ttChaosAffixRequiresItem", out token))
             return false;
-        if (AffixSystem.TryCreateChaosReroll(original, player, out result))
+        if (AffixLootRolls.TryCreateChaosReroll(original, player, out result))
             return true;
         GameManager.ShowTooltip(player, Localization.Get("ttChaosAffixFailed"), string.Empty, "ui_denied");
         return false;

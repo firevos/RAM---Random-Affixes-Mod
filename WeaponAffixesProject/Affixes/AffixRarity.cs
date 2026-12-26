@@ -65,7 +65,7 @@ internal static class AffixRarity
     {
         int quality = Math.Max(1, Math.Min((int)item.Quality, AffixUtils.MaxNormallyObtainableAffixTier));
         int tier = RollAffixTier(quality);
-        int magicFind = AffixUtils.GetProgressionLevel(player, "perkMagicFind");
+        int magicFind = AffixProgression.GetProgressionLevel(player, AffixProgression.MagicFind);
         int limit = magicFind < 3 ? quality : AffixUtils.MaxNormallyObtainableAffixTier;
         while (tier + 1 < limit && AffixUtils.rng.Next(100) < magicFind * 5)
             tier++;

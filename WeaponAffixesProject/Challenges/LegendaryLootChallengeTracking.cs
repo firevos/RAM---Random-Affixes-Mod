@@ -12,13 +12,13 @@ internal static class LegendaryLootChallengeTracking
         {
             return;
         }
-        int requiredMythics = AffixUtils.GetNaturalMythicChallengeRequirement();
+        int requiredMythics = AffixProgression.GetNaturalMythicChallengeRequirement();
         foreach (ItemStack spawnedItem in spawnedItems)
         {
             ItemValue item = spawnedItem?.itemValue;
             if (AffixUtils.IsEquipment(item?.ItemClass) && !item.IsEmpty())
             {
-                int mythicAffixes = AffixUtils.CountAffixesAtTier(item.cosmeticMods, 6);
+                int mythicAffixes = AffixUtils.CountAffixesAtTier(item.cosmeticMods, AffixUtils.MaxNormallyObtainableAffixTier);
                 if (mythicAffixes >= requiredMythics)
                 {
                     ChallengeEvents.UsedItem(NaturalMythicChallengeEvent);

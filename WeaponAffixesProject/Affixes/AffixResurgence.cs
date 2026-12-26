@@ -20,7 +20,7 @@ public static class AffixResurgence
         if (RamDebug.Enabled)
             Log.Out($"Name of damaging entity: {source.LocalizedEntityName}");
 
-        List<int> instances = AffixUtils.GetAllAffixesFromArmor(__instance, "resurgent");
+        var instances = AffixUtils.GetAllAffixesFromArmor(__instance, "resurgent");
         if (instances.Count == 0)
             return;
 

@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.Scripting;
 using WeaponAffixesProject;
+using WeaponBuffMod.HarmonyPatches;
 
 [Preserve]
 public class XUiC_ActiveItemKillsUpgrades : XUiController
 {
+    internal const int HudHeight = 46;
+    internal static bool ShowKillCounter => RamSandboxOptions.GetToggleKillcounterValue() != 0;
     private const int HudBaseY = 55;
     private EntityPlayerLocal localPlayer;
 
@@ -43,9 +46,9 @@ public class XUiC_ActiveItemKillsUpgrades : XUiController
         float newKills = 0f, newNextUpgrade = 0f;
         bool newHasKills = false, newHasNextUpgrade = false;
         bool newAmmoHudVisible = false;
-        bool newKillcounterVisible = WeaponUpgrades.IsKillcounterVisible();
+        bool newKillcounterVisible = ShowKillCounter;
 
-        if (heldItem != null && !heldItem.IsEmpty())
+        if (heldItem != null && !heldItem.IsEmpty() && !AffixUtils.HasFixedAffixes(heldItem))
         {
             newHasKills = heldItem.TryGetMetadata(WeaponUpgrades.KillsMetadataKey, out newKills);
             newHasNextUpgrade = heldItem.TryGetMetadata(WeaponUpgrades.NextUpgradeMetadataKey, out newNextUpgrade);
@@ -84,7 +87,8 @@ public class XUiC_ActiveItemKillsUpgrades : XUiController
         if (baseY != HudBaseY) return;
 
         int y = baseY;
-        if (ammoHudVisible) y += 46;
+        if (ammoHudVisible)
+            y += HudHeight;
 
         viewComponent.Position = new Vector2i(viewComponent.Position.x, y);
     }
@@ -102,11 +106,11 @@ public class XUiC_ActiveItemKillsUpgrades : XUiController
                 return true;
 
             case "kuvisible":
-                _value = (killcounterVisible && (hasKills || hasNextUpgrade)).ToString().ToLowerInvariant();
+                _value = killcounterVisible && (hasKills || hasNextUpgrade) ? "true" : "false";
                 return true;
 
             case "kustatsvisible":
-                _value = (hasKills || hasNextUpgrade).ToString().ToLowerInvariant();
+                _value = hasKills || hasNextUpgrade ? "true" : "false";
                 return true;
         }
 

@@ -50,21 +50,19 @@ public class ItemActionEntryUnlockAffix : BaseItemActionEntry
             return;
         }
 
-        int before = AffixUtils.CountAffixesAtTier(item.itemStack.itemValue.cosmeticMods, 6);
+        int before = AffixUtils.CountAffixesAtTier(item.itemStack.itemValue.cosmeticMods, AffixUtils.MaxNormallyObtainableAffixTier);
         string name = string.Empty;
         if (!UnlockAffix(ref item.itemStack, ref name))
         {
-            string message = string.Format(Localization.Get("ttUnlockAffixFail"), AffixUtils.GetEffectiveMaxAffixes(player));
+            string message = string.Format(Localization.Get("ttUnlockAffixFail"), AffixProgression.GetEffectiveMaxAffixes(player));
             GameManager.ShowTooltip(player, message, string.Empty, "ui/ui_denied");
             return;
         }
 
-        bool unlockedMythic = AffixUtils.CountAffixesAtTier(item.itemStack.itemValue.cosmeticMods, 6) > before;
+        bool unlockedMythic = AffixUtils.CountAffixesAtTier(item.itemStack.itemValue.cosmeticMods, AffixUtils.MaxNormallyObtainableAffixTier) > before;
         item.ForceRefreshItemStack();
         AffixAssembly.Refresh(ui, item.itemStack, updateModel: false);
-        inventory.RemoveItems(costs);
-        foreach (var cost in costs)
-            ui.CollectedItemList?.RemoveItemStack(cost);
+        AffixToken.Consume(ui, costs);
         ChallengeEvents.UsedToken(AffixToken.Unlock);
         if (unlockedMythic)
             ChallengeEvents.UsedItem(UnlockMythicChallengeEvent);
@@ -75,28 +73,5 @@ public class ItemActionEntryUnlockAffix : BaseItemActionEntry
     public static bool UnlockAffix(ref ItemStack itemStack, ref string newAffix) =>
         AffixSystem.AddNewAffix(itemStack.itemValue, ref newAffix, true, GameManager.Instance?.myEntityPlayerLocal);
 
-    public static ItemClass GetItemFromMaterial(string materialName)
-    {
-        if (!materialName.Contains("Parts") && !materialName.Contains("armor") && !materialName.Contains("MmeleeToolAllSteel"))
-        {
-            return null;
-        }
-        if (materialName.Contains("armor"))
-        {
-            return ItemClass.GetItemClass("armorParts", _caseInsensitive: true);
-        }
-        if (materialName.Contains("MmeleeToolAllSteel"))
-        {
-            return ItemClass.GetItemClass("meleeToolAllSteelParts", _caseInsensitive: true);
-        }
-        List<ItemClass> items = ItemClass.GetItemsWithTag(FastTags<TagGroup.Global>.GetTag("parts"));
-        foreach (ItemClass item in items)
-        {
-            if (item.MadeOfMaterial.GetLocalizedMaterialName() == materialName)
-            {
-                return item;
-            }
-        }
-        return null;
-    }
+    public static ItemClass GetItemFromMaterial(string materialName) => AffixToken.FindParts(materialName);
 }

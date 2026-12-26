@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using UnityEngine;
+using WeaponAffixesProject.Affixes.Frost;
 
 namespace WeaponAffixesProject;
 
@@ -11,21 +12,14 @@ internal static class AffixDebilitator
     private const float SpreadRange = 10f;
     private const double SpreadChance = 0.5;
     private static readonly FastTags<TagGroup.Global> HostileTags = FastTags<TagGroup.Global>.Parse("zombie,bandit");
+    private static readonly FastTags<TagGroup.Global> ZombieTag = FastTags<TagGroup.Global>.GetTag("zombie");
 
     // Dismemberment is an immediate effect and has no duration to transfer.
     private static readonly HashSet<string> Debuffs = new(StringComparer.OrdinalIgnoreCase)
     {
-        "buffInjuryCrippled01", "buffShocked", "buffInjuryStunned03",
-        "buffInjurySlow", "buffInjuryKnockdown01", "buffInjuryBleeding",
-        "buffBurningMolotov", "buffBurningFlamingArrow", "buffBurningElement"
-    };
-
-    private static readonly Dictionary<string, string> Timers = new(StringComparer.OrdinalIgnoreCase)
-    {
-        { "buffInjuryBleeding", "$bleedDuration" },
-        { "buffBurningMolotov", "%buffBurningMolotovDuration" },
-        { "buffBurningFlamingArrow", "$buffBurningFlamingArrowDuration" },
-        { "buffBurningElement", "$buffBurningElementDuration" }
+        "buffInjuryCrippled01", AffixConductivity.Shock, "buffInjuryStunned03",
+        "buffInjurySlow", "buffInjuryKnockdown01", Bleeding.BuffName,
+        BurnTimers.Molotov, BurnTimers.FlamingArrow, BurnTimers.Element, FrostDamage.BuffName
     };
 
     [ThreadStatic] private static bool spreading;
@@ -69,18 +63,18 @@ internal static class AffixDebilitator
     }
 
     private static bool CanRefresh(string name) =>
-        !string.Equals(name, "buffShocked", StringComparison.OrdinalIgnoreCase) &&
+        !string.Equals(name, AffixConductivity.Shock, StringComparison.OrdinalIgnoreCase) &&
         !string.Equals(name, "buffInjuryStunned03", StringComparison.OrdinalIgnoreCase) &&
         !string.Equals(name, "buffInjuryKnockdown01", StringComparison.OrdinalIgnoreCase);
 
-    private static float DefaultTimer(string name) => name.ToLowerInvariant() switch
+    private static bool TryGetTimer(string name, out (string CVar, float Seconds) timer)
     {
-        "buffinjurybleeding" => 20f,
-        "buffburningmolotov" => 16f,
-        "buffburningflamingarrow" => 14f,
-        "buffburningelement" => 10f,
-        _ => 0f
-    };
+        if (!string.Equals(name, Bleeding.BuffName, StringComparison.OrdinalIgnoreCase))
+            return BurnTimers.TryGet(name, out timer);
+
+        timer = (Bleeding.Timer, 20f);
+        return true;
+    }
 
     [HarmonyPatch(typeof(EntityBuffs), nameof(EntityBuffs.AddBuff),
         new[] { typeof(string), typeof(Vector3i), typeof(int), typeof(bool), typeof(bool), typeof(float), typeof(string) })]
@@ -105,10 +99,20 @@ internal static class AffixDebilitator
                 if (string.Equals(name, _name, StringComparison.OrdinalIgnoreCase) || !Debuffs.Contains(name) || !CanRefresh(name))
                     continue;
 
-                if (Timers.TryGetValue(name, out string timer))
-                    __instance.SetCustomVar(timer, Math.Max(__instance.GetCustomVar(timer), DefaultTimer(name)), true);
+                if (TryGetTimer(name, out var timer))
+                {
+                    float seconds = name.Equals(Bleeding.BuffName, StringComparison.OrdinalIgnoreCase)
+                        ? timer.Seconds * AffixBloodreaper.DurationMultiplier(__instance)
+                        : timer.Seconds;
+                    __instance.SetCustomVar(timer.CVar, Math.Max(__instance.GetCustomVar(timer.CVar), seconds), true);
+                }
                 else if (buff.BuffClass.DurationMax > 0f)
-                    buff.DurationInTicks = 0;
+                {
+                    if (name.Equals(FrostDamage.BuffName, StringComparison.OrdinalIgnoreCase))
+                        AffixCryomancer.Refresh(__instance, buff);
+                    else
+                        buff.DurationInTicks = 0;
+                }
             }
         }
     }
@@ -125,14 +129,35 @@ internal static class AffixDebilitator
                 !AffixSets.IsActive(player, AffixSets.Debilitator))
                 return;
 
-            bool hasDebuff = false;
-            foreach (BuffValue buff in __instance.ActiveBuffs)
-                if (!buff.Remove && !buff.Invalid && Debuffs.Contains(buff.BuffName))
-                    hasDebuff = true;
-
-            if (!hasDebuff || AffixUtils.rng.NextDouble() >= SpreadChance)
+            if (!HasDebuff(__instance) || AffixUtils.rng.NextDouble() >= SpreadChance)
                 return;
 
+            var target = FindNearestHostile(victim);
+            if (target?.Buffs == null)
+                return;
+
+            spreading = true;
+            try
+            {
+                foreach (BuffValue buff in __instance.ActiveBuffs)
+                    Transfer(__instance, target, player, buff);
+            }
+            finally
+            {
+                spreading = false;
+            }
+        }
+
+        private static bool HasDebuff(EntityBuffs buffs)
+        {
+            foreach (BuffValue buff in buffs.ActiveBuffs)
+                if (!buff.Remove && !buff.Invalid && Debuffs.Contains(buff.BuffName))
+                    return true;
+            return false;
+        }
+
+        private static EntityAlive FindNearestHostile(EntityAlive victim)
+        {
             Vector3 position = victim.GetPosition();
             // Passing the dead victim makes the game filter by collision with it.
             // Query all nearby living entities and exclude the victim explicitly.
@@ -152,53 +177,58 @@ internal static class AffixDebilitator
                     distance = candidate;
                 }
             }
+            return nearest;
+        }
 
-            if (nearest?.Buffs == null)
+        private static void Transfer(EntityBuffs source, EntityAlive target, EntityPlayer player, BuffValue buff)
+        {
+            string name = buff.BuffName;
+            var buffs = target.Buffs;
+            if (buff.Remove || buff.Invalid || !Debuffs.Contains(name) || buffs.HasBuff(name))
                 return;
 
-            // Transfer remaining time. Avoid reapplying existing hard crowd control.
-            spreading = true;
-            try
+            bool frost = string.Equals(name, FrostDamage.BuffName, StringComparison.OrdinalIgnoreCase);
+            if (frost && (!target.HasAnyTags(ZombieTag) || buffs.HasBuff("buffIsOnFire")))
+                return;
+
+            bool timedByCVar = TryGetTimer(name, out var timer);
+            float remaining = timedByCVar ? source.GetCustomVar(timer.CVar) :
+                buff.BuffClass.DurationMax - buff.DurationInSeconds;
+            if (remaining <= 0f)
+                return;
+
+            bool bleeding = string.Equals(name, Bleeding.BuffName, StringComparison.OrdinalIgnoreCase);
+            if (bleeding)
+                buffs.SetCustomVar(Bleeding.Counter, Math.Max(1f, source.GetCustomVar(Bleeding.Counter)), true);
+
+            // Preserve Deep Freeze's maximum without extending the remaining time again.
+            float duration = frost ? buff.BuffClass.DurationMax : -1f;
+            if ((int)buffs.AddBuff(name, player.entityId, _buffDuration: duration) != 0)
+                return;
+
+            BuffValue applied = buffs.GetBuff(name);
+            if (applied == null)
+                return;
+
+            if (bleeding)
             {
-                foreach (BuffValue buff in __instance.ActiveBuffs)
-                {
-                    string name = buff.BuffName;
-                    if (buff.Remove || buff.Invalid || !Debuffs.Contains(name) || nearest.Buffs.HasBuff(name))
-                        continue;
-
-                    string timer;
-                    bool timedByCVar = Timers.TryGetValue(name, out timer);
-                    float remaining = timedByCVar ? __instance.GetCustomVar(timer) :
-                        buff.BuffClass.DurationMax - buff.DurationInSeconds;
-                    if (remaining <= 0f)
-                        continue;
-
-                    if (string.Equals(name, "buffInjuryBleeding", StringComparison.OrdinalIgnoreCase))
-                        nearest.Buffs.SetCustomVar("bleedCounter", Math.Max(1f, __instance.GetCustomVar("bleedCounter")), true);
-
-                    if ((int)nearest.Buffs.AddBuff(name, player.entityId) != 0)
-                        continue;
-
-                    BuffValue applied = nearest.Buffs.GetBuff(name);
-                    if (applied == null)
-                        continue;
-
-                    if (string.Equals(name, "buffInjuryBleeding", StringComparison.OrdinalIgnoreCase))
-                        AffixHemorrhage.TransferBonus(__instance, nearest.Buffs);
-
-                    if (timedByCVar)
-                    {
-                        nearest.Buffs.SetCustomVar(timer, remaining, true);
-                        if (!applied.Started)
-                            TransferredTimers.Add(applied, new TransferredTimer { Name = timer });
-                    }
-                    else
-                        applied.DurationInTicks = (uint)Math.Max(0f, (applied.BuffClass.DurationMax - remaining) * 20f);
-                }
+                AffixHemorrhage.TransferBonus(source, buffs);
+                AffixBloodreaper.Transfer(source, buffs, applied);
             }
-            finally
+            else if (frost)
+                AffixBitterCold.TransferBonus(source, buffs);
+
+            if (timedByCVar)
             {
-                spreading = false;
+                buffs.SetCustomVar(timer.CVar, remaining, true);
+                if (!applied.Started)
+                    TransferredTimers.Add(applied, new TransferredTimer { Name = timer.CVar });
+            }
+            else
+            {
+                applied.DurationInTicks = (uint)Math.Max(0f, (applied.BuffClass.DurationMax - remaining) * 20f);
+                if (frost)
+                    AffixCryomancer.StartTransferredFrost(buffs, applied, player);
             }
         }
     }

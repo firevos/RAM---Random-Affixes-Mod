@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using HarmonyLib;
 
 namespace WeaponAffixesProject;
@@ -22,19 +21,19 @@ public static class AffixGiantSlayer
         if (_damageSource.AttackingItem == null || __instance.Health <= 0)
             return;
 
-        List<int> giantslayers = AffixUtils.GetAllAffixesFromItem(_damageSource.AttackingItem, "giantslayer");
-
-        if (giantslayers.Count == 0)
-            return;
+        var giantslayers = AffixUtils.GetAllAffixesFromItem(_damageSource.AttackingItem, "giantslayer");
 
         int successCount = 0;
-        foreach (int value in giantslayers)
+        for (int i = 0; i < giantslayers.Count; i++)
         {
-            int chance = (value == 6) ? 25 : value * 4;
-            if (value == 7) chance = 40;
+            int value = giantslayers[i];
+            int chance = value switch { 6 => 25, 7 => 40, _ => value * 4 };
             if (AffixUtils.rng.Next(0, 100) < chance)
                 successCount++;
         }
+
+        if (successCount == 0)
+            return;
 
         float damage = (float)__instance.GetMaxHealth() / 100 * 5;
         if (__instance.HasAnyTags(FastTags<TagGroup.Global>.GetTag("boss")))

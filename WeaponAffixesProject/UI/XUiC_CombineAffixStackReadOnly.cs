@@ -9,19 +9,11 @@ public static class XUiC_CombineAffixStackReadOnly
     [HarmonyPrefix]
     public static bool HandleClickCompletePrefix(XUiC_ItemStack __instance)
     {
-        if (__instance is XUiC_CombineAffixStack affixStack)
-        {
-            affixStack.ToggleSelection();
-            return false;
-        }
+        if (__instance is not XUiC_ReadOnlyAffixStack preview)
+            return true;
 
-        if (__instance is XUiC_RamAffixStack ramAffixStack)
-        {
-            ramAffixStack.ToggleSelection();
-            return false;
-        }
-
-        return true;
+        preview.ToggleSelection();
+        return false;
     }
 
     [HarmonyPatch(nameof(XUiC_ItemStack.HandleMoveToPreferredLocation))]
@@ -32,7 +24,7 @@ public static class XUiC_CombineAffixStackReadOnly
     [HarmonyPatch(nameof(XUiC_ItemStack.HandlePartialStackPickup))]
     [HarmonyPrefix]
     public static bool HandlePartialStackPickupPrefix(XUiC_ItemStack __instance)
-        => __instance is not (XUiC_CombineAffixStack or XUiC_RamAffixStack);
+        => __instance is not XUiC_ReadOnlyAffixStack;
 
     [HarmonyPatch(nameof(XUiC_ItemStack.HandleStackSwap))]
     [HarmonyPrefix]

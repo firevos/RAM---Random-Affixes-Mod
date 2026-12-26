@@ -44,7 +44,7 @@ internal static class FrostCrystalMesh
         }
     }
 
-    internal static Mesh CreateSurface(SkinnedMeshRenderer source, Mesh crystal, List<FrostAnchor> emissionAnchors)
+    internal static Mesh CreateSurface(SkinnedMeshRenderer source, Mesh crystal)
     {
         Mesh body = source.sharedMesh;
         if (!body || !body.isReadable)
@@ -74,8 +74,8 @@ internal static class FrostCrystalMesh
         if (totalArea <= 0f)
             return null;
 
-        const int clusterCount = 135;
-        const int headClusterLimit = 12;
+        const int clusterCount = 48;
+        const int headClusterLimit = 2;
         Transform[] bones = source.bones;
         Transform head = Array.Find(bones, bone => bone && bone.name.Equals("Head", StringComparison.OrdinalIgnoreCase));
         var headBones = new bool[bones.Length];
@@ -106,13 +106,12 @@ internal static class FrostCrystalMesh
                 continue;
             if (onHead)
                 headClusters++;
-            else
-                emissionAnchors.Add(new FrostAnchor(bodyVertices[index], weight));
 
-            float size = (0.065f + (float)random.NextDouble() * 0.075f) / scale;
+            float growth = (float)random.NextDouble();
+            float size = (0.018f + growth * growth * (onHead ? 0.012f : 0.053f)) / scale;
             Quaternion rotation = Quaternion.FromToRotation(Vector3.up, normal) *
                 Quaternion.AngleAxis((float)random.NextDouble() * 360f, Vector3.up);
-            Vector3 anchor = bodyVertices[index] - normal * (0.006f / scale);
+            Vector3 anchor = bodyVertices[index] - normal * (0.003f / scale);
             foreach (Vector3 vertex in crystalVertices)
             {
                 vertices.Add(anchor + rotation * (vertex * size));
@@ -147,17 +146,5 @@ internal static class FrostCrystalMesh
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
         return mesh;
-    }
-}
-
-internal readonly struct FrostAnchor
-{
-    internal readonly Vector3 Position;
-    internal readonly BoneWeight Weights;
-
-    internal FrostAnchor(Vector3 position, BoneWeight weights)
-    {
-        Position = position;
-        Weights = weights;
     }
 }

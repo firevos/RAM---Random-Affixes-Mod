@@ -31,35 +31,26 @@ internal static class FrostAlbedo
             };
             result.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
 
-            // Re-map the underlying luminosity to a lighter ice blue while preserving
-            // clothing detail and texture alpha. Small pale facets remain visible even
-            // on surfaces whose shaders have little specular response.
+            // Keep the darkest folds visible beneath translucent blue ice. Powder
+            // scatters more light on the ridges, while clear patches retain color.
             Color32[] pixels = result.GetPixels32();
-            for (int i = 0; i < pixels.Length; i++)
+            byte[] pattern = FrostPattern.Coverage;
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
             {
+                int i = y * width + x;
                 Color32 pixel = pixels[i];
-                int luminance = (54 * pixel.r + 183 * pixel.g + 19 * pixel.b) >> 8;
-                // Lift the darkest parts of the original texture as well, so dark
-                // clothing and skin read as a pale layer of ice.
-                float brightness = 100f + luminance * 0.60f;
-                float red = brightness * 0.68f;
-                float green = brightness * 0.86f;
-                float blue = brightness;
-
-                int x = i % width;
-                int y = i / width;
-                uint facet = unchecked((uint)((x / 5) * 73856093 ^ (y / 5) * 19349663));
-                facet = unchecked((facet ^ (facet >> 13)) * 1274126177u);
-                int distance = Mathf.Abs(x % 5 - 2) + Mathf.Abs(y % 5 - 2);
-                if ((facet & 255) < 24 && distance <= 2)
-                {
-                    float shine = 0.94f - distance * 0.30f;
-                    red = Mathf.Lerp(red, 230f, shine);
-                    green = Mathf.Lerp(green, 248f, shine);
-                    blue = Mathf.Lerp(blue, 255f, shine);
-                }
-
-                pixels[i] = new Color32((byte)red, (byte)green, (byte)blue, pixel.a);
+                int light = (54 * pixel.r + 183 * pixel.g + 19 * pixel.b) >> 8;
+                int frost = pattern[(y % FrostPattern.Size) * FrostPattern.Size + x % FrostPattern.Size];
+                int scatter = frost * (155 + (light >> 1)) >> 8;
+                int shade = light >> 1;
+                int red = 12 + shade + (pixel.r >> 2);
+                int green = 45 + shade + (pixel.g >> 2);
+                int blue = 76 + shade + (pixel.b >> 2);
+                pixels[i] = new Color32(
+                    (byte)(red + ((244 - red) * scatter >> 8)),
+                    (byte)(green + ((253 - green) * scatter >> 8)),
+                    (byte)(blue + ((255 - blue) * scatter >> 8)), pixel.a);
             }
             result.SetPixels32(pixels);
             result.Apply(true, true);

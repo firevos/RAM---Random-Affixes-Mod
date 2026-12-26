@@ -281,7 +281,7 @@
     <insertAfter xpath="items/item[@name='gunHandgunT3DesertVulture']">
         <item name="gunHandgunT3DesertVultureUnique">
 	        <property name="Extends" value="gunHandgunT3DesertVulture"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModPermadeath1,affixModBuffDuration6,affixModJumpStrength6,affixModMovementSpeed6,affixModLootbagChance5,affixModBulletCasing3,weapon,ranged,revolver,44enforcer,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,attachmentsIncluded,canHaveCosmetic,handgunSkill,enforcerReload"/>
+            <property name="Tags" value="unique_affix_mod,affixModBuffDuration6,affixModJumpStrength6,affixModMovementSpeed6,affixModLootbagChance5,affixModBulletCasing3,weapon,ranged,revolver,44enforcer,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,attachmentsIncluded,canHaveCosmetic,handgunSkill,enforcerReload"/>
             <property name="EconomicValue" value="10000"/>
 
             <property class="Action0">
@@ -348,7 +348,7 @@
     <insertAfter xpath="/items/item[@name='gunRifleT1HuntingRifle']">
         <item name="gunRifleT1HuntingRifleUnique">
             <property name="Extends" value="gunRifleT1HuntingRifle"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModReloadSpeedDouble,affixModRangePerc6,affixModHeadshotDamageBase6,affixModHeadshotDamagePerc5,affixModGunAccuracy5,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill"/>
+            <property name="Tags" value="unique_affix_mod,affixModRangePerc6,affixModHeadshotDamageBase6,affixModHeadshotDamagePerc5,affixModGunAccuracy5,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill"/>
             <property name="EconomicValue" value="3000"/>
 
             <property class="Action0">
@@ -423,7 +423,7 @@
     <insertAfter xpath="/items/item[@name='gunMGT2TacticalAR']">
         <item name="gunMGT2TacticalARUnique">
             <property name="Extends" value="gunMGT2TacticalAR"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModPTSD,affixModHeadshotDamagePerc6,affixModGunAccuracy5,affixModReloadSpeed5,affixModRoundsPerMinutePerc4,affixModEntityDamageBase4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,stock,magazine,drumMagazine,firingMode,bottomAttachments,attFortitude,perkMachineGunner,perkBookAutoWeapons,canHaveCosmetic,attachmentsIncluded,machinegunSkill"/>
+            <property name="Tags" value="unique_affix_mod,affixModHeadshotDamagePerc6,affixModGunAccuracy5,affixModReloadSpeed5,affixModRoundsPerMinutePerc4,affixModEntityDamageBase4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,stock,magazine,drumMagazine,firingMode,bottomAttachments,attFortitude,perkMachineGunner,perkBookAutoWeapons,canHaveCosmetic,attachmentsIncluded,machinegunSkill"/>
             <property name="EconomicValue" value="6000"/>
 
             <property class="Action0">
@@ -496,7 +496,7 @@
     <insertAfter xpath="/items/item[@name='gunMGT3M60']">
         <item name="gunMGT3M60Unique">
             <property name="Extends" value="gunMGT3M60"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModReducedMovement,affixModMagSizePerc6,affixModMagSizePerc5,affixModRoundsPerMinutePerc5,affixModEntityDamagePerc4,affixModDismemberPerc3,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,magazine,drumMagazine,bottomAttachments,mediumTopAttachments,attFortitude,perkMachineGunner,perkBookAutoWeapons,attachmentsIncluded,canHaveCosmetic,machinegunSkill"/>
+            <property name="Tags" value="unique_affix_mod,affixModMagSizePerc6,affixModMagSizePerc5,affixModRoundsPerMinutePerc5,affixModEntityDamagePerc4,affixModDismemberPerc3,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,magazine,drumMagazine,bottomAttachments,mediumTopAttachments,attFortitude,perkMachineGunner,perkBookAutoWeapons,attachmentsIncluded,canHaveCosmetic,machinegunSkill"/>
             <property name="EconomicValue" value="8000"/>
 
             <property class="Action0">
@@ -567,7 +567,7 @@
     <insertAfter xpath="/items/item[@name='meleeWpnClubT1BaseballBat']">
         <item name="meleeWpnClubT1BaseballBatUnique">
             <property name="Extends" value="meleeWpnClubT1BaseballBat"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModBleedOnSelf,affixModBleed6,affixModBurn5,affixModRagdoll5,affixModShock3,blunt,club,melee,grunting,light,longShaft,perkFlurryOfStrength,weapon,meleeWeapon,attStrength,perkPummelPete,canHaveCosmetic,clubSkill"/>
+            <property name="Tags" value="unique_affix_mod,affixModBleed6,affixModBurn5,affixModRagdoll5,affixModShock3,blunt,club,melee,grunting,light,longShaft,perkFlurryOfStrength,weapon,meleeWeapon,attStrength,perkPummelPete,canHaveCosmetic,clubSkill"/>
             <property name="EconomicValue" value="3000"/>
 
             <property class="Action0">
@@ -647,7 +647,7 @@
             <property name="DescriptionKey" value="armorPrimitiveHelmetUniqueDesc"/>
             <property name="DisplayType" value="armorPrimitiveHelmetUnique"/>
             <property name="ArmorGroup" value="groupPrimitive"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModReducedArmor,affixModStrength6,affixModAgility6,affixModPerception6,affixModFortitude6,affixModIntellect6,head,armor,armorHead,lightArmor,lightArmorDeg"/>
+            <property name="Tags" value="unique_affix_mod,affixModStrength6,affixModAgility6,affixModPerception6,affixModFortitude6,affixModIntellect6,head,armor,armorHead,lightArmor,lightArmorDeg"/>
             <property name="EquipSlot" value="Head"/>
             <property name="SoundPickup" value="headwear_cloth_grab"/>
             <property name="SoundPlace" value="headwear_cloth_place"/>
@@ -676,7 +676,7 @@
             <property name="DescriptionKey" value="armorPrimitiveOutfitUniqueDesc"/>
             <property name="DisplayType" value="armorPrimitiveOutfitUnique"/>
             <property name="ArmorGroup" value="groupPrimitive"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModReducedArmor,affixModStrength6,affixModAgility6,affixModPerception6,affixModFortitude6,affixModIntellect6,upperbody,chest,armor,armorChest,lightArmor,lightArmorDeg"/>
+            <property name="Tags" value="unique_affix_mod,affixModStrength6,affixModAgility6,affixModPerception6,affixModFortitude6,affixModIntellect6,upperbody,chest,armor,armorChest,lightArmor,lightArmorDeg"/>
             <property name="EquipSlot" value="Chest"/>
             <property name="SoundPickup" value="outfit_cloth_grab"/>
             <property name="SoundPlace" value="outfit_cloth_place"/>
@@ -704,7 +704,7 @@
             <property name="DescriptionKey" value="armorPrimitiveGlovesUniqueDesc"/>
             <property name="DisplayType" value="armorPrimitiveGlovesUnique"/>
             <property name="ArmorGroup" value="groupPrimitive"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModReducedArmor,affixModStrength6,affixModAgility6,affixModPerception6,affixModFortitude6,affixModIntellect6,upperbody,hands,armor,armorHands,lightArmor,lightArmorDeg"/>
+            <property name="Tags" value="unique_affix_mod,affixModStrength6,affixModAgility6,affixModPerception6,affixModFortitude6,affixModIntellect6,upperbody,hands,armor,armorHands,lightArmor,lightArmorDeg"/>
             <property name="EquipSlot" value="Hands"/>
             <property name="SoundPickup" value="gloves_cloth_grab"/>
             <property name="SoundPlace" value="gloves_cloth_place"/>
@@ -732,7 +732,7 @@
             <property name="DescriptionKey" value="armorPrimitiveBootsUniqueDesc"/>
             <property name="DisplayType" value="armorPrimitiveBootsUnique"/>
             <property name="ArmorGroup" value="groupPrimitive"/>
-            <property name="Tags" value="unique_affix_mod,uniqueAffixModReducedArmor,affixModStrength6,affixModAgility6,affixModPerception6,affixModFortitude6,affixModIntellect6,lowerbody,feet,armor,armorFeet,lightArmor,lightArmorDeg"/>
+            <property name="Tags" value="unique_affix_mod,affixModStrength6,affixModAgility6,affixModPerception6,affixModFortitude6,affixModIntellect6,lowerbody,feet,armor,armorFeet,lightArmor,lightArmorDeg"/>
             <property name="EquipSlot" value="Feet"/>
             <property name="SoundPickup" value="footwear_straw_grab"/>
             <property name="SoundPlace" value="footwear_straw_place"/>
@@ -754,6 +754,746 @@
             </property>
         </item>
     </insertAfter>
+
+    <!-- Additional fixed-affix Uniques. Base properties and actions are inherited; effect groups are explicit. -->
+    <append xpath="/items">
+        <item name="meleeWpnSledgeT3SteelSledgehammerUnique">
+            <property name="Extends" value="meleeWpnSledgeT3SteelSledgehammer" />
+            <property name="DescriptionKey" value="meleeWpnSledgeT3SteelSledgehammerUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModFrostbite6,affixModShatter6,affixModDeepFreeze5,affixModBitterCold4,affixModRagdoll4,T3,blunt,melee,grunting,heavy,sledge,weapon,meleeWeapon,longShaft,attStrength,perkSkullCrusher,perkFlurryOfStrength,canHaveCosmetic,sledgeSkill" />
+            <property name="CustomIcon" value="meleeWpnSledgeT3SteelSledgehammer" />
+            <property name="CustomIconTint" value="a8e8ff" />
+            <property name="EconomicValue" value="8000" />
+            <effect_group name="meleeWpnSledgeT3SteelSledgehammer">
+                <passive_effect name="AttacksPerMinute" operation="base_set" value="34" tags="perkSkullCrusher,perkFlurryOfStrength" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="40.5" tags="primary" />
+                <passive_effect name="DegradationMax" operation="base_set" value="400,800,880" tier="1,6,7" tags="perkSkullCrusher" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkSkullCrusher" />
+                <passive_effect name="MaxRange" operation="base_set" value="2.6" tags="perkSkullCrusher" />
+                <passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkSkullCrusher" />
+                <passive_effect name="DismemberChance" operation="base_add" value=".1" tags="perkSkullCrusher,primary" />
+                <passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value="0" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="0" tags="EconomicValue" />
+                <passive_effect name="EntityDamage" operation="base_set" value="55" tags="perkSkullCrusher" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkSkullCrusher" />
+                <passive_effect name="BlockDamage" operation="base_set" value="85" tags="perkSkullCrusher" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkSkullCrusher" />
+                <passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+                <passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />
+            </effect_group>
+            <effect_group name="Power Attack">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1.25" tags="secondary" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="1.25" tags="secondary" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="81" tags="secondary" />
+                <passive_effect name="DismemberChance" operation="base_add" value=".3" tags="secondary" />
+            </effect_group>
+            <effect_group name="crippled morale">
+                <triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="sledge2ndHit" />
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="1" relative="false" key="sledge2ndHit">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                </triggered_effect>
+            </effect_group>
+        </item>
+        <item name="meleeWpnBladeT3MacheteUnique">
+            <property name="Extends" value="meleeWpnBladeT3Machete" />
+            <property name="DescriptionKey" value="meleeWpnBladeT3MacheteUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModBleed6,affixModHemorrhage6,affixModDeepWounds5,affixModLifesteal5,affixModLowHealthDamagePerc4,T3,machete,melee,grunting,light,longShaft,perkFlurryOfAgility,weapon,meleeWeapon,attAgility,perkDeepCuts,perkTheHuntsman,canHaveCosmetic,bladeSkill,corpseRemoval" />
+            <property name="CustomIcon" value="meleeWpnBladeT3Machete" />
+            <property name="CustomIconTint" value="ff9b9b" />
+            <property name="EconomicValue" value="8000" />
+            <effect_group name="meleeWpnBladeT3Machete">
+                <passive_effect name="AttacksPerMinute" operation="base_set" value="65" tags="perkDeepCuts,perkFlurryOfAgility" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="16" tags="primary" />
+                <passive_effect name="DegradationMax" operation="base_set" value="1000,2000,2200" tier="1,6,7" tags="perkDeepCuts" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDeepCuts" />
+                <passive_effect name="MaxRange" operation="base_set" value="2.3" tags="perkDeepCuts" />
+                <passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkDeepCuts" />
+                <passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value="0" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="0" tags="EconomicValue" />
+                <passive_effect name="EntityDamage" operation="base_set" value="25" tags="perkDeepCuts" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkDeepCuts" />
+                <passive_effect name="BlockDamage" operation="base_set" value="21" tags="perkDeepCuts" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkDeepCuts" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="earth" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="stone" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="metal" />
+                <passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
+                <passive_effect name="DismemberChance" operation="base_add" value="1" />
+            </effect_group>
+            <effect_group name="Power Attack">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="32.7" tags="secondary" />
+            </effect_group>
+            <effect_group name="sneak damage bonus">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <passive_effect name="DamageBonus" operation="base_add" value="4" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="4" tags="perkDeepCuts" />
+                <display_value name="dEntityDamageSneak" value="4" />
+            </effect_group>
+        </item>
+        <item name="gunShotgunT1DoubleBarrelUnique">
+            <property name="Extends" value="gunShotgunT1DoubleBarrel" />
+            <property name="DescriptionKey" value="gunShotgunT1DoubleBarrelUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModBodyDamagePerc6,affixModIndoorsDamage6,affixModBodyDamageBase5,affixModRagdoll5,affixModReloadSpeed4,T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shotgun,shortRange,dBarrel,barrelAttachments,sideAttachments,stock,bottomAttachments,attStrength,perkBoomstick,canHaveCosmetic,attachmentsIncluded,shotgunSkill" />
+            <property name="CustomIcon" value="gunShotgunT1DoubleBarrel" />
+            <property name="CustomIconTint" value="b0c6ee" />
+            <property name="EconomicValue" value="3000" />
+            <effect_group name="gunShotgunT1DoubleBarrel">
+                <passive_effect name="RoundsPerMinute" operation="base_set" value="1" tags="perkBoomstick" />
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkBoomstick" />
+                <passive_effect name="MagazineSize" operation="base_set" value="2" tags="perkBoomstick" />
+                <passive_effect name="ModSlots" operation="base_set" value="2,2,2,3,3,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value="0" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="0" tags="EconomicValue" />
+                <passive_effect name="EntityDamage" operation="base_add" value="1" tags="perkBoomstick" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".05,.25,0.3" tier="2,6,7" tags="perkBoomstick" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkBoomstick" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".15,.75,0.9" tier="2,6,7" tags="perkBoomstick" />
+                <passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkBoomstick" />
+                <passive_effect name="KickDegreesVerticalMin" operation="base_set" value="4.2" tags="perkBoomstick" />
+                <passive_effect name="KickDegreesVerticalMax" operation="base_set" value="4.2" tags="perkBoomstick" />
+                <passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-2.5" tags="perkBoomstick" />
+                <passive_effect name="KickDegreesHorizontalMax" operation="base_set" value="2.5" tags="perkBoomstick" />
+                <passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2" tags="perkBoomstick" />
+                <passive_effect name="WeaponHandling" operation="base_set" value="1.7" tags="perkBoomstick" />
+                <passive_effect name="DegradationMax" operation="base_set" value="200,400,440" tier="1,6,7" tags="perkBoomstick" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkBoomstick" />
+                <display_value name="dStatStunEffect" value="4" />
+            </effect_group>
+        </item>
+        <item name="gunBowT3CompoundCrossbowUnique">
+            <property name="Extends" value="gunBowT3CompoundCrossbow" />
+            <property name="DescriptionKey" value="gunBowT3CompoundCrossbowUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModSneakDamagePerc6,affixModProjectileVelo5,affixModSneakDamageBase4,affixModArrowRecovery4,affixModFullHealthSneakDamagePerc2,T3,weapon,ranged,holdBreathAiming,reloadPenalty,sideAttachments,smallTopAttachments,mediumTopAttachments,bottomAttachments,attAgility,perkArchery,crossbow,attachmentsIncluded,canHaveCosmetic,bowSkill" />
+            <property name="CustomIcon" value="gunBowT3CompoundCrossbow" />
+            <property name="CustomIconTint" value="b6a7ef" />
+            <property name="EconomicValue" value="8000" />
+            <effect_group name="gunBowT3CompoundCrossbow">
+                <passive_effect name="DamageFalloffRange" operation="base_set" value="40" tags="perkArchery" />
+                <passive_effect name="DamageFalloffRange" operation="perc_add" value="-.1,.08,0.116" tier="1,6,7" tags="perkArchery" />
+                <passive_effect name="MaxRange" operation="base_set" value="100" tags="perkArchery" />
+                <passive_effect name="MagazineSize" operation="base_set" value="1" tags="perkArchery" />
+                <passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".5" tags="perkArchery" />
+                <passive_effect name="EntityDamage" operation="base_add" value="25" tags="perkArchery" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".08,.4,0.48" tier="2,6,7" tags="perkArchery" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkArchery" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".15,.75,0.9" tier="2,6,7" tags="perkArchery" />
+                <passive_effect name="ProjectileVelocity" operation="perc_add" value="-.08,.08" tags="perkArchery" />
+                <passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkArchery" />
+                <passive_effect name="SpreadDegreesVertical" operation="base_set" value="3.35" tags="perkArchery" />
+                <passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="3.35" tags="perkArchery" />
+                <passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".10" tags="perkArchery" />
+                <passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkArchery" />
+                <passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkArchery" />
+                <passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2.2" tags="perkArchery" />
+                <passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2" tags="perkArchery" />
+                <passive_effect name="WeaponHandling" operation="base_set" value=".6" tags="perkArchery" />
+                <passive_effect name="RoundsPerMinute" operation="base_set" value="75" tags="perkArchery" />
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkArchery" />
+                <passive_effect name="KickDegreesVerticalMin" operation="base_set" value="2" tags="perkArchery" />
+                <passive_effect name="KickDegreesVerticalMax" operation="base_set" value="2" tags="perkArchery" />
+                <passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-1" tags="perkArchery" />
+                <passive_effect name="KickDegreesHorizontalMax" operation="base_set" value="1" tags="perkArchery" />
+                <passive_effect name="DegradationMax" operation="base_set" value="350,600,650" tier="1,6,7" tags="perkArchery" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkArchery" />
+                <passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value="0" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="0" tags="EconomicValue" />
+            </effect_group>
+            <effect_group name="sneak damage bonus">
+                <requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+                <requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+                <passive_effect name="DamageBonus" operation="base_add" value="2" />
+                <passive_effect name="EntityDamage" operation="perc_add" value="2" tags="perkArchery" />
+                <display_value name="dEntityDamageSneak" value="2" />
+            </effect_group>
+        </item>
+        <item name="meleeWpnBatonT2StunBatonUnique">
+            <property name="Extends" value="meleeWpnBatonT2StunBaton" />
+            <property name="DescriptionKey" value="meleeWpnBatonT2StunBatonUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModShock6,affixModOvercharge5,affixModStun5,affixModAttacksPerMinutePerc4,affixModStamKill3,T2,melee,grunting,light,perkFlurryOfIntellect,weapon,meleeWeapon,attIntellect,perkElectrocutioner,canHaveCosmetic,roboticsSkill,stunBaton,meleeIntellect,batonJunkie" />
+            <property name="CustomIcon" value="meleeWpnBatonT2StunBaton" />
+            <property name="CustomIconTint" value="91dfff" />
+            <property name="EconomicValue" value="6000" />
+            <effect_group name="meleeWpnBatonT2StunBaton">
+                <passive_effect name="AttacksPerMinute" operation="base_set" value="70" tags="perkElectrocutioner,perkFlurryOfIntellect" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="15.5" tags="primary" />
+                <passive_effect name="DegradationMax" operation="base_set" value="300,700,780" tier="1,6,7" tags="perkElectrocutioner" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkElectrocutioner" />
+                <passive_effect name="MaxRange" operation="base_set" value="2.4" tags="perkElectrocutioner" />
+                <passive_effect name="BlockRange" operation="base_set" value="3" tags="perkElectrocutioner" />
+                <passive_effect name="ModSlots" operation="base_set" value="2,2,3,3,4,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value="0" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="0" tags="EconomicValue" />
+                <passive_effect name="EntityDamage" operation="base_set" value="20" tags="perkElectrocutioner" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkElectrocutioner" />
+                <passive_effect name="BlockDamage" operation="base_set" value="12" tags="perkElectrocutioner" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkElectrocutioner" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="earth" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal" />
+                <passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
+                <passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+                <passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />
+            </effect_group>
+            <effect_group name="Power Attack">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="26.4" tags="secondary" />
+            </effect_group>
+            <effect_group name="apply damage buff, meleeWpnBatonT2StunBaton">
+                <triggered_effect trigger="onSelfEquipStart" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="Sparks" />
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+                    <requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+                    <requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="GTE" value="4" />
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+                    <requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+                    <requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="GTE" value="4" />
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="0" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4.8">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="1" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="5.6">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="2" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="6.4">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="3" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="7.2">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="4" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="8">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="5" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="0" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4.8">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="1" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="5.6">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="2" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="6.4">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="3" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="7.2">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="4" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="8">
+                    <requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="5" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="perkIntelMaster5" operation="set" value="1">
+                    <requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="Equals" value="5" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="perkIntelMaster5" operation="set" value="1">
+                    <requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="Equals" value="5" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+                </triggered_effect>
+            </effect_group>
+            <effect_group name="increase charges">
+                <triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="charge" />
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+                    <requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+                    <requirement name="ProgressionLevel" progression_name="perkTechJunkie6BatonCharge" operation="Equals" value="1" />
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="25" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+                    <requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+                    <requirement name="ProgressionLevel" progression_name="perkTechJunkie6BatonCharge" operation="Equals" value="1" />
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="50" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="1" relative="true" key="charge">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="1" relative="true" key="charge">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="GTE" value="3" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="2" relative="true" key="charge">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="LTE" value="2" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit1">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="1" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit1">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="1" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit2">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="2" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit2">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="2" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit3">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="3" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit3">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="3" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit4">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit4">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit5">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit5">
+                    <requirement name="IsAlive" target="other" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="other" duration="@stunBatonDuration" force="175">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                    <requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="other" duration="@stunBatonDuration" force="175">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                    <requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+                    <requirement name="!EntityTagCompare" target="other" tags="trader" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.1" duration="2.5" force="175" target_tags="zombie,animal">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                    <requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+                    <requirement name="!HasBuff" buff="buffDrugNerdTats" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.3" duration="2.5" force="175" target_tags="zombie,animal">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                    <requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+                    <requirement name="!HasBuff" buff="buffDrugNerdTats" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.1" duration="@stunBatonDuration" force="175" target_tags="zombie,animal">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                    <requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+                    <requirement name="HasBuff" buff="buffDrugNerdTats" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.3" duration="@stunBatonDuration" force="175" target_tags="zombie,animal">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                    <requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+                    <requirement name="HasBuff" buff="buffDrugNerdTats" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddBuff" target="other" buff="buffShocked" duration="@stunBatonDuration">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffShocked" duration="@stunBatonDuration">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddBuff" target="otherAOE" range="1.1" target_tags="zombie,animal" buff="buffShocked" duration="@stunBatonDuration">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                    <requirement name="HasBuff" buff="buffDrugNerdTats" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="otherAOE" range="1.3" target_tags="zombie,animal" buff="buffShocked" duration="@stunBatonDuration">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                    <requirement name="HasBuff" buff="buffDrugNerdTats" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="RemovePart" part="Sparks">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="RemovePart" part="Sparks">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="0" relative="false" key="charge">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="0" relative="false" key="charge">
+                    <requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+                </triggered_effect>
+            </effect_group>
+        </item>
+        <item name="meleeWpnKnucklesT3SteelKnucklesUnique">
+            <property name="Extends" value="meleeWpnKnucklesT3SteelKnuckles" />
+            <property name="DescriptionKey" value="meleeWpnKnucklesT3SteelKnucklesUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModStarvingDamagePerc6,affixModLifesteal6,affixModMaxLowFoodDamage5,affixModAttacksPerMinutePerc4,affixModStamKill4,T3,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval" />
+            <property name="CustomIcon" value="meleeWpnKnucklesT3SteelKnuckles" />
+            <property name="CustomIconTint" value="ffbd7b" />
+            <property name="EconomicValue" value="8000" />
+            <effect_group name="meleeWpnKnucklesT3SteelKnuckles">
+                <passive_effect name="AttacksPerMinute" operation="base_set" value="100" tags="perkBrawler,perkFlurryOfFortitude" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="10.2" tags="primary" />
+                <passive_effect name="DegradationMax" operation="base_set" value="700,1400,1540" tier="1,6,7" tags="perkBrawler" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkBrawler" />
+                <passive_effect name="MaxRange" operation="base_set" value="2.0" tags="perkBrawler" />
+                <passive_effect name="BlockRange" operation="base_set" value="3" tags="perkBrawler" />
+                <passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value="0" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="0" tags="EconomicValue" />
+                <passive_effect name="EntityDamage" operation="base_set" value="19" tags="perkBrawler" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkBrawler" />
+                <passive_effect name="BlockDamage" operation="base_set" value="6" tags="perkBrawler" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkBrawler" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="earth" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="stone" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="metal" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="1.7" tags="organic" />
+                <passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
+                <triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
+                <triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="LeftKnuckles" />
+                <triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
+                <triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
+            </effect_group>
+            <effect_group name="Power Attack">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="17.3" tags="secondary" />
+            </effect_group>
+        </item>
+        <item name="meleeToolAxeT1IronFireaxeUnique">
+            <property name="Extends" value="meleeToolAxeT1IronFireaxe" />
+            <property name="DescriptionKey" value="meleeToolAxeT1IronFireaxeUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModBurn6,affixModCombustion5,affixModBlazingFury5,affixModBurningRage4,affixModBlockDamageBase3,T1,axe,melee,grunting,medium,tool,longShaft,attStrength,perkMiner69r,perkMotherLode,canHaveCosmetic,harvestingSkill,corpseRemoval,scrap100" />
+            <property name="CustomIcon" value="meleeToolAxeT1IronFireaxe" />
+            <property name="CustomIconTint" value="ffa374" />
+            <property name="EconomicValue" value="3000" />
+            <effect_group name="meleeToolAxeT1IronFireaxe">
+                <passive_effect name="AttacksPerMinute" operation="base_set" value="65" tags="perkMiner69r,axe" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="18.4" tags="primary" />
+                <passive_effect name="DegradationMax" operation="base_set" value="500,1000,1100" tier="1,6,7" tags="perkMiner69r" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkMiner69r" />
+                <passive_effect name="MaxRange" operation="base_set" value="2.6" tags="perkMiner69r" />
+                <passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkMiner69r" />
+                <passive_effect name="ModSlots" operation="base_set" value="2,2,2,3,3,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+                <passive_effect name="EntityDamage" operation="base_set" value="15" tags="perkMiner69r" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkMiner69r" />
+                <passive_effect name="BlockDamage" operation="base_set" value="47.0" tags="perkMiner69r" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".15,.75,0.9" tier="2,6,7" tags="perkMiner69r" />
+                <passive_effect name="HarvestCount" operation="base_set" value=".7" tags="butcherHarvest" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="earth" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.75" tags="stone" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.75" tags="metal" />
+            </effect_group>
+            <effect_group name="Power Attack">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1.25" tags="secondary" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="1.25" tags="secondary" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="31.3" tags="secondary" />
+            </effect_group>
+            <effect_group>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerNatHealing" operation="set" value="1">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                    <requirement name="!HasBuff" buff="buffLegSplinted,buffLegCast,buffArmSplinted,buffArmCast" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerHealing" operation="set" value=".5">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$treatedAbrasionCounter" operation="multiply" value="@$minerHealing">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerFlag" operation="LTE" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerCheck" operation="set" value="1">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerCheck" operation="LTE" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStop" action="RemoveCVar" cvar="$minerHealing,$minerNatHealing,$minerCheck" />
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerNatHealing" operation="set" value="1">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                    <requirement name="!HasBuff" buff="buffLegSplinted,buffLegCast,buffArmSplinted,buffArmCast" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerHealing" operation="set" value=".5">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$treatedAbrasionCounter" operation="multiply" value="@$minerHealing">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerCheck" operation="set" value="1">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerCheck" operation="LTE" value="0" />
+                </triggered_effect>
+            </effect_group>
+        </item>
+        <item name="meleeToolPickT2SteelPickaxeUnique">
+            <property name="Extends" value="meleeToolPickT2SteelPickaxe" />
+            <property name="DescriptionKey" value="meleeToolPickT2SteelPickaxeUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModHarvestCount6,affixModBlockDamagePerc6,affixModBlockDamageBase5,affixModStaminaPerc4,affixModDurabilityBase4,T2,melee,grunting,medium,tool,longShaft,attStrength,perkMiner69r,perkMotherLode,miningTool,canHaveCosmetic,harvestingSkill" />
+            <property name="CustomIcon" value="meleeToolPickT2SteelPickaxe" />
+            <property name="CustomIconTint" value="c6e5bb" />
+            <property name="EconomicValue" value="6000" />
+            <effect_group name="meleeToolPickT2SteelPickaxe">
+                <passive_effect name="AttacksPerMinute" operation="base_set" value="55" tags="perkMiner69r" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="26.4" tags="primary" />
+                <passive_effect name="DegradationMax" operation="base_set" value="1000,2000,2200" tier="1,6,7" tags="perkMiner69r" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkMiner69r" />
+                <passive_effect name="MaxRange" operation="base_set" value="2.6" tags="perkMiner69r" />
+                <passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkMiner69r" />
+                <passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+                <passive_effect name="EntityDamage" operation="base_set" value="23.2" tags="perkMiner69r" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkMiner69r" />
+                <passive_effect name="BlockDamage" operation="base_set" value="85" tags="perkMiner69r,miningTool" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".15,.75,0.9" tier="2,6,7" tags="perkMiner69r" />
+                <passive_effect name="PlayerExpGain" operation="perc_add" value="-.1" tags="Harvesting" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="wood" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.6" tags="earth" />
+                <passive_effect name="DamageModifier" operation="perc_add" value=".8" tags="stone" />
+                <passive_effect name="DamageModifier" operation="perc_add" value=".8" tags="terrGravel" />
+            </effect_group>
+            <effect_group name="Power Attack">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1.25" tags="secondary" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="1.25" tags="secondary" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="52.7" tags="secondary" />
+            </effect_group>
+            <effect_group>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerNatHealing" operation="set" value="1">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                    <requirement name="!HasBuff" buff="buffLegSplinted,buffLegCast,buffArmSplinted,buffArmCast" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerHealing" operation="set" value=".5">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$treatedAbrasionCounter" operation="multiply" value="@$minerHealing">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerFlag" operation="LTE" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerCheck" operation="set" value="1">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerCheck" operation="LTE" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStop" action="RemoveCVar" cvar="$minerHealing,$minerNatHealing,$minerCheck" />
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerNatHealing" operation="set" value="1">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                    <requirement name="!HasBuff" buff="buffLegSplinted,buffLegCast,buffArmSplinted,buffArmCast" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerHealing" operation="set" value=".5">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$treatedAbrasionCounter" operation="multiply" value="@$minerHealing">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerCheck" operation="set" value="1">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerCheck" operation="LTE" value="0" />
+                </triggered_effect>
+            </effect_group>
+        </item>
+        <item name="meleeToolShovelT1IronShovelUnique">
+            <property name="Extends" value="meleeToolShovelT1IronShovel" />
+            <property name="DescriptionKey" value="meleeToolShovelT1IronShovelUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModNightDamagePerc6,affixModGoldenTouch5,affixModBlockDamageBase5,affixModHarvestCount4,affixModDismemberPerc3,T1,melee,grunting,medium,tool,longShaft,shovel,attStrength,perkMiner69r,perkMotherLode,canHaveCosmetic,harvestingSkill,scrap100" />
+            <property name="CustomIcon" value="meleeToolShovelT1IronShovel" />
+            <property name="CustomIconTint" value="c1addd" />
+            <property name="EconomicValue" value="3000" />
+            <effect_group name="meleeToolShovelT1IronShovel">
+                <passive_effect name="AttacksPerMinute" operation="base_set" value="50" tags="perkMiner69r" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="20.3" tags="primary" />
+                <passive_effect name="DegradationMax" operation="base_set" value="500,1000,1100" tier="1,6,7" tags="perkMiner69r" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkMiner69r" />
+                <passive_effect name="MaxRange" operation="base_set" value="2.6" tags="perkMiner69r" />
+                <passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkMiner69r" />
+                <passive_effect name="ModSlots" operation="base_set" value="2,2,2,3,3,4,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+                <passive_effect name="EntityDamage" operation="base_set" value="15" tags="perkMiner69r" />
+                <passive_effect name="EntityDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkMiner69r" />
+                <passive_effect name="BlockDamage" operation="base_set" value="62" tags="perkMiner69r" />
+                <passive_effect name="BlockDamage" operation="perc_add" value=".1,.5,0.6" tier="2,6,7" tags="perkMiner69r" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.7" tags="wood" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="stone" />
+                <passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="metal" />
+            </effect_group>
+            <effect_group name="Power Attack">
+                <passive_effect name="EntityDamage" operation="perc_add" value="1.25" tags="secondary" />
+                <passive_effect name="BlockDamage" operation="perc_add" value="1.25" tags="secondary" />
+                <passive_effect name="StaminaLoss" operation="base_set" value="40.6" tags="secondary" />
+            </effect_group>
+            <effect_group>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerNatHealing" operation="set" value="1">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                    <requirement name="!HasBuff" buff="buffLegSplinted,buffLegCast,buffArmSplinted,buffArmCast" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerHealing" operation="set" value=".5">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$treatedAbrasionCounter" operation="multiply" value="@$minerHealing">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerFlag" operation="LTE" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar="$minerCheck" operation="set" value="1">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerCheck" operation="LTE" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onSelfEquipStop" action="RemoveCVar" cvar="$minerHealing,$minerNatHealing,$minerCheck" />
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerNatHealing" operation="set" value="1">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                    <requirement name="!HasBuff" buff="buffLegSplinted,buffLegCast,buffArmSplinted,buffArmCast" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerHealing" operation="set" value=".5">
+                    <requirement name="ProgressionLevel" progression_name="perkStrengthMastery" operation="GTE" value="1" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$treatedAbrasionCounter" operation="multiply" value="@$minerHealing">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                </triggered_effect>
+                <triggered_effect trigger="onPerkLevelChanged" action="ModifyCVar" cvar="$minerCheck" operation="set" value="1">
+                    <requirement name="CVarCompare" cvar="$minerHealing" operation="GT" value="0" />
+                    <requirement name="CVarCompare" cvar="$minerCheck" operation="LTE" value="0" />
+                </triggered_effect>
+            </effect_group>
+        </item>
+        <item name="armorPreacherOutfitUnique">
+            <property name="Extends" value="armorPreacherOutfit" />
+            <property name="DescriptionKey" value="armorPreacherOutfitUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModLootBonusMedical6,affixModHealingItemBonus6,affixModInfectionResist5,affixModFasterRegen4,affixModEntityResurgent4,upperbody,chest,armor,armorChest,lightArmor,lightArmorDeg,armorLightSkill,biomeChallenge" />
+            <property name="CustomIcon" value="armorPreacherOutfit" />
+            <property name="CustomIconTint" value="b6f3dd" />
+            <effect_group name="PreacherOutfit">
+                <passive_effect name="ModSlots" operation="base_set" value="2,2,3,3,4,5,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+                <passive_effect name="PhysicalDamageResist" operation="base_add" value="8,12.3,13.16" tier="1,6,7" />
+                <passive_effect name="PhysicalDamageResist" operation="base_add" value="-.2,.2" />
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="8,12.3,13.16" tier="1,6,7" tags="heat,electrical" />
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="-.2,.2" />
+                <passive_effect name="BuffResistance" operation="base_add" value="0.041" tags="buffFatiguedTrigger,buffArmSprainedCHTrigger,buffLegSprainedCHTrigger,buffAbrasionCatch,buffLaceration,buffInfectionCatch,buffInjuryStunned01CHTrigger,buffInjuryBleedingTwo,buffInjuryBleedingBarbedWire" />
+                <passive_effect name="DegradationMax" operation="base_set" value="250,500,550" tier="1,6,7" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="lightArmorDeg" />
+                <display_value name="dDamageResist" value=".02,.04,.06,.08,.1,.15,.15" tier="1,2,3,4,5,6,7" />
+            </effect_group>
+            <effect_group>
+                <requirement name="EntityTagCompare" target="other" tags="zombie" />
+                <passive_effect name="PhysicalDamageResist" operation="perc_add" value=".02,.04,.06,.08,.1,.15,.15" tier="1,2,3,4,5,6,7" />
+            </effect_group>
+        </item>
+        <item name="armorScavengerHelmetUnique">
+            <property name="Extends" value="armorScavengerHelmet" />
+            <property name="DescriptionKey" value="armorScavengerHelmetUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModBartering6,affixModLootstageBase5,affixModLootBonusTokens5,affixModLootstage4,affixModPoiChestLootStage4,head,armor,armorHead,mediumArmor,mediumArmorPenalty,mediumArmorDeg,armorMediumSkill,biomeChallenge,armorScavengerBonus" />
+            <property name="CustomIcon" value="armorScavengerHelmet" />
+            <property name="CustomIconTint" value="ffe39a" />
+            <effect_group name="ScavengerHelmet">
+                <passive_effect name="ModSlots" operation="base_set" value="2,2,3,3,4,5,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+                <passive_effect name="PhysicalDamageResist" operation="base_add" value="13,17.3,18.16" tier="1,6,7" />
+                <passive_effect name="PhysicalDamageResist" operation="base_add" value="-.2,.2" />
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="13,17.3,18.16" tier="1,6,7" tags="heat,electrical" />
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="-.2,.2" />
+                <passive_effect name="BuffResistance" operation="base_add" value="0.043,0.053" tags="buffFatiguedTrigger,buffArmSprainedCHTrigger,buffLegSprainedCHTrigger,buffAbrasionCatch,buffLaceration,buffInfectionCatch,buffInjuryStunned01CHTrigger,buffInjuryBleedingTwo,buffInjuryBleedingBarbedWire" />
+                <passive_effect name="DegradationMax" operation="base_set" value="250,500,550" tier="1,6,7" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="mediumArmorDeg" />
+                <passive_effect name="Mobility" operation="perc_add" value="-.049" />
+                <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.0281" tags="walking" />
+                <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.0562" tags="running" />
+                <display_value name="dStaminaChangeOT" value="-.56" />
+                <passive_effect name="NoiseMultiplier" operation="perc_add" value=".1" />
+                <display_value name="dNoiseMultiplier" value=".1" />
+                <display_value name="dPlayerExpGain" value=".1,.2,.3,.4,.5,.6,.6" tier="1,2,3,4,5,6,7" />
+            </effect_group>
+            <effect_group>
+                <requirement name="HoldingItemHasTags" tags="salvageTool" />
+                <passive_effect name="PlayerExpGain" operation="perc_add" value=".1,.2,.3,.4,.5,.6,.6" tier="1,2,3,4,5,6,7" tags="Harvesting" />
+            </effect_group>
+        </item>
+        <item name="armorAthleticBootsUnique">
+            <property name="Extends" value="armorAthleticBoots" />
+            <property name="DescriptionKey" value="armorAthleticBootsUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModRunSpeed6,affixModMovementSpeed5,affixModStamRegenRunning5,affixModJumpStrength4,affixModCrouchSpeed4,lowerbody,feet,armor,armorFeet,lightArmor,lightArmorDeg,armorLightSkill,biomeChallenge" />
+            <property name="CustomIcon" value="armorAthleticBoots" />
+            <property name="CustomIconTint" value="a5d6ff" />
+            <effect_group name="AthleticBoots">
+                <passive_effect name="ModSlots" operation="base_set" value="2,2,3,3,4,5,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+                <passive_effect name="PhysicalDamageResist" operation="base_add" value="8,12.3,13.16" tier="1,6,7" />
+                <passive_effect name="PhysicalDamageResist" operation="base_add" value="-.2,.2" />
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="8,12.3,13.16" tier="1,6,7" tags="heat,electrical" />
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="-.2,.2" />
+                <passive_effect name="BuffResistance" operation="base_add" value="0.041" tags="buffFatiguedTrigger,buffArmSprainedCHTrigger,buffLegSprainedCHTrigger,buffAbrasionCatch,buffLaceration,buffInfectionCatch,buffInjuryStunned01CHTrigger,buffInjuryBleedingTwo,buffInjuryBleedingBarbedWire" />
+                <passive_effect name="DegradationMax" operation="base_set" value="250,500,550" tier="1,6,7" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="lightArmorDeg" />
+            </effect_group>
+            <effect_group>
+                <passive_effect name="RunSpeed" operation="perc_add" value=".02,.04,.06,.08,.1,.2,.2" tier="1,2,3,4,5,6,7" />
+                <display_value name="dRunSpeed" value=".02,.04,.06,.08,.1,.2,.2" tier="1,2,3,4,5,6,7" />
+            </effect_group>
+        </item>
+        <item name="armorNomadOutfitUnique">
+            <property name="Extends" value="armorNomadOutfit" />
+            <property name="DescriptionKey" value="armorNomadOutfitUniqueDesc" />
+            <property name="Tags" value="unique_affix_mod,affixModEyeOfTheStorm6,affixModStormDamage5,affixModConductivity5,affixModStaticShield4,affixModThermalResist4,upperbody,chest,armor,armorChest,heavyArmor,heavyArmorPenalty,heavyArmorDeg,armorHeavySkill,biomeChallenge" />
+            <property name="CustomIcon" value="armorNomadOutfit" />
+            <property name="CustomIconTint" value="b6a9ff" />
+            <effect_group name="NomadOutfit">
+                <passive_effect name="ModSlots" operation="base_set" value="2,2,3,3,4,5,5" tier="1,2,3,4,5,6,7" />
+                <passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+                <passive_effect name="PhysicalDamageResist" operation="base_add" value="18,21,21.6" tier="1,6,7" />
+                <passive_effect name="PhysicalDamageResist" operation="base_add" value="-.2,.2" />
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="18,21,21.6" tier="1,6,7" tags="heat,electrical" />
+                <passive_effect name="ElementalDamageResist" operation="base_add" value="-.2,.2" />
+                <passive_effect name="BuffResistance" operation="base_add" value="0.061,0.076" tags="buffFatiguedTrigger,buffArmSprainedCHTrigger,buffLegSprainedCHTrigger,buffAbrasionCatch,buffLaceration,buffInfectionCatch,buffInjuryStunned01CHTrigger,buffInjuryBleedingTwo,buffInjuryBleedingBarbedWire" />
+                <passive_effect name="DegradationMax" operation="base_set" value="250,500,550" tier="1,6,7" />
+                <passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="heavyArmorDeg" />
+                <passive_effect name="Mobility" operation="perc_add" value="-.075" />
+                <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.045" tags="walking" />
+                <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.09" tags="running" />
+                <display_value name="dStaminaChangeOT" value="-.9" />
+                <passive_effect name="NoiseMultiplier" operation="perc_add" value=".2" />
+                <display_value name="dNoiseMultiplier" value=".2" />
+                <passive_effect name="CarryCapacity" operation="base_add" value="1,2,3,4,5,10,10" tier="1,2,3,4,5,6,7" />
+                <display_value name="dCarryCapacity" value="1,2,3,4,5,10,10" tier="1,2,3,4,5,6,7" />
+            </effect_group>
+        </item>
+    </append>
 
     <!-- Initialize kill progression on all modifiable armor, including RAM's unique items. -->
     <append xpath="/items/item[property[@name='Tags' and contains(concat(',', @value, ','), ',armor,') and not(contains(concat(',', @value, ','), ',noMods,'))]]">

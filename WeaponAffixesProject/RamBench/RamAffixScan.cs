@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace WeaponAffixesProject;
+
+internal enum RamAffixSortMode { Rarity, Type }
 
 internal sealed class RamAffixScan
 {
@@ -9,6 +12,22 @@ internal sealed class RamAffixScan
     internal List<RamAffixSource> Sources { get; } = new();
     internal int ContainerCount { get; private set; }
     internal int ItemCount { get; private set; }
+
+    internal List<RamAffixSource> Filter(string query, RamAffixSortMode sortMode)
+    {
+        IEnumerable<RamAffixSource> matches = Sources;
+        if (!string.IsNullOrEmpty(query))
+            matches = matches.Where(source => source.Matches(query));
+
+        // OrderBy is stable. Identical affixes retain their storage scan order.
+        var comparer = StringComparer.OrdinalIgnoreCase;
+        var ordered = sortMode == RamAffixSortMode.Type
+            ? matches.OrderBy(source => AffixUtils.GetAffixBaseName(source.Name), comparer)
+                     .ThenByDescending(source => source.TierIndex)
+            : matches.OrderByDescending(source => source.TierIndex);
+
+        return ordered.ThenBy(source => source.Name, comparer).ToList();
+    }
 
     internal void Clear()
     {

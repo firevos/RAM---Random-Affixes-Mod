@@ -3,19 +3,28 @@ using UnityEngine.Scripting;
 using WeaponAffixesProject;
 
 [Preserve]
-public class XUiC_CombineAffixStack : XUiC_ItemStack
+public class XUiC_CombineAffixStack : XUiC_ReadOnlyAffixStack
 {
+    private XUiC_CombineWindowGroup windowGroupCache;
+    private XUiC_CombineGrid grid;
     private bool useItemB;
     private int affixSlot;
     private int lastType = int.MinValue;
+    private bool lastFixedAffixes;
     private bool refreshingDisplayStack;
 
     public override void Init()
     {
         base.Init();
-        AllowDropping = false;
         SimpleClick = true;
         IsDirty = true;
+    }
+
+    public override void OnClose()
+    {
+        base.OnClose();
+        windowGroupCache = null;
+        grid = null;
     }
 
     public override void Update(float _dt)
@@ -24,64 +33,33 @@ public class XUiC_CombineAffixStack : XUiC_ItemStack
         RefreshAffixStack();
     }
 
-    public override bool CanSwap(ItemStack _itemStack)
+    public override void ToggleSelection()
     {
-        return false;
-    }
-
-    public override void HandleClickComplete()
-    {
-        ToggleSelection();
-    }
-
-    public void ToggleSelection()
-    {
-        var group = GetCombineWindowGroup();
-        var grid = group?.GetChildByType<XUiC_CombineGrid>();
-        var affix = GetAffix(grid);
-        if (affix == null || useItemB && CombineAffixSelectionState.IsGodlikeAffix(affix))
+        var sourceItem = GetSourceItem();
+        var affix = GetAffix(sourceItem);
+        if (affix == null || AffixUtils.HasFixedAffixes(sourceItem) ||
+            useItemB && CombineAffixSelectionState.IsGodlikeAffix(affix))
             return;
 
-        CombineAffixSelectionState.Toggle(group, affixSlot, useItemB);
-        RefreshSelectionBindings(group, affixSlot);
+        CombineAffixSelectionState.Toggle(Group, affixSlot, useItemB);
+        RefreshSelectionBindings(Group, affixSlot);
 
         grid.Merge_SlotChangedEvent(0, grid.merge1.ItemStack);
-    }
-
-    public override void SwapItem()
-    {
-    }
-
-    public override void HandleDropOne()
-    {
     }
 
     public override void setItemStack(ItemStack stack)
     {
         if (refreshingDisplayStack)
-            base.setItemStack(stack);
+            SetPreviewStack(stack);
     }
 
     public override bool GetBindingValueInternal(ref string value, string bindingName)
     {
-        switch (bindingName)
+        if (bindingName == "selectionbordercolor" &&
+            CombineAffixSelectionState.IsSelected(Group, affixSlot, useItemB))
         {
-            case "hasitemtypeicon":
-            case "isfavorite":
-            case "isQuickSwap":
-                value = "false";
-                return true;
-            case "selectionbordercolor":
-                if (CombineAffixSelectionState.IsSelected(GetCombineWindowGroup(), affixSlot, useItemB))
-                {
-                    value = "222,206,163,255";
-                    return true;
-                }
-                break;
-            case "locktypeicon":
-            case "stacklockicon":
-                value = string.Empty;
-                return true;
+            value = "222,206,163,255";
+            return true;
         }
 
         return base.GetBindingValueInternal(ref value, bindingName);
@@ -124,22 +102,25 @@ public class XUiC_CombineAffixStack : XUiC_ItemStack
 
     private void RefreshAffixStack()
     {
-        int maxAffixes = AffixUtils.GetConfiguredMaxAffixes();
+        int maxAffixes = AffixProgression.GetConfiguredMaxAffixes();
         if (ViewComponent != null)
             ViewComponent.IsVisible = affixSlot < maxAffixes;
 
-        var group = GetCombineWindowGroup();
-        var newAffix = GetAffix(group?.GetChildByType<XUiC_CombineGrid>());
-        if (newAffix == null || useItemB && CombineAffixSelectionState.IsGodlikeAffix(newAffix))
+        var sourceItem = GetSourceItem();
+        var newAffix = GetAffix(sourceItem);
+        bool fixedAffixes = AffixUtils.HasFixedAffixes(sourceItem);
+        if (newAffix == null || fixedAffixes ||
+            useItemB && CombineAffixSelectionState.IsGodlikeAffix(newAffix))
         {
-            CombineAffixSelectionState.ClearIfSelected(group, affixSlot, useItemB);
+            CombineAffixSelectionState.ClearIfSelected(Group, affixSlot, useItemB);
         }
 
         int type = newAffix?.type ?? 0;
-        if (!IsDirty && type == lastType)
+        if (!IsDirty && type == lastType && fixedAffixes == lastFixedAffixes)
             return;
 
         lastType = type;
+        lastFixedAffixes = fixedAffixes;
         refreshingDisplayStack = true;
         try
         {
@@ -155,7 +136,7 @@ public class XUiC_CombineAffixStack : XUiC_ItemStack
 
     private static void RefreshSelectionBindings(XUiC_CombineWindowGroup group, int slot)
     {
-        int maxAffixes = AffixUtils.GetConfiguredMaxAffixes();
+        int maxAffixes = AffixProgression.GetConfiguredMaxAffixes();
         foreach (var stack in group.GetChildrenByType<XUiC_CombineAffixStack>())
         {
             if (stack.affixSlot != slot || stack.ViewComponent == null)
@@ -166,8 +147,18 @@ public class XUiC_CombineAffixStack : XUiC_ItemStack
         }
     }
 
-    private ItemValue GetAffix(XUiC_CombineGrid grid)
+    // All chooser slots share a grid. Avoid walking the window tree on every frame.
+    private XUiC_CombineWindowGroup Group => windowGroupCache ??= GetParentByType<XUiC_CombineWindowGroup>();
+
+    private ItemValue GetAffix(ItemValue item)
     {
+        var mod = CombineAffixSelectionState.GetSlot(item, affixSlot);
+        return mod != null && !mod.IsEmpty() && AffixUtils.IsAffixMod(mod.ItemClass) ? mod : null;
+    }
+
+    private ItemValue GetSourceItem()
+    {
+        grid ??= Group?.GetChildByType<XUiC_CombineGrid>();
         if (grid == null)
             return null;
 
@@ -175,9 +166,6 @@ public class XUiC_CombineAffixStack : XUiC_ItemStack
         if (stack == null || stack.IsEmpty())
             return null;
 
-        var mod = CombineAffixSelectionState.GetSlot(stack.itemValue, affixSlot);
-        return mod != null && !mod.IsEmpty() && AffixUtils.IsAffixMod(mod.ItemClass) ? mod : null;
+        return stack.itemValue;
     }
-
-    private XUiC_CombineWindowGroup GetCombineWindowGroup() => GetParentByType<XUiC_CombineWindowGroup>();
 }

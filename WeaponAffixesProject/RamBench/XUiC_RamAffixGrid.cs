@@ -53,8 +53,8 @@ public class XUiC_RamAffixGrid : XUiC_ItemStackGrid
 
         selectedSlot = selectedSlot == slotNumber ? -1 : slotNumber;
         XUiC_RamAffixBrowser browser = GetParentByType<XUiC_RamAffixBrowser>();
-        RamAffixSource source = selectedSlot >= 0 && itemControllers[selectedSlot] is XUiC_RamAffixStack ram ? ram.AffixSource : null;
-        browser?.SelectAffix(selectedSlot == -1 ? ItemStack.Empty : stack, source, selectedSlot >= 0 ? itemControllers[selectedSlot] as XUiC_RamAffixStack : null);
+        var selected = GetRamStack(selectedSlot);
+        browser?.SelectAffix(selectedSlot == -1 ? ItemStack.Empty : stack, selected?.AffixSource, selected);
 
         if (itemControllers != null)
         {

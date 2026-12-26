@@ -27,7 +27,7 @@ public static class ChallengeObjectiveUseItemDescriptionText
             "ascendweaponthreetimes" => "Ascend One Weapon 3 Times",
             "transferfivemythicaffixes" => "Transfer Mythic Affix",
             "unlockmythicwithtoken" => "Unlock a Mythic Affix",
-            "findnaturalmythicaffixes" => "Find " + AffixUtils.GetNaturalMythicChallengeRequirement() + " Natural Mythic Affixes",
+            "findnaturalmythicaffixes" => "Find " + AffixProgression.GetNaturalMythicChallengeRequirement() + " Natural Mythic Affixes",
             _ => __result
         };
     }

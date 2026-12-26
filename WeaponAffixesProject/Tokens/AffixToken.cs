@@ -30,9 +30,31 @@ internal static class AffixToken
         return false;
     }
 
-    internal static void Consume(XUi ui, ItemValue token)
+    internal static void Consume(XUi ui, ItemValue token) =>
+        Consume(ui, new[] { new ItemStack(token, 1) });
+
+    internal static void Consume(XUi ui, IList<ItemStack> costs)
     {
-        ui.PlayerInventory.RemoveItems(new List<ItemStack> { new ItemStack(token, 1) });
-        ui.CollectedItemList?.RemoveItemStack(new ItemStack(token, 1));
+        ui.PlayerInventory.RemoveItems(costs);
+        for (int i = 0; i < costs.Count; i++)
+            ui.CollectedItemList?.RemoveItemStack(costs[i]);
+    }
+
+    // Unlock and combine use the same material mapping, with different quantities.
+    internal static ItemClass FindParts(string materialName)
+    {
+        if (string.IsNullOrEmpty(materialName))
+            return null;
+        if (materialName.Contains("armor"))
+            return ItemClass.GetItemClass("armorParts", _caseInsensitive: true);
+        if (materialName.Contains("MmeleeToolAllSteel"))
+            return ItemClass.GetItemClass("meleeToolAllSteelParts", _caseInsensitive: true);
+        if (!materialName.Contains("Parts"))
+            return null;
+
+        foreach (var item in ItemClass.GetItemsWithTag(FastTags<TagGroup.Global>.GetTag("parts")))
+            if (item.MadeOfMaterial.GetLocalizedMaterialName() == materialName)
+                return item;
+        return null;
     }
 }

@@ -98,7 +98,7 @@
     <append xpath="/windows">
         <!-- Add page localization keys to entries in reading order. Each key has a matching _title key. -->
         <window name="windowRamJournal" width="1100" height="655" panel="Center" cursor_area="true"
-                controller="WeaponAffixesProject.XUiC_RamJournal,WeaponAffixesProject" entries="ramJournalWelcome,ramJournalAffixes,ramJournalRarity,ramJournalSlots,ramJournalProgression,ramJournalLootBonuses,ramJournalTokens,ramJournalBlankToken,ramJournalRerollToken,ramJournalExtractionToken,ramJournalSwapToken,ramJournalUpgradeToken,ramJournalUnlockToken,ramJournalChaosToken,ramJournalAscensionToken,ramJournalMagicFind,ramJournalMagicSlayer,ramJournalChallenges,ramJournalBasics,ramJournalIntermediate,ramJournalAdvanced,ramJournalExpert,ramJournalLegendary,ramJournalWorldSettings,ramJournalWorkstation,ramJournalCombining,ramJournalSets,ramJournalLootGoblin,ramJournalDebilitator,ramJournalPyromancer,ramJournalUniques,ramJournalVanillaBonuses">
+                controller="WeaponAffixesProject.XUiC_RamJournal,WeaponAffixesProject" entries="ramJournalWelcome,ramJournalAffixes,ramJournalRarity,ramJournalSlots,ramJournalProgression,ramJournalLootBonuses,ramJournalTokens,ramJournalBlankToken,ramJournalRerollToken,ramJournalExtractionToken,ramJournalSwapToken,ramJournalUpgradeToken,ramJournalUnlockToken,ramJournalChaosToken,ramJournalAscensionToken,ramJournalMagicFind,ramJournalMagicSlayer,ramJournalChallenges,ramJournalBasics,ramJournalIntermediate,ramJournalAdvanced,ramJournalExpert,ramJournalLegendary,ramJournalWorldSettings,ramJournalWorkstation,ramJournalCombining,ramJournalSets,ramJournalLootGoblin,ramJournalDebilitator,ramJournalPyromancer,ramJournalStormcaller,ramJournalBloodreaper,ramJournalCryomancer,ramJournalUniques,ramJournalVanillaBonuses">
             <rect name="header" height="43" depth="1">
                 <headerbg/>
                 <sprite depth="2" style="icon32px" pos="4,-5" sprite="ui_game_symbol_book"/>
@@ -107,20 +107,20 @@
             <rect name="entryPanel" pos="0,-46" width="340" height="609" depth="1">
                 <boxbg/>
                 <grid name="entryList" pos="6,-6" rows="12" cols="1" cell_width="328" cell_height="45" repeat_content="true" arrangement="vertical" hide_inactive="false">
-                    <simplebutton name="entry" width="328" height="42" justify="left" font_size="24"/>
+                    <simplebutton name="entry" width="328" height="42" justify="left" font_size="22"/>
                 </grid>
-                <simplebutton name="previousPage" pos="6,-555" width="90" height="42" caption_key="xuiRamJournalPrevious" font_size="22"/>
-                <label name="pageNumber" pos="170,-576" width="140" height="36" pivot="center" justify="center" text="{ramjournalpage}" font_size="24"/>
-                <simplebutton name="nextPage" pos="244,-555" width="90" height="42" caption_key="xuiRamJournalNext" font_size="22"/>
+                <simplebutton name="previousPage" pos="6,-555" width="112" height="42" caption_key="xuiRamJournalPrevious" font_size="22"/>
+                <label name="pageNumber" pos="170,-576" width="102" height="36" pivot="center" justify="center" text="{ramjournalpage}" font_size="24" overflow="shrinkcontent"/>
+                <simplebutton name="nextPage" pos="222,-555" width="112" height="42" caption_key="xuiRamJournalNext" font_size="22"/>
             </rect>
             <rect name="readingPanel" pos="346,-46" width="754" height="609" depth="1">
                 <boxbg/>
-                <label name="entryTitle" depth="3" pos="14,-12" width="726" height="48" text="{ramjournaltitle}" font_size="32"/>
+                <label name="entryTitle" depth="3" pos="14,-12" width="726" height="48" text="{ramjournaltitle}" font_size="32" overflow="shrinkcontent"/>
                 <rect name="entryContent" pos="14,-66" width="726" height="529" depth="2" on_scroll="true" gamepad_selectable="true" snap="false" use_selection_box="true">
                     <defaultscrollbar/>
                     <scrollview name="entryScroll" pos="0,0" width="706" height="529" clippingsoftness="0,10" resetpositiononopen="false" updatepositiononopen="false">
                         <table name="entryBodyLayout" pos="8,-6" width="690" reposition_twice="true">
-                            <label name="entryText" depth="4" width="690" height="34" text="{ramjournaltext}" font_size="26" color="[white]" justify="left" pivot="topleft" overflow="resizeheight"/>
+                            <label name="entryText" depth="4" width="690" height="34" text="{ramjournaltext}" font_size="24" color="[white]" justify="left" pivot="topleft" overflow="resizeheight"/>
                         </table>
                     </scrollview>
                 </rect>
